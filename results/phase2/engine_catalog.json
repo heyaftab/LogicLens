@@ -1,0 +1,573 @@
+[
+  {
+    "engine": "simple_two_branch",
+    "category": "simple two-branch calculator",
+    "features": [
+      "amount",
+      "customer_type"
+    ],
+    "domains": {
+      "amount": [
+        0.0,
+        200.0,
+        "continuous"
+      ],
+      "customer_type": [
+        0.0,
+        1.0,
+        "integer"
+      ]
+    },
+    "ground_truth_equation": "Piecewise((1.1*amount+5+2*customer_type, amount<=100), (0.9*amount+30+2*customer_type, amount>100))",
+    "ground_truth_branch_expressions": [
+      "1.1*amount+5+2*customer_type",
+      "0.9*amount+30+2*customer_type"
+    ],
+    "ground_truth_branch_conditions": [
+      "amount <= 100",
+      "amount > 100"
+    ],
+    "ground_truth_thresholds": [
+      {
+        "feature": "amount",
+        "value": 100.0
+      }
+    ],
+    "ground_truth_rules": [
+      "amount <= 100",
+      "amount > 100"
+    ],
+    "synthetic": true
+  },
+  {
+    "engine": "delivery_charge",
+    "category": "delivery charge",
+    "features": [
+      "weight",
+      "distance",
+      "is_member",
+      "express"
+    ],
+    "domains": {
+      "weight": [
+        0.5,
+        25.0,
+        "continuous"
+      ],
+      "distance": [
+        1.0,
+        150.0,
+        "continuous"
+      ],
+      "is_member": [
+        0.0,
+        1.0,
+        "integer"
+      ],
+      "express": [
+        0.0,
+        1.0,
+        "integer"
+      ]
+    },
+    "ground_truth_equation": "Piecewise((0, weight<=2 and distance<=50 and is_member=1), (5+0.8*weight+0.1*distance+12*express, True))",
+    "ground_truth_branch_expressions": [
+      "0",
+      "5+0.8*weight+0.1*distance+12*express"
+    ],
+    "ground_truth_branch_conditions": [
+      "weight <= 2 and distance <= 50 and is_member = 1",
+      "otherwise"
+    ],
+    "ground_truth_thresholds": [
+      {
+        "feature": "weight",
+        "value": 2.0
+      },
+      {
+        "feature": "distance",
+        "value": 50.0
+      }
+    ],
+    "ground_truth_rules": [
+      "weight <= 2",
+      "distance <= 50",
+      "is_member = 1"
+    ],
+    "synthetic": true
+  },
+  {
+    "engine": "ecommerce_discounts",
+    "category": "e-commerce discounts",
+    "features": [
+      "subtotal",
+      "quantity",
+      "member",
+      "coupon"
+    ],
+    "domains": {
+      "subtotal": [
+        10.0,
+        250.0,
+        "continuous"
+      ],
+      "quantity": [
+        1.0,
+        12.0,
+        "integer"
+      ],
+      "member": [
+        0.0,
+        1.0,
+        "integer"
+      ],
+      "coupon": [
+        0.0,
+        1.0,
+        "integer"
+      ]
+    },
+    "ground_truth_equation": "Piecewise((0.85*subtotal-5*coupon, member=1 and subtotal>100), (0.95*subtotal-5*coupon, quantity>=5), (subtotal-5*coupon, True))",
+    "ground_truth_branch_expressions": [
+      "0.85*subtotal-5*coupon",
+      "0.95*subtotal-5*coupon",
+      "subtotal-5*coupon"
+    ],
+    "ground_truth_branch_conditions": [
+      "member = 1 and subtotal > 100",
+      "quantity >= 5",
+      "otherwise"
+    ],
+    "ground_truth_thresholds": [
+      {
+        "feature": "subtotal",
+        "value": 100.0
+      },
+      {
+        "feature": "quantity",
+        "value": 5.0
+      }
+    ],
+    "ground_truth_rules": [
+      "subtotal > 100",
+      "quantity >= 5",
+      "member = 1"
+    ],
+    "synthetic": true
+  },
+  {
+    "engine": "electricity_billing",
+    "category": "electricity billing slabs",
+    "features": [
+      "kwh",
+      "peak_hours",
+      "tariff",
+      "renewable"
+    ],
+    "domains": {
+      "kwh": [
+        10.0,
+        600.0,
+        "continuous"
+      ],
+      "peak_hours": [
+        0.0,
+        12.0,
+        "continuous"
+      ],
+      "tariff": [
+        1.0,
+        2.0,
+        "continuous"
+      ],
+      "renewable": [
+        0.0,
+        1.0,
+        "integer"
+      ]
+    },
+    "ground_truth_equation": "Piecewise((10+0.12*kwh+0.03*peak_hours*tariff-2*renewable, kwh<=100), (22+0.18*(kwh-100)+0.03*peak_hours*tariff-2*renewable, kwh<=300), (58+0.30*(kwh-300)+0.03*peak_hours*tariff-2*renewable, True))",
+    "ground_truth_branch_expressions": [
+      "10+0.12*kwh+0.03*peak_hours*tariff-2*renewable",
+      "22+0.18*(kwh-100)+0.03*peak_hours*tariff-2*renewable",
+      "58+0.30*(kwh-300)+0.03*peak_hours*tariff-2*renewable"
+    ],
+    "ground_truth_branch_conditions": [
+      "kwh <= 100",
+      "kwh <= 300",
+      "otherwise"
+    ],
+    "ground_truth_thresholds": [
+      {
+        "feature": "kwh",
+        "value": 100.0
+      },
+      {
+        "feature": "kwh",
+        "value": 300.0
+      }
+    ],
+    "ground_truth_rules": [
+      "kwh <= 100",
+      "kwh <= 300",
+      "kwh > 300"
+    ],
+    "synthetic": true
+  },
+  {
+    "engine": "manufacturing_cost",
+    "category": "manufacturing cost",
+    "features": [
+      "quantity",
+      "material_cost",
+      "labor_hours",
+      "machine_hours"
+    ],
+    "domains": {
+      "quantity": [
+        1.0,
+        800.0,
+        "continuous"
+      ],
+      "material_cost": [
+        2.0,
+        15.0,
+        "continuous"
+      ],
+      "labor_hours": [
+        1.0,
+        40.0,
+        "continuous"
+      ],
+      "machine_hours": [
+        1.0,
+        20.0,
+        "continuous"
+      ]
+    },
+    "ground_truth_equation": "Piecewise((50+quantity**0.8*material_cost+20*labor_hours+10*machine_hours, quantity<=100), (50+0.90*quantity**0.8*material_cost+20*labor_hours+10*machine_hours, quantity<=500), (50+0.85*quantity**0.8*material_cost+20*labor_hours+10*machine_hours, True))",
+    "ground_truth_branch_expressions": [
+      "50+quantity**0.8*material_cost+20*labor_hours+10*machine_hours",
+      "50+0.90*quantity**0.8*material_cost+20*labor_hours+10*machine_hours",
+      "50+0.85*quantity**0.8*material_cost+20*labor_hours+10*machine_hours"
+    ],
+    "ground_truth_branch_conditions": [
+      "quantity <= 100",
+      "quantity <= 500",
+      "otherwise"
+    ],
+    "ground_truth_thresholds": [
+      {
+        "feature": "quantity",
+        "value": 100.0
+      },
+      {
+        "feature": "quantity",
+        "value": 500.0
+      }
+    ],
+    "ground_truth_rules": [
+      "quantity <= 100",
+      "quantity <= 500",
+      "quantity > 500"
+    ],
+    "synthetic": true
+  },
+  {
+    "engine": "subscription_pricing",
+    "category": "subscription pricing",
+    "features": [
+      "seats",
+      "months",
+      "tier",
+      "annual"
+    ],
+    "domains": {
+      "seats": [
+        1.0,
+        50.0,
+        "integer"
+      ],
+      "months": [
+        1.0,
+        24.0,
+        "integer"
+      ],
+      "tier": [
+        0.0,
+        2.0,
+        "integer"
+      ],
+      "annual": [
+        0.0,
+        1.0,
+        "integer"
+      ]
+    },
+    "ground_truth_equation": "seats*(10+5*tier)*months*Piecewise((0.85, annual=1 and months>=12), (1, True))*Piecewise((0.90, seats>=20), (1, True))",
+    "ground_truth_branch_expressions": [
+      "seats*(10+5*tier)*months*0.85*0.90",
+      "seats*(10+5*tier)*months*0.85",
+      "seats*(10+5*tier)*months*0.90",
+      "seats*(10+5*tier)*months"
+    ],
+    "ground_truth_branch_conditions": [
+      "annual = 1 and months >= 12 and seats >= 20",
+      "annual = 1 and months >= 12",
+      "seats >= 20",
+      "otherwise"
+    ],
+    "ground_truth_thresholds": [
+      {
+        "feature": "seats",
+        "value": 20.0
+      },
+      {
+        "feature": "months",
+        "value": 12.0
+      }
+    ],
+    "ground_truth_rules": [
+      "seats >= 20",
+      "annual = 1",
+      "months >= 12"
+    ],
+    "synthetic": true
+  },
+  {
+    "engine": "shipping_tiers",
+    "category": "shipping tiers",
+    "features": [
+      "weight",
+      "distance",
+      "express",
+      "fragile"
+    ],
+    "domains": {
+      "weight": [
+        0.5,
+        40.0,
+        "continuous"
+      ],
+      "distance": [
+        1.0,
+        200.0,
+        "continuous"
+      ],
+      "express": [
+        0.0,
+        1.0,
+        "integer"
+      ],
+      "fragile": [
+        0.0,
+        1.0,
+        "integer"
+      ]
+    },
+    "ground_truth_equation": "Piecewise((8+0.3*distance+10*express+5*fragile, weight<=5), (15+0.5*distance+10*express+5*fragile, weight<=20), (30+0.8*distance+10*express+5*fragile, True))",
+    "ground_truth_branch_expressions": [
+      "8+0.3*distance+10*express+5*fragile",
+      "15+0.5*distance+10*express+5*fragile",
+      "30+0.8*distance+10*express+5*fragile"
+    ],
+    "ground_truth_branch_conditions": [
+      "weight <= 5",
+      "weight <= 20",
+      "otherwise"
+    ],
+    "ground_truth_thresholds": [
+      {
+        "feature": "weight",
+        "value": 5.0
+      },
+      {
+        "feature": "weight",
+        "value": 20.0
+      }
+    ],
+    "ground_truth_rules": [
+      "weight <= 5",
+      "weight <= 20",
+      "weight > 20"
+    ],
+    "synthetic": true
+  },
+  {
+    "engine": "tax_calculator",
+    "category": "progressive tax",
+    "features": [
+      "income",
+      "dependents",
+      "filing_status",
+      "retirement"
+    ],
+    "domains": {
+      "income": [
+        10000.0,
+        200000.0,
+        "continuous"
+      ],
+      "dependents": [
+        0.0,
+        4.0,
+        "integer"
+      ],
+      "filing_status": [
+        0.0,
+        1.0,
+        "integer"
+      ],
+      "retirement": [
+        0.0,
+        20000.0,
+        "continuous"
+      ]
+    },
+    "ground_truth_equation": "Piecewise((0.10*income-1000*dependents+500*filing_status-0.5*retirement, income<=50000), (5000+0.20*(income-50000)-1000*dependents+500*filing_status-0.5*retirement, income<=100000), (15000+0.30*(income-100000)-1000*dependents+500*filing_status-0.5*retirement, True))",
+    "ground_truth_branch_expressions": [
+      "0.10*income-1000*dependents+500*filing_status-0.5*retirement",
+      "5000+0.20*(income-50000)-1000*dependents+500*filing_status-0.5*retirement",
+      "15000+0.30*(income-100000)-1000*dependents+500*filing_status-0.5*retirement"
+    ],
+    "ground_truth_branch_conditions": [
+      "income <= 50000",
+      "income <= 100000",
+      "otherwise"
+    ],
+    "ground_truth_thresholds": [
+      {
+        "feature": "income",
+        "value": 50000.0
+      },
+      {
+        "feature": "income",
+        "value": 100000.0
+      }
+    ],
+    "ground_truth_rules": [
+      "income <= 50000",
+      "income <= 100000",
+      "income > 100000"
+    ],
+    "synthetic": true
+  },
+  {
+    "engine": "inventory_reorder",
+    "category": "inventory reorder",
+    "features": [
+      "demand",
+      "lead_time",
+      "safety_stock",
+      "supplier"
+    ],
+    "domains": {
+      "demand": [
+        10.0,
+        500.0,
+        "continuous"
+      ],
+      "lead_time": [
+        1.0,
+        20.0,
+        "continuous"
+      ],
+      "safety_stock": [
+        0.0,
+        100.0,
+        "continuous"
+      ],
+      "supplier": [
+        0.0,
+        1.0,
+        "integer"
+      ]
+    },
+    "ground_truth_equation": "Piecewise((sqrt(demand)*lead_time+safety_stock, demand<=100), (0.9*sqrt(demand)*lead_time+safety_stock+10*supplier, demand<=300), (0.8*sqrt(demand)*lead_time+safety_stock+20*supplier, True))",
+    "ground_truth_branch_expressions": [
+      "sqrt(demand)*lead_time+safety_stock",
+      "0.9*sqrt(demand)*lead_time+safety_stock+10*supplier",
+      "0.8*sqrt(demand)*lead_time+safety_stock+20*supplier"
+    ],
+    "ground_truth_branch_conditions": [
+      "demand <= 100",
+      "demand <= 300",
+      "otherwise"
+    ],
+    "ground_truth_thresholds": [
+      {
+        "feature": "demand",
+        "value": 100.0
+      },
+      {
+        "feature": "demand",
+        "value": 300.0
+      }
+    ],
+    "ground_truth_rules": [
+      "demand <= 100",
+      "demand <= 300",
+      "demand > 300"
+    ],
+    "synthetic": true
+  },
+  {
+    "engine": "service_fee",
+    "category": "service fee",
+    "features": [
+      "hours",
+      "complexity",
+      "rush",
+      "contract"
+    ],
+    "domains": {
+      "hours": [
+        1.0,
+        80.0,
+        "continuous"
+      ],
+      "complexity": [
+        1.0,
+        5.0,
+        "integer"
+      ],
+      "rush": [
+        0.0,
+        1.0,
+        "integer"
+      ],
+      "contract": [
+        0.0,
+        1.0,
+        "integer"
+      ]
+    },
+    "ground_truth_equation": "Piecewise((50+hours*20+complexity*10+30*rush-0.1*contract*(50+hours*20+complexity*10), hours<=10), (200+(hours-10)*15+complexity*10+30*rush-0.1*contract*(200+(hours-10)*15+complexity*10), hours<=40), (650+(hours-40)*12+complexity*10+30*rush-0.1*contract*(650+(hours-40)*12+complexity*10), True))",
+    "ground_truth_branch_expressions": [
+      "50+hours*20+complexity*10+30*rush-0.1*contract*(50+hours*20+complexity*10)",
+      "200+(hours-10)*15+complexity*10+30*rush-0.1*contract*(200+(hours-10)*15+complexity*10)",
+      "650+(hours-40)*12+complexity*10+30*rush-0.1*contract*(650+(hours-40)*12+complexity*10)"
+    ],
+    "ground_truth_branch_conditions": [
+      "hours <= 10",
+      "hours <= 40",
+      "otherwise"
+    ],
+    "ground_truth_thresholds": [
+      {
+        "feature": "hours",
+        "value": 10.0
+      },
+      {
+        "feature": "hours",
+        "value": 40.0
+      }
+    ],
+    "ground_truth_rules": [
+      "hours <= 10",
+      "hours <= 40",
+      "hours > 40"
+    ],
+    "synthetic": true
+  }
+]

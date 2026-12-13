@@ -1,7 +1,9 @@
 import argparse
 import json
 import platform
+import re
 import time
+from urllib.request import urlopen
 from pathlib import Path
 
 import matplotlib
@@ -118,6 +120,47 @@ def package_versions() -> dict[str, str]:
     }
 
 
+def official_metadata_formula(name: str) -> str:
+    url = (
+        "https://raw.githubusercontent.com/EpistasisLab/pmlb/master/"
+        f"datasets/{name}/metadata.yaml"
+    )
+    with urlopen(url, timeout=30) as response:
+        metadata = response.read().decode("utf-8")
+    matches = re.findall(r"(?m)^    [A-Za-z_]\w*\s*= (.+)$", metadata)
+    if not matches:
+        raise ValueError(f"No formula found in official metadata for {name}.")
+    return matches[0].strip()
+
+
+def verify_catalog_ground_truth(name: str, dataset: pd.DataFrame) -> dict:
+    entry = next(item for item in DATASET_CATALOG if item["name"] == name)
+    official_formula = official_metadata_formula(name)
+    catalog_formula = entry["equation"]
+    feature_names = [column for column in dataset.columns if column != "target"]
+    locals_map = {"arcsin": sp.asin}
+    official_expression = sp.sympify(official_formula, locals=locals_map)
+    catalog_expression = sp.sympify(catalog_formula, locals=locals_map)
+    formula_matches = sp.simplify(official_expression - catalog_expression) == 0
+
+    sample = dataset.sample(n=min(1000, len(dataset)), random_state=42)
+    X = sample[feature_names].to_numpy(dtype=float)
+    y = sample["target"].to_numpy(dtype=float)
+    truth_fn = sp.lambdify(feature_names, official_expression, "numpy")
+    truth = np.asarray(truth_fn(*X.T), dtype=float).reshape(-1)
+    absolute_errors = np.abs(truth - y)
+    return {
+        "official_formula": official_formula,
+        "catalog_formula": catalog_formula,
+        "formula_matches_official": bool(formula_matches),
+        "target_numerical_mae": float(np.mean(absolute_errors)),
+        "target_numerical_max_abs_error": float(np.max(absolute_errors)),
+        "target_matches_official_formula": bool(
+            np.max(absolute_errors) <= 1e-7
+        ),
+    }
+
+
 def julia_version() -> str:
     try:
         from juliacall import Main
@@ -196,7 +239,12 @@ def make_split(
     return X_train, X_test, y_train, y_test, feature_names
 
 
-def build_model(name: str, seed: int, output_directory: Path):
+def build_model(
+    name: str,
+    seed: int,
+    output_directory: Path,
+    pysr_iterations: int = 8,
+):
     if name == "linear_regression":
         return LinearRegression()
     if name == "polynomial_regression":
@@ -219,7 +267,7 @@ def build_model(name: str, seed: int, output_directory: Path):
 
         output_directory.mkdir(parents=True, exist_ok=True)
         return PySRRegressor(
-            niterations=8,
+            niterations=pysr_iterations,
             populations=6,
             ncycles_per_iteration=100,
             binary_operators=["+", "-", "*", "/"],
@@ -241,10 +289,23 @@ def compute_metrics(actual: np.ndarray, predicted: np.ndarray) -> dict[str, floa
     predicted = np.asarray(predicted, dtype=float).reshape(-1)
     if actual.shape != predicted.shape:
         raise ValueError("Actual and predicted arrays have different shapes.")
+    target_range = float(np.ptp(actual))
+    normalized_mae = (
+        float(mean_absolute_error(actual, predicted) / target_range)
+        if target_range > 0
+        else None
+    )
+    normalized_rmse = (
+        float(np.sqrt(mean_squared_error(actual, predicted)) / target_range)
+        if target_range > 0
+        else None
+    )
     return {
         "mae": float(mean_absolute_error(actual, predicted)),
         "rmse": float(np.sqrt(mean_squared_error(actual, predicted))),
         "r2": float(r2_score(actual, predicted)),
+        "normalized_mae": normalized_mae,
+        "normalized_rmse": normalized_rmse,
     }
 
 
@@ -309,12 +370,18 @@ def evaluate_model(
     seed: int,
     observation_budget: int,
     dataset: pd.DataFrame,
+    pysr_iterations: int = 8,
 ) -> dict:
     X_train, X_test, y_train, y_test, feature_names = make_split(
         dataset, seed, observation_budget
     )
     output_directory = MODELS_DIR / dataset_name / f"seed_{seed}" / model_name
-    model = build_model(model_name, seed, output_directory)
+    model = build_model(
+        model_name,
+        seed,
+        output_directory,
+        pysr_iterations=pysr_iterations,
+    )
     started = time.perf_counter()
     if model_name == "pysr":
         model.fit(X_train, y_train, variable_names=feature_names)
@@ -355,6 +422,7 @@ def evaluate_model(
         "train_samples": int(y_train.size),
         "test_samples": int(y_test.size),
         "training_seconds": training_seconds,
+        "pysr_iterations": pysr_iterations if model_name == "pysr" else None,
         "expression": expression,
         "expression_complexity": expression_complexity(expression),
         "ground_truth_equation": catalog_entry["equation"],
@@ -368,6 +436,7 @@ def run_experiment(
     seeds: list[int],
     observation_budget: int,
     model_names: list[str],
+    pysr_iterations: int = 8,
 ) -> list[dict]:
     records = []
     for dataset_name in dataset_names:
@@ -381,6 +450,7 @@ def run_experiment(
                         seed,
                         observation_budget,
                         dataset,
+                        pysr_iterations=pysr_iterations,
                     )
                 except (
                     RuntimeError,
@@ -406,7 +476,11 @@ def run_experiment(
     return records
 
 
-def write_outputs(records: list[dict], dataset_names: list[str]) -> None:
+def write_outputs(
+    records: list[dict],
+    dataset_names: list[str],
+    config: dict,
+) -> None:
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     results = pd.DataFrame(records)
@@ -419,7 +493,9 @@ def write_outputs(records: list[dict], dataset_names: list[str]) -> None:
     metadata = []
     for name in dataset_names:
         dataset = load_dataset(name)
-        metadata.append(dataset_metadata(name, dataset))
+        item = dataset_metadata(name, dataset)
+        item.update(verify_catalog_ground_truth(name, dataset))
+        metadata.append(item)
     pd.DataFrame(metadata).to_csv(RESULTS_DIR / "dataset_catalog.csv", index=False)
     (RESULTS_DIR / "dataset_catalog.json").write_text(
         json.dumps(metadata, indent=2) + "\n",
@@ -448,7 +524,7 @@ def write_outputs(records: list[dict], dataset_names: list[str]) -> None:
             encoding="utf-8",
         )
         generate_graphs(completed)
-    generate_report(records, metadata)
+    generate_report(records, metadata, config)
 
 
 def generate_graphs(completed: pd.DataFrame) -> None:
@@ -476,7 +552,11 @@ def generate_graphs(completed: pd.DataFrame) -> None:
         plt.close(figure)
 
 
-def generate_report(records: list[dict], metadata: list[dict]) -> None:
+def generate_report(
+    records: list[dict],
+    metadata: list[dict],
+    config: dict,
+) -> None:
     results = pd.DataFrame(records)
     completed = results[results["status"] == "completed"]
     failed = results[results["status"] == "failed"]
@@ -486,10 +566,10 @@ def generate_report(records: list[dict], metadata: list[dict]) -> None:
         "## Scope",
         "",
         f"- {len(metadata)} official PMLB/SRBench Feynman datasets",
-        "- 5 model families: Linear Regression, Polynomial Regression, Decision Tree, "
-        "Random Forest, and PySR",
-        "- Identical seeded train/test splits and 1,000-row observation budgets",
-        "- Three random seeds per dataset/model",
+        f"- {len(config['models'])} model families: {', '.join(config['models'])}",
+        f"- Identical seeded train/test splits and {config['observation_budget']}-row "
+        "observation budgets",
+        f"- Random seeds: {', '.join(str(seed) for seed in config['seeds'])}",
         "",
         "## Actual results",
         "",
@@ -556,13 +636,25 @@ def generate_report(records: list[dict], metadata: list[dict]) -> None:
                 f"| {row.dataset} | {row.model} | {row.seed} | {row.error} |"
             )
 
+    test_results_path = RESULTS_DIR / "test_results.txt"
+    lines.extend(["", "## Automated tests", ""])
+    if test_results_path.is_file():
+        test_output = test_results_path.read_text(encoding="utf-8").strip()
+        lines.append("```text")
+        lines.append(test_output.splitlines()[-1])
+        lines.append("```")
+    else:
+        lines.append("Test results were not saved.")
+
     lines.extend(
         [
             "",
             "## Reproducibility",
             "",
-            "- Run `python phase1_benchmark.py --dataset all --seeds 42 43 44 "
-            "--budget 1000 --models all`.",
+            f"- Run `python phase1_benchmark.py --dataset all --seeds "
+            f"{' '.join(str(seed) for seed in config['seeds'])} --budget "
+            f"{config['observation_budget']} --models "
+            f"{' '.join(config['models'])}`.",
             "- Data are fetched from the official PMLB repository; the local PMLB cache "
             "is ignored by Git.",
             "- PySR uses serial CPU execution, deterministic mode, and a fixed seed.",
@@ -614,6 +706,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--seeds", nargs="+", type=int, default=[42, 43, 44])
     parser.add_argument("--budget", type=int, default=1000)
     parser.add_argument("--models", nargs="+", default=["all"])
+    parser.add_argument(
+        "--budget-sweep",
+        action="store_true",
+        help="Run a small PySR iteration-budget sweep.",
+    )
     return parser.parse_args()
 
 
@@ -630,13 +727,44 @@ def main() -> None:
     for model_name in model_names:
         if model_name not in MODEL_NAMES:
             raise ValueError(f"Unknown model: {model_name}")
+    config = {
+        "seeds": args.seeds,
+        "observation_budget": args.budget,
+        "models": model_names,
+    }
+    if args.budget_sweep:
+        sweep_datasets = [
+            "feynman_I_12_1",
+            "feynman_I_6_2a",
+            "feynman_I_15_3x",
+        ]
+        records = []
+        for iterations in [4, 8, 12]:
+            records.extend(
+                run_experiment(
+                    sweep_datasets,
+                    args.seeds,
+                    args.budget,
+                    ["pysr"],
+                    pysr_iterations=iterations,
+                )
+            )
+        sweep = pd.DataFrame(records)
+        RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+        sweep.to_csv(RESULTS_DIR / "pysr_budget_sweep.csv", index=False)
+        (RESULTS_DIR / "pysr_budget_sweep.json").write_text(
+            json.dumps(records, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        return
+
     records = run_experiment(
         dataset_names,
         args.seeds,
         args.budget,
         model_names,
     )
-    write_outputs(records, dataset_names)
+    write_outputs(records, dataset_names, config)
     write_reproducibility(args.seeds, args.budget, model_names)
 
 

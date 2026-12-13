@@ -8,4 +8,6 @@ results/*
 !results/.gitkeep
 !results/phase1/
 !results/phase1/**
+!results/phase2/
+!results/phase2/**
 datasets/.pmlb_cache/

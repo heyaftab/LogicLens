@@ -6,7 +6,7 @@
     "mae": 0.36948796932843225,
     "rmse": 0.4817007059090892,
     "r2": 0.9905549732042077,
-    "training_seconds": 0.0013190973356055717,
+    "training_seconds": 0.0013457639918973048,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -18,7 +18,7 @@
     "mae": 0.9876299626601354,
     "rmse": 1.3233363611299638,
     "r2": 0.9291980221885666,
-    "training_seconds": 0.0006040696753188968,
+    "training_seconds": 0.000613597008244445,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -30,7 +30,7 @@
     "mae": 3.0046335789772152e-15,
     "rmse": 3.990336112502377e-15,
     "r2": 1.0,
-    "training_seconds": 0.0015662496637863417,
+    "training_seconds": 0.0016217919959065814,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -42,7 +42,7 @@
     "mae": 1.1664743245394977e-15,
     "rmse": 1.923022222700755e-15,
     "r2": 1.0,
-    "training_seconds": 0.2531601113344853,
+    "training_seconds": 0.25546158334085095,
     "expression_complexity": 1.0,
     "symbolic_equivalent": 1.0,
     "numerical_equivalent": 1.0
@@ -54,7 +54,7 @@
     "mae": 0.15659979236446675,
     "rmse": 0.21698479048287175,
     "r2": 0.9981019402795472,
-    "training_seconds": 0.11365058366209269,
+    "training_seconds": 0.11458952798663329,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -66,7 +66,7 @@
     "mae": 6.312201949033949,
     "rmse": 9.024723869611131,
     "r2": 0.882186818699561,
-    "training_seconds": 0.0023672503302805126,
+    "training_seconds": 0.002341458360509326,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -78,7 +78,7 @@
     "mae": 10.74190062745071,
     "rmse": 15.949796820311306,
     "r2": 0.6331129490637489,
-    "training_seconds": 0.0007255276626286408,
+    "training_seconds": 0.0006713466718792915,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -90,7 +90,7 @@
     "mae": 5.660894842973929,
     "rmse": 8.40344486333957,
     "r2": 0.8978274905591701,
-    "training_seconds": 0.0019473056502950687,
+    "training_seconds": 0.0017670976618925731,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -102,7 +102,7 @@
     "mae": 10.30178351188492,
     "rmse": 15.208367210099027,
     "r2": 0.6604336057812242,
-    "training_seconds": 0.3556339023440766,
+    "training_seconds": 0.36397798599985737,
     "expression_complexity": 7.333333333333333,
     "symbolic_equivalent": 0.0,
     "numerical_equivalent": 0.0
@@ -114,7 +114,7 @@
     "mae": 3.566582747341972,
     "rmse": 5.242961746886139,
     "r2": 0.9600402902604163,
-    "training_seconds": 0.18516094433531785,
+    "training_seconds": 0.18748955531433845,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -126,7 +126,7 @@
     "mae": 0.017946007687868696,
     "rmse": 0.04029547423249132,
     "r2": 0.8179746799580077,
-    "training_seconds": 0.0020757916499860585,
+    "training_seconds": 0.0020805973326787353,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -138,7 +138,7 @@
     "mae": 0.035631826098279,
     "rmse": 0.06636156471221971,
     "r2": 0.5082757265870628,
-    "training_seconds": 0.0006252496774929265,
+    "training_seconds": 0.0006530419923365116,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -150,7 +150,7 @@
     "mae": 0.021122735381636937,
     "rmse": 0.04260408129512331,
     "r2": 0.7972776307729207,
-    "training_seconds": 0.0015937220111178856,
+    "training_seconds": 0.0016276526730507612,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -162,7 +162,7 @@
     "mae": 0.014223911280661092,
     "rmse": 0.027756301740226252,
     "r2": 0.889113872189097,
-    "training_seconds": 0.3061316389939748,
+    "training_seconds": 0.3064436943192656,
     "expression_complexity": 8.0,
     "symbolic_equivalent": 0.0,
     "numerical_equivalent": 0.0
@@ -174,7 +174,7 @@
     "mae": 0.012271052653107467,
     "rmse": 0.036714677376033046,
     "r2": 0.8470637696843077,
-    "training_seconds": 0.17530259701500958,
+    "training_seconds": 0.17320802798106646,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -186,7 +186,7 @@
     "mae": 0.36557437655330033,
     "rmse": 0.4821579088700172,
     "r2": 0.9910485514575548,
-    "training_seconds": 0.00131584700041761,
+    "training_seconds": 0.0013835833330328267,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -198,7 +198,7 @@
     "mae": 1.0169335475652743,
     "rmse": 1.3649542550512237,
     "r2": 0.9292227399053582,
-    "training_seconds": 0.0006132500323777398,
+    "training_seconds": 0.0005800416693091393,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -210,7 +210,7 @@
     "mae": 2.629008122312371e-15,
     "rmse": 3.5369552710876126e-15,
     "r2": 1.0,
-    "training_seconds": 0.0015838193357922137,
+    "training_seconds": 0.0016927639953792095,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -222,7 +222,7 @@
     "mae": 1.2193949553799637e-15,
     "rmse": 1.965418831521944e-15,
     "r2": 1.0,
-    "training_seconds": 0.3085612633343165,
+    "training_seconds": 0.3074939166932988,
     "expression_complexity": 1.0,
     "symbolic_equivalent": 1.0,
     "numerical_equivalent": 1.0
@@ -234,7 +234,7 @@
     "mae": 0.1360210848997865,
     "rmse": 0.18687482860961777,
     "r2": 0.9986494869336164,
-    "training_seconds": 0.11529459736387555,
+    "training_seconds": 0.11546070865976314,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -246,7 +246,7 @@
     "mae": 6.61052830005756,
     "rmse": 8.547113719732762,
     "r2": 0.9022205847999974,
-    "training_seconds": 0.002079958328977227,
+    "training_seconds": 0.0021053196590704224,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -258,7 +258,7 @@
     "mae": 6.068594012756324,
     "rmse": 7.959012544970928,
     "r2": 0.9154646420128598,
-    "training_seconds": 0.0006609580013900995,
+    "training_seconds": 0.0006542640233722826,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -270,7 +270,7 @@
     "mae": 0.8625331975117893,
     "rmse": 1.1971265693812976,
     "r2": 0.9980850466940693,
-    "training_seconds": 0.0016524723226514955,
+    "training_seconds": 0.0016494166726867359,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -282,7 +282,7 @@
     "mae": 5.649030701808502,
     "rmse": 7.453660535378096,
     "r2": 0.9192276441310615,
-    "training_seconds": 0.2459382366699477,
+    "training_seconds": 0.24657293032699576,
     "expression_complexity": 7.333333333333333,
     "symbolic_equivalent": 0.0,
     "numerical_equivalent": 0.0
@@ -294,7 +294,7 @@
     "mae": 3.562018092016618,
     "rmse": 4.867212405137736,
     "r2": 0.9682630896773423,
-    "training_seconds": 0.1621114166531091,
+    "training_seconds": 0.16416901365543404,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -306,7 +306,7 @@
     "mae": 0.2491969231495138,
     "rmse": 0.3166701561452793,
     "r2": 0.9610611203291638,
-    "training_seconds": 0.002019403017281244,
+    "training_seconds": 0.00204398634377867,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -318,7 +318,7 @@
     "mae": 0.10355933145093099,
     "rmse": 0.14361548601627686,
     "r2": 0.9919990745508204,
-    "training_seconds": 0.0006675970119734606,
+    "training_seconds": 0.0007854306798738738,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -330,7 +330,7 @@
     "mae": 0.05493780531050133,
     "rmse": 0.07595745468630254,
     "r2": 0.997759500378354,
-    "training_seconds": 0.0016606526526932914,
+    "training_seconds": 0.001691528013907373,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -342,7 +342,7 @@
     "mae": 0.20092034093012512,
     "rmse": 0.27866783290487185,
     "r2": 0.9668202882946999,
-    "training_seconds": 0.2847919863415882,
+    "training_seconds": 0.28660251398105174,
     "expression_complexity": 6.333333333333333,
     "symbolic_equivalent": 0.0,
     "numerical_equivalent": 0.0
@@ -354,7 +354,7 @@
     "mae": 0.13843528188187754,
     "rmse": 0.18420859671446524,
     "r2": 0.9868195904531886,
-    "training_seconds": 0.16164612533369413,
+    "training_seconds": 0.16398884734371677,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -366,7 +366,7 @@
     "mae": 0.1609169059969868,
     "rmse": 0.21853287166422078,
     "r2": 0.934123769878933,
-    "training_seconds": 0.0020435276674106717,
+    "training_seconds": 0.002022986339094738,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -378,7 +378,7 @@
     "mae": 0.1490917652302124,
     "rmse": 0.2199707305562111,
     "r2": 0.9332897619554332,
-    "training_seconds": 0.0006420553157416483,
+    "training_seconds": 0.0007400139778231581,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -390,7 +390,7 @@
     "mae": 0.028047837047299334,
     "rmse": 0.043781308187282875,
     "r2": 0.9973427880473431,
-    "training_seconds": 0.0017469999923681219,
+    "training_seconds": 0.0016395696632874508,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -402,7 +402,7 @@
     "mae": 0.1567892235958236,
     "rmse": 0.2269933812808648,
     "r2": 0.9287555205710767,
-    "training_seconds": 0.31892312500470626,
+    "training_seconds": 0.3181207916738155,
     "expression_complexity": 6.0,
     "symbolic_equivalent": 0.0,
     "numerical_equivalent": 0.0
@@ -414,7 +414,7 @@
     "mae": 0.081438441292159,
     "rmse": 0.11081819865232513,
     "r2": 0.9830672878319829,
-    "training_seconds": 0.1619787356661012,
+    "training_seconds": 0.16531120834406465,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -426,7 +426,7 @@
     "mae": 3.5941607573182837,
     "rmse": 5.362503714325303,
     "r2": 0.8769776352374395,
-    "training_seconds": 0.0019840693178897104,
+    "training_seconds": 0.0019766666616002717,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -438,7 +438,7 @@
     "mae": 4.372431929763741,
     "rmse": 5.913638610113117,
     "r2": 0.8502101265892946,
-    "training_seconds": 0.0007145279863228401,
+    "training_seconds": 0.000756347319111228,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -450,7 +450,7 @@
     "mae": 1.0043567345815188,
     "rmse": 1.4434477558578873,
     "r2": 0.9910112961243267,
-    "training_seconds": 0.0016321253303127985,
+    "training_seconds": 0.0017281529726460576,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -462,7 +462,7 @@
     "mae": 4.078510652998657,
     "rmse": 6.019506089065789,
     "r2": 0.8450695123976893,
-    "training_seconds": 0.2986301113269292,
+    "training_seconds": 0.30307136099630344,
     "expression_complexity": 5.333333333333333,
     "symbolic_equivalent": 0.0,
     "numerical_equivalent": 0.0
@@ -474,7 +474,7 @@
     "mae": 1.7171206269995414,
     "rmse": 2.6557536159026296,
     "r2": 0.9698798124607401,
-    "training_seconds": 0.1656305556728815,
+    "training_seconds": 0.16440287500154227,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -486,7 +486,7 @@
     "mae": 0.06515018099915704,
     "rmse": 0.09897707658053413,
     "r2": 0.982254513586104,
-    "training_seconds": 0.0013556943352644641,
+    "training_seconds": 0.0013345000140058498,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -498,7 +498,7 @@
     "mae": 0.2257050124178881,
     "rmse": 0.30630238988859176,
     "r2": 0.8299746301973497,
-    "training_seconds": 0.0006268196545230845,
+    "training_seconds": 0.0007099166784125069,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -510,7 +510,7 @@
     "mae": 0.0916997508211851,
     "rmse": 0.12049040614339791,
     "r2": 0.9736238636297752,
-    "training_seconds": 0.0015357776816623907,
+    "training_seconds": 0.001523874680666874,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -522,7 +522,7 @@
     "mae": 1.4562425339666638e-16,
     "rmse": 2.712421208231541e-16,
     "r2": 1.0,
-    "training_seconds": 0.23430783299651617,
+    "training_seconds": 0.23731661100949472,
     "expression_complexity": 1.0,
     "symbolic_equivalent": 1.0,
     "numerical_equivalent": 1.0
@@ -534,7 +534,7 @@
     "mae": 0.028062446530252295,
     "rmse": 0.05272962916648891,
     "r2": 0.9949267452405036,
-    "training_seconds": 0.11373812497671072,
+    "training_seconds": 0.11589838898119827,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -546,7 +546,7 @@
     "mae": 0.0029770756282843716,
     "rmse": 0.004223388468950452,
     "r2": 0.9901658511473813,
-    "training_seconds": 0.0013207776743608217,
+    "training_seconds": 0.001329082646407187,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -558,7 +558,7 @@
     "mae": 0.01716474672914352,
     "rmse": 0.02154834214249594,
     "r2": 0.7465262384204552,
-    "training_seconds": 0.0006415276632954677,
+    "training_seconds": 0.0006488056775803367,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -570,7 +570,7 @@
     "mae": 0.0052246580383757115,
     "rmse": 0.0072900433350335594,
     "r2": 0.9709234057598234,
-    "training_seconds": 0.002159430334965388,
+    "training_seconds": 0.0016123196692205966,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -582,7 +582,7 @@
     "mae": 0.016050377566702804,
     "rmse": 0.019772647576757067,
     "r2": 0.7719993062062382,
-    "training_seconds": 0.423377666331362,
+    "training_seconds": 0.4225566110108048,
     "expression_complexity": 3.6666666666666665,
     "symbolic_equivalent": 0.0,
     "numerical_equivalent": 0.0
@@ -594,7 +594,7 @@
     "mae": 0.0013946894589326267,
     "rmse": 0.002141546212816875,
     "r2": 0.9973684520395724,
-    "training_seconds": 0.11558330565458164,
+    "training_seconds": 0.11701061099302024,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -606,7 +606,7 @@
     "mae": 0.000268542803823229,
     "rmse": 0.00035634747554447855,
     "r2": 0.9999736594314305,
-    "training_seconds": 0.0011082083413687844,
+    "training_seconds": 0.0013949443236924708,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -618,7 +618,7 @@
     "mae": 0.018120840913354398,
     "rmse": 0.020858390926195614,
     "r2": 0.909882034610988,
-    "training_seconds": 0.0008715279982425272,
+    "training_seconds": 0.0012046803215829034,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -630,7 +630,7 @@
     "mae": 0.0015054322758643066,
     "rmse": 0.001779364840559606,
     "r2": 0.9993444849803472,
-    "training_seconds": 0.00250783331769829,
+    "training_seconds": 0.0019091246649622917,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -642,7 +642,7 @@
     "mae": 0.0031079515255588402,
     "rmse": 0.003712828269244359,
     "r2": 0.9971047189347232,
-    "training_seconds": 2.164059944683686,
+    "training_seconds": 2.1468817083514296,
     "expression_complexity": 8.0,
     "symbolic_equivalent": 0.0,
     "numerical_equivalent": 0.0
@@ -654,7 +654,7 @@
     "mae": 0.00012272423486632566,
     "rmse": 0.000210244350837767,
     "r2": 0.9999908239174148,
-    "training_seconds": 0.08363345866867651,
+    "training_seconds": 0.08602134666095178,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -666,7 +666,7 @@
     "mae": 0.015539367408662616,
     "rmse": 0.02723362737235603,
     "r2": 0.8018637271884285,
-    "training_seconds": 0.0016550696648967762,
+    "training_seconds": 0.0016834303193415205,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -678,7 +678,7 @@
     "mae": 0.022397163515858753,
     "rmse": 0.0350856279694927,
     "r2": 0.6696164600505398,
-    "training_seconds": 0.0006740553459773461,
+    "training_seconds": 0.0006575276687120398,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -690,7 +690,7 @@
     "mae": 0.014877697837010538,
     "rmse": 0.02229903269369139,
     "r2": 0.8663877376006884,
-    "training_seconds": 0.002031082985922694,
+    "training_seconds": 0.0016246666782535613,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN
@@ -702,7 +702,7 @@
     "mae": 0.02350789347838125,
     "rmse": 0.03481686445647485,
     "r2": 0.6718557444885414,
-    "training_seconds": 0.3965601530120087,
+    "training_seconds": 0.3976077776751481,
     "expression_complexity": 1.6666666666666667,
     "symbolic_equivalent": 0.0,
     "numerical_equivalent": 0.0
@@ -714,7 +714,7 @@
     "mae": 0.00973608409175183,
     "rmse": 0.01571485788431791,
     "r2": 0.933704386037418,
-    "training_seconds": 0.14314826366414005,
+    "training_seconds": 0.14468555567630878,
     "expression_complexity": NaN,
     "symbolic_equivalent": NaN,
     "numerical_equivalent": NaN

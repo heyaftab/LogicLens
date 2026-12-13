@@ -1,0 +1,31 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "observation_budget": 200,
+  "models": [
+    "standard_decision_tree",
+    "random_forest",
+    "standard_pysr",
+    "decision_tree_partition_sr",
+    "residual_aware_hybrid"
+  ],
+  "train_fraction": 0.6,
+  "validation_fraction": 0.2,
+  "test_fraction": 0.2,
+  "synthetic": true,
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "package_versions": {
+    "python": "3.13.12",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.10.0",
+    "sympy": "1.14.0",
+    "pmlb": "1.0.1.post3",
+    "pysr": "2.7.3"
+  },
+  "julia_version": "1.11.9"
+}

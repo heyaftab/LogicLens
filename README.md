@@ -3,20 +3,27 @@
 LogicLens is a CPU-friendly proof of concept for recovering mathematical
 relationships from numerical input-output observations with symbolic
 regression. Phase 0 established PySR equation discovery. Phase 1 adds
-reproducible benchmarking and baseline ML comparisons.
+reproducible benchmarking and baseline ML comparisons. Phase 2 adds a
+controlled synthetic business-logic benchmark and conditional hybrid learners.
 
 ## Project layout
 
 - `first_experiment.py` runs synthetic and PMLB experiments.
 - `phase1_benchmark.py` runs the reproducible Phase 1 benchmark.
+- `phase2_benchmark.py` runs the controlled Phase 2 business-logic benchmark.
+- `business_engines.py` defines ten synthetic engines with separate hidden
+  formulas and conditions.
+- `phase2_models.py` implements decision-tree partitioning and residual-aware
+  symbolic-regression hybrids.
 - `download_dataset.py` downloads the academic benchmark through the official
   PMLB Python interface.
 - `datasets/` stores downloaded datasets and the ignored PMLB cache.
 - `models/` stores PySR search outputs for each experiment.
 - `results/` stores metrics, test predictions, and plots.
 - `reports/phase1_report.md` is the compact Phase 1 experimental report.
-- `tests/test_phase1.py` verifies dataset loading, metrics, SymPy/numerical
-  verification, and fixed-seed experiment reproducibility.
+- `reports/phase2_report.md` is the compact Phase 2 research report.
+- `tests/test_phase1.py` and `tests/test_phase2.py` verify loading, metrics,
+  fixed-seed reproducibility, synthetic engines, and hybrid architecture.
 - `.venv/` is the project Python environment (not committed).
 
 ## Environment and installation
@@ -88,11 +95,64 @@ Commit-safe artifacts are written to `results/phase1/`:
 Large PySR model artifacts remain under `models/phase1/` and are ignored by Git.
 The compact report is `reports/phase1_report.md`.
 
+Phase 1 quality improvements also:
+
+- Fetch official PMLB metadata and verify every catalog formula against the
+  official source and sampled dataset targets.
+- Add range-normalized MAE and RMSE.
+- Run a three-budget PySR sweep (`4`, `8`, and `12` iterations) on three
+  representative datasets.
+- Preserve the original Phase 1 baseline results as
+  `results/phase1/experiment_results_phase1_baseline.csv/.json`.
+- Generate reports from the actual command configuration.
+
 Run the automated tests:
 
 ```bash
 python -m pytest tests/test_phase1.py -q
 ```
+
+## Phase 2 controlled business-logic benchmark
+
+The Phase 2 data are explicitly synthetic experimental data. Ground-truth
+formulas and conditions live in `business_engines.py`, while model training
+receives only input-output observations. The ten engines cover delivery,
+e-commerce, electricity, manufacturing, subscriptions, shipping, taxes,
+inventory, and service fees, with linear, nonlinear, threshold, branch and
+exception behavior.
+
+Run the full benchmark:
+
+```bash
+python phase2_benchmark.py --engine all --seeds 42 43 44 --budget 200 --models all
+```
+
+The runner uses a 60/20/20 train, validation and test split and a 200-row
+observation budget. It compares:
+
+1. Standard Decision Tree
+2. Random Forest
+3. Standard PySR
+4. Decision Tree partitioning with leaf-level PySR
+5. Residual-aware hybrid: fit global PySR, partition absolute residuals with a
+   decision tree, and fit separate PySR models in the discovered leaves.
+
+Validation rows select the partitioned/global prediction path but are never
+used for final test evaluation. The hybrid is residual-aware, not a claim of
+research novelty; the implementation is intentionally simple and CPU-friendly.
+
+Commit-safe artifacts are written to `results/phase2/`:
+
+- `experiment_results.csv` and `.json`: discovered equations, rules, metrics,
+  ground-truth comparison, failures and timing
+- `engine_catalog.csv` and `.json`: synthetic engine definitions and thresholds
+- `summary.csv` and `.json`: averaged model/engine results
+- `reproducibility.json`: actual configuration and environment
+- `test_results.txt`: actual automated test output
+- `*_by_engine.png`: performance and recovery graphs
+
+The compact report is `reports/phase2_report.md`. Large model artifacts remain
+under `models/phase2/` and are ignored by Git.
 
 ## Run experiments
 
@@ -140,6 +200,37 @@ failed. The short CPU search budget did not recover exact equations for the
 remaining datasets; those runs remain valid approximation results rather than
 claims of exact symbolic recovery.
 
+All 12 catalog formulas matched the official PMLB metadata and matched sampled
+dataset targets to floating-point precision. The representative PySR sweep
+showed that 4, 8, and 12 iterations all recovered `feynman_I_12_1` exactly;
+the 8- and 12-iteration runs improved mean test error on `feynman_I_6_2a`,
+while `feynman_I_15_3x` remained approximate.
+
+### Phase 2 actual run
+
+The full CPU run completed 150/150 engine/model/seed combinations with no
+failed experiments. It used 10 synthetic engines, 200 observations per engine,
+three seeds and the 60/20/20 split. Mean results were:
+
+| Model | Runs | Mean MAE | Norm. MAE | Mean RMSE | Norm. RMSE | Mean R² | Mean fit time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Standard Decision Tree | 30 | 600.724 | 0.091397 | 745.659 | 0.112252 | 0.769577 | 0.001 s |
+| Random Forest | 30 | 333.842 | 0.042803 | 420.885 | 0.054358 | 0.941886 | 0.057 s |
+| Standard PySR | 30 | 1047.34 | 0.091362 | 1284.52 | 0.111723 | 0.712282 | 0.221 s |
+| Decision-tree partition + leaf PySR | 30 | 443.735 | 0.050757 | 586.749 | 0.065419 | 0.907461 | 0.215 s |
+| Residual-aware hybrid | 30 | 589.656 | 0.057777 | 754.309 | 0.073617 | 0.875197 | 0.193 s |
+
+The two-branch smoke test recovered the hidden `amount <= 100` threshold and
+achieved R² above 0.999 for both partitioned approaches. In the full run,
+exact symbolic branch recovery was zero for all models under the intentionally
+short search budget. Threshold recovery was strongest for Random Forest
+(0.90 mean), while the residual-aware hybrid recovered the simple two-branch
+threshold in every seed. These are observed feasibility results, not claims of
+exact business-rule reconstruction.
+
+All automated tests completed with **14 passed**. The actual output is saved
+in `results/phase1/test_results.txt` and `results/phase2/test_results.txt`.
+
 ### Phase 0 retained results
 
 Results below were measured on the project's Apple Silicon environment
@@ -163,14 +254,20 @@ metrics, and actual-vs-predicted plots are saved under `results/`.
   expression rather than the simplest exact formula.
 - Phase 1 uses a 1,000-row budget and short CPU search limits; it is a
   reproducible feasibility benchmark, not a full SRBench leaderboard.
+- Phase 2 exact equation recovery is conservative: approximate constants are
+  not counted as exact symbolic recovery.
+- Phase 2 synthetic engines are controlled experimental data, not evidence
+  about real production systems.
+- Threshold recovery uses a fixed feature-scale tolerance and may overcount
+  incidental tree thresholds.
 - Julia must be downloaded and initialized successfully for PySR to run.
 - This Phase 0 implementation handles numeric tabular data, not conditional
   business logic or mixed data types.
 
 ## Recommended next steps
 
-1. Increase observation budgets and PySR search budgets for a stronger
-   Phase 1 follow-up.
-2. Add per-dataset equation recovery diagnostics and confidence intervals.
-3. Expand the catalog only after preserving the current reproducible baseline.
+1. Increase Phase 2 observation and PySR search budgets for stronger equation
+   recovery.
+2. Add numerical branch-equivalence diagnostics and confidence intervals.
+3. Test residual-aware splitting on additional controlled engine families.
 4. Add Active Learning only after the fixed-data benchmark is stable.

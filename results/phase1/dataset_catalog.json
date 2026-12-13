@@ -16,7 +16,13 @@
       "target": "float64"
     },
     "ground_truth_equation": "exp(-theta**2/2)/sqrt(2*pi)",
-    "complexity_category": "low"
+    "complexity_category": "low",
+    "official_formula": "exp(-theta**2/2)/sqrt(2*pi)",
+    "catalog_formula": "exp(-theta**2/2)/sqrt(2*pi)",
+    "formula_matches_official": true,
+    "target_numerical_mae": 1.5063471303644605e-17,
+    "target_numerical_max_abs_error": 1.1102230246251565e-16,
+    "target_matches_official_formula": true
   },
   {
     "dataset": "feynman_I_6_2",
@@ -37,7 +43,13 @@
       "target": "float64"
     },
     "ground_truth_equation": "exp(-(theta/sigma)**2/2)/(sqrt(2*pi)*sigma)",
-    "complexity_category": "low"
+    "complexity_category": "low",
+    "official_formula": "exp(-(theta/sigma)**2/2)/(sqrt(2*pi)*sigma)",
+    "catalog_formula": "exp(-(theta/sigma)**2/2)/(sqrt(2*pi)*sigma)",
+    "formula_matches_official": true,
+    "target_numerical_mae": 1.8077553343154306e-17,
+    "target_numerical_max_abs_error": 1.1102230246251565e-16,
+    "target_matches_official_formula": true
   },
   {
     "dataset": "feynman_I_6_2b",
@@ -60,7 +72,13 @@
       "target": "float64"
     },
     "ground_truth_equation": "exp(-((theta-theta1)/sigma)**2/2)/(sqrt(2*pi)*sigma)",
-    "complexity_category": "medium"
+    "complexity_category": "medium",
+    "official_formula": "exp(-((theta-theta1)/sigma)**2/2)/(sqrt(2*pi)*sigma)",
+    "catalog_formula": "exp(-((theta-theta1)/sigma)**2/2)/(sqrt(2*pi)*sigma)",
+    "formula_matches_official": true,
+    "target_numerical_mae": 2.829680934013368e-17,
+    "target_numerical_max_abs_error": 1.6653345369377348e-16,
+    "target_matches_official_formula": true
   },
   {
     "dataset": "feynman_I_12_1",
@@ -81,7 +99,13 @@
       "target": "float64"
     },
     "ground_truth_equation": "mu*Nn",
-    "complexity_category": "low"
+    "complexity_category": "low",
+    "official_formula": "mu*Nn",
+    "catalog_formula": "mu*Nn",
+    "formula_matches_official": true,
+    "target_numerical_mae": 1.1299849944634844e-15,
+    "target_numerical_max_abs_error": 1.0658141036401503e-14,
+    "target_matches_official_formula": true
   },
   {
     "dataset": "feynman_I_12_2",
@@ -106,7 +130,13 @@
       "target": "float64"
     },
     "ground_truth_equation": "q1*q2*r/(4*pi*epsilon*r**3)",
-    "complexity_category": "medium"
+    "complexity_category": "medium",
+    "official_formula": "q1*q2*r/(4*pi*epsilon*r**3)",
+    "catalog_formula": "q1*q2*r/(4*pi*epsilon*r**3)",
+    "formula_matches_official": true,
+    "target_numerical_mae": 1.2789465667073508e-17,
+    "target_numerical_max_abs_error": 2.220446049250313e-16,
+    "target_matches_official_formula": true
   },
   {
     "dataset": "feynman_I_12_5",
@@ -127,7 +157,13 @@
       "target": "float64"
     },
     "ground_truth_equation": "q2*Ef",
-    "complexity_category": "low"
+    "complexity_category": "low",
+    "official_formula": "q2*Ef",
+    "catalog_formula": "q2*Ef",
+    "formula_matches_official": true,
+    "target_numerical_mae": 1.2461143228392757e-15,
+    "target_numerical_max_abs_error": 1.0658141036401503e-14,
+    "target_matches_official_formula": true
   },
   {
     "dataset": "feynman_I_12_11",
@@ -154,7 +190,13 @@
       "target": "float64"
     },
     "ground_truth_equation": "q*(Ef+B*v*sin(theta))",
-    "complexity_category": "medium"
+    "complexity_category": "medium",
+    "official_formula": "q*(Ef+B*v*sin(theta))",
+    "catalog_formula": "q*(Ef+B*v*sin(theta))",
+    "formula_matches_official": true,
+    "target_numerical_mae": 5.524670998457992e-15,
+    "target_numerical_max_abs_error": 4.263256414560601e-14,
+    "target_matches_official_formula": true
   },
   {
     "dataset": "feynman_I_13_4",
@@ -179,7 +221,13 @@
       "target": "float64"
     },
     "ground_truth_equation": "1/2*m*(v**2+u**2+w**2)",
-    "complexity_category": "medium"
+    "complexity_category": "medium",
+    "official_formula": "1/2*m*(v**2+u**2+w**2)",
+    "catalog_formula": "1/2*m*(v**2+u**2+w**2)",
+    "formula_matches_official": true,
+    "target_numerical_mae": 7.399414414521743e-15,
+    "target_numerical_max_abs_error": 5.684341886080802e-14,
+    "target_matches_official_formula": true
   },
   {
     "dataset": "feynman_I_15_3x",
@@ -204,7 +252,13 @@
       "target": "float64"
     },
     "ground_truth_equation": "(x-u*t)/sqrt(1-u**2/c**2)",
-    "complexity_category": "high"
+    "complexity_category": "high",
+    "official_formula": "(x-u*t)/sqrt(1-u**2/c**2)",
+    "catalog_formula": "(x-u*t)/sqrt(1-u**2/c**2)",
+    "formula_matches_official": true,
+    "target_numerical_mae": 7.742695373735842e-16,
+    "target_numerical_max_abs_error": 5.329070518200751e-15,
+    "target_matches_official_formula": true
   },
   {
     "dataset": "feynman_I_18_4",
@@ -229,7 +283,13 @@
       "target": "float64"
     },
     "ground_truth_equation": "(m1*r1+m2*r2)/(m1+m2)",
-    "complexity_category": "medium"
+    "complexity_category": "medium",
+    "official_formula": "(m1*r1+m2*r2)/(m1+m2)",
+    "catalog_formula": "(m1*r1+m2*r2)/(m1+m2)",
+    "formula_matches_official": true,
+    "target_numerical_mae": 3.326228181776969e-16,
+    "target_numerical_max_abs_error": 2.220446049250313e-15,
+    "target_matches_official_formula": true
   },
   {
     "dataset": "feynman_I_24_6",
@@ -254,7 +314,13 @@
       "target": "float64"
     },
     "ground_truth_equation": "1/2*m*(omega**2+omega_0**2)*1/2*x**2",
-    "complexity_category": "high"
+    "complexity_category": "high",
+    "official_formula": "1/2*m*(omega**2+omega_0**2)*1/2*x**2",
+    "catalog_formula": "1/2*m*(omega**2+omega_0**2)*1/2*x**2",
+    "formula_matches_official": true,
+    "target_numerical_mae": 4.367839423480291e-15,
+    "target_numerical_max_abs_error": 5.684341886080802e-14,
+    "target_matches_official_formula": true
   },
   {
     "dataset": "feynman_I_25_13",
@@ -275,6 +341,12 @@
       "target": "float64"
     },
     "ground_truth_equation": "q/C",
-    "complexity_category": "low"
+    "complexity_category": "low",
+    "official_formula": "q/C",
+    "catalog_formula": "q/C",
+    "formula_matches_official": true,
+    "target_numerical_mae": 1.3455903058456897e-16,
+    "target_numerical_max_abs_error": 1.3322676295501878e-15,
+    "target_matches_official_formula": true
   }
 ]

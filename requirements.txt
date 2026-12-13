@@ -1,0 +1,7 @@
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+pysr==2.7.3
+pmlb==1.0.1.post3
+sympy==1.14.0
+matplotlib==3.10.8

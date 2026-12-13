@@ -12,4 +12,6 @@ results/*
 !results/phase2/**
 !results/phase2_1/
 !results/phase2_1/**
+!results/phase3/
+!results/phase3/**
 datasets/.pmlb_cache/

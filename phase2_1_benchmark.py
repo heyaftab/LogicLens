@@ -202,6 +202,58 @@ def expression_for_leaf(
     return ""
 
 
+def condition_mask(
+    condition: str,
+    feature_names: list[str],
+    X: np.ndarray,
+) -> np.ndarray:
+    if condition.strip().lower() == "otherwise":
+        return np.ones(X.shape[0], dtype=bool)
+    mask = np.ones(X.shape[0], dtype=bool)
+    clauses = re.split(r"\s+and\s+", condition.strip(), flags=re.I)
+    for clause in clauses:
+        match = re.match(
+            r"([A-Za-z_]\w*)\s*(<=|>=|=|>|<)\s*(-?\d+(?:\.\d+)?)",
+            clause,
+        )
+        if match is None:
+            raise ValueError(f"Unsupported condition clause: {clause}")
+        feature, operator, value_text = match.groups()
+        values = X[:, feature_names.index(feature)]
+        value = float(value_text)
+        if operator == "<=":
+            mask &= values <= value
+        elif operator == ">=":
+            mask &= values >= value
+        elif operator == "=":
+            mask &= values == value
+        elif operator == ">":
+            mask &= values > value
+        else:
+            mask &= values < value
+    return mask
+
+
+def ground_truth_branch_masks(
+    engine,
+    X: np.ndarray,
+) -> list[np.ndarray]:
+    masks = []
+    previous = np.zeros(X.shape[0], dtype=bool)
+    for condition in engine.truth_branch_conditions:
+        if condition.strip().lower() == "otherwise":
+            mask = ~previous
+        else:
+            mask = condition_mask(
+                condition,
+                engine.feature_names,
+                X,
+            ) & ~previous
+        masks.append(mask)
+        previous |= mask
+    return masks
+
+
 def evaluate_branch_recovery(
     exported_logic: dict,
     engine,
@@ -213,6 +265,7 @@ def evaluate_branch_recovery(
     independent = 0
     branch_count = len(engine.truth_branch_expressions)
     feature_names = engine.feature_names
+    truth_masks = ground_truth_branch_masks(engine, X_test)
     for leaf in exported_logic["leaves"]:
         expression = leaf["expression"]
         mask = np.ones(X_test.shape[0], dtype=bool)
@@ -229,29 +282,12 @@ def evaluate_branch_recovery(
         for truth_index, truth in enumerate(
             engine.truth_branch_expressions
         ):
-            condition = engine.truth_branch_conditions[truth_index]
-            condition_match = re.match(
-                r"([A-Za-z_]\w*)\s*(<=|>|>=|<|=)\s*([0-9.]+)",
-                condition,
-            )
-            if condition_match:
-                feature, operator, value = condition_match.groups()
-                low, high, _ = engine.domains[feature]
-                tolerance = max(
-                    0.01 * (high - low),
-                    0.01 * abs(float(value)),
-                    1e-6,
-                )
-                if not any(
-                    rule["feature"] == feature
-                    and abs(rule["threshold"] - float(value)) <= tolerance
-                    and (
-                        (operator == "<=" and rule["operator"] == "<=")
-                        or (operator == ">" and rule["operator"] == ">")
-                    )
-                    for rule in leaf["decision_path"]
-                ):
-                    continue
+            truth_mask = truth_masks[truth_index]
+            overlap = np.logical_and(mask, truth_mask).sum()
+            union = np.logical_or(mask, truth_mask).sum()
+            iou = overlap / union if union else 1.0
+            if iou < 0.95:
+                continue
             if exact_equivalence(expression, truth):
                 exact_matched.add(truth_index)
                 break

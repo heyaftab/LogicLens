@@ -6,6 +6,8 @@ from phase2_1_benchmark import (
     approximate_equivalence,
     evaluate_standard_pysr,
     exact_equivalence,
+    condition_mask,
+    ground_truth_branch_masks,
     threshold_metrics,
 )
 from phase2_1_models import ConditionalSymbolicModel
@@ -71,6 +73,28 @@ def test_rule_to_equation_mapping_and_export_consistency() -> None:
         rtol=1e-8,
         atol=1e-8,
     )
+
+
+def test_configured_max_depth_is_respected() -> None:
+    engine = get_engine("simple_two_branch")
+    X, y = generate_observations(engine, 200, seed=42)
+    model = ConditionalSymbolicModel(
+        model_factory=FakeSymbolic,
+        seed=42,
+        partition_method="standard",
+        max_depth=1,
+        min_samples_leaf=20,
+    )
+    model.fit(
+        X[:120],
+        y[:120],
+        engine.feature_names,
+        X[120:160],
+        y[120:160],
+    )
+
+    assert model.tree is not None
+    assert model.tree.get_depth() <= 1
 
 
 def test_global_model_fallback_export() -> None:
@@ -153,6 +177,43 @@ def test_independent_validation_rejects_bad_expression() -> None:
 
     assert not result["approximate_equivalent"]
     assert result["independent_numerical_mae"] > 1.0
+
+
+def test_complete_compound_condition_mask() -> None:
+    engine = get_engine("delivery_charge")
+    X = np.array(
+        [
+            [1.0, 20.0, 1.0, 0.0],
+            [3.0, 20.0, 1.0, 0.0],
+            [1.0, 60.0, 1.0, 0.0],
+            [1.0, 20.0, 0.0, 0.0],
+        ]
+    )
+
+    mask = condition_mask(
+        "weight <= 2 and distance <= 50 and is_member = 1",
+        engine.feature_names,
+        X,
+    )
+
+    np.testing.assert_array_equal(mask, [True, False, False, False])
+
+
+def test_ground_truth_branch_masks_use_complete_regions() -> None:
+    engine = get_engine("ecommerce_discounts")
+    X = np.array(
+        [
+            [120.0, 1.0, 1.0, 0.0],
+            [120.0, 5.0, 0.0, 0.0],
+            [20.0, 1.0, 0.0, 0.0],
+        ]
+    )
+
+    masks = ground_truth_branch_masks(engine, X)
+
+    np.testing.assert_array_equal(masks[0], [True, False, False])
+    np.testing.assert_array_equal(masks[1], [False, True, False])
+    np.testing.assert_array_equal(masks[2], [False, False, True])
 
 
 def test_reproducible_fixed_seed_split() -> None:

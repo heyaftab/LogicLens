@@ -5,6 +5,8 @@ relationships from numerical input-output observations with symbolic
 regression. Phase 0 established PySR equation discovery. Phase 1 adds
 reproducible benchmarking and baseline ML comparisons. Phase 2 adds a
 controlled synthetic business-logic benchmark and conditional hybrid learners.
+Phase 3 adds CPU-friendly Query-by-Committee active learning for data-efficient
+business-logic reconstruction.
 
 ## Project layout
 
@@ -12,6 +14,9 @@ controlled synthetic business-logic benchmark and conditional hybrid learners.
 - `phase1_benchmark.py` runs the reproducible Phase 1 benchmark.
 - `phase2_benchmark.py` runs the controlled Phase 2 business-logic benchmark.
 - `phase2_1_benchmark.py` runs Phase 2.1 reconstruction optimization.
+- `phase3_active_learning.py` implements the active-learning framework and
+  five sampling strategies.
+- `phase3_benchmark.py` runs the Phase 3 active-learning benchmark.
 - `business_engines.py` defines ten synthetic engines with separate hidden
   formulas and conditions.
 - `phase2_models.py` implements decision-tree partitioning and residual-aware
@@ -26,11 +31,17 @@ controlled synthetic business-logic benchmark and conditional hybrid learners.
 - `reports/phase1_report.md` is the compact Phase 1 experimental report.
 - `reports/phase2_report.md` is the compact Phase 2 research report.
 - `reports/phase2_1_report.md` is the Phase 2.1 research report.
+- `reports/phase2_1_correction_report.md` records the matched signed-residual
+  correction for medium and complex engines.
+- `reports/phase3_report.md` is the Phase 3 research report.
 - `tests/test_phase1.py` and `tests/test_phase2.py` verify loading, metrics,
   fixed-seed reproducibility, synthetic engines, and hybrid architecture.
 - `tests/test_phase2_1.py` verifies export consistency, global fallback,
   threshold metrics, exact/approximate recovery, independent validation, and
   real PySR integration.
+- `tests/test_phase3.py` verifies acquisition budget and duplicate controls,
+  initial-sample identity, reproducible selection, uncertainty, metrics,
+  test-set separation, and ground-truth isolation.
 - `.venv/` is the project Python environment (not committed).
 
 ## Environment and installation
@@ -224,6 +235,74 @@ Commit-safe artifacts are written to `results/phase2_1/`, including:
 The report is `reports/phase2_1_report.md`. Large model artifacts remain under
 `models/phase2_1/` and are ignored by Git.
 
+## Phase 3 data-efficient active learning
+
+Phase 3 keeps all previous evidence in separate result directories. It uses
+Query-by-Committee as the primary methodology with lightweight bootstrapped
+ExtraTrees regressors for candidate selection. PySR is used only for final
+conditional reconstruction.
+
+Run the full benchmark:
+
+```bash
+python phase3_benchmark.py --engine all --strategy all --seeds 42 43 44
+```
+
+The benchmark compares:
+
+- Random sampling
+- Diversity-based sampling
+- Query-by-Committee disagreement
+- Boundary-aware sampling using learned decision boundaries
+- Hybrid uncertainty, diversity and learned-boundary sampling
+
+Each run starts with 30 identical labelled observations, uses batches of 10,
+accounts for 10 validation queries, and evaluates checkpoints at 50, 100, 200
+and 500 total observations. Candidate, validation and test observations use
+different deterministic seeds. Test observations are never used for
+acquisition or model selection.
+
+The 45/45 completed experiments covered `simple_two_branch`, `service_fee`
+and `shipping_tiers`. Actual simple-engine sample-efficiency results were:
+
+| Strategy | Seed 42 exact target | Seed 43 exact target | Seed 44 exact target |
+| --- | ---: | ---: | ---: |
+| Random | Not reached | 200 | 100 |
+| Diversity | 100 | 100 | 200 |
+| Query-by-Committee | 100 | 200 | Not reached |
+| Boundary-aware | 50 | 50 | 500 |
+| Hybrid | 200 | 200 | 200 |
+
+The hybrid reached exact branch recovery by 200 observations for all three
+seeds. It therefore demonstrated more consistent data efficiency than random
+sampling on this simple controlled engine. However, exact branch recovery at
+the final 500-observation reconstruction remained stochastic: the hybrid's
+mean final exact recovery was 0.3333. This is a negative reliability result,
+not a claim of universal active-learning superiority.
+
+The representative medium and complex engines remained unresolved:
+
+- `service_fee`: exact branch recovery 0 for every strategy.
+- `shipping_tiers`: exact branch recovery 0 for every strategy.
+
+The matched signed-residual correction at 500 observations and 100 PySR
+iterations also produced zero exact or approximate branch recovery for both
+engines. Predictive R² remained high, confirming that R² alone is not a
+reconstruction metric.
+
+Commit-safe artifacts are written to `results/phase3/`, including:
+
+- `experiment_results.csv` and `.json`
+- `summary.csv` and `.json`
+- `reproducibility.json`
+- `test_results.txt`
+- `*_by_engine.png`
+- `phase2_1_correction/`
+
+The reports are `reports/phase3_report.md` and
+`reports/phase2_1_correction_report.md`. Large model artifacts remain under
+`models/phase3/` and are ignored by Git.
+
 ## Run experiments
 
 Run both experiments in sequence:
@@ -304,6 +383,9 @@ in `results/phase1/test_results.txt` and `results/phase2/test_results.txt`.
 Phase 2.1 automated tests completed with **21 passed**. The actual output is
 saved in `results/phase2_1/test_results.txt`.
 
+Phase 3 automated tests completed with **33 passed**. The actual output is
+saved in `results/phase3/test_results.txt`.
+
 ### Phase 0 retained results
 
 Results below were measured on the project's Apple Silicon environment
@@ -339,8 +421,10 @@ metrics, and actual-vs-predicted plots are saved under `results/`.
 
 ## Recommended next steps
 
-1. Increase Phase 2 observation and PySR search budgets for stronger equation
-   recovery.
-2. Add numerical branch-equivalence diagnostics and confidence intervals.
-3. Test residual-aware splitting on additional controlled engine families.
-4. Add Active Learning only after the fixed-data benchmark is stable.
+1. Improve medium/complex branch reconstruction before expanding the engine
+   catalog.
+2. Investigate the stochastic final-reconstruction failures observed after
+   successful learning-curve targets.
+3. Add confidence intervals and seed-level uncertainty to active-learning
+   comparisons.
+4. Test additional CPU-friendly candidate-selection models and stopping rules.

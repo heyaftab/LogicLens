@@ -176,6 +176,12 @@ def _prune_tree_by_validation(
         val_node_mask = decision_paths[:, node_id].toarray().ravel().astype(bool)
         val_left_mask = decision_paths[:, left].toarray().ravel().astype(bool)
         val_right_mask = decision_paths[:, right].toarray().ravel().astype(bool)
+        if (
+            val_node_mask.sum() == 0
+            or val_left_mask.sum() == 0
+            or val_right_mask.sum() == 0
+        ):
+            continue
         parent_error = np.mean(
             np.abs(
                 y_val[val_node_mask]
@@ -398,7 +404,7 @@ class ConditionalSymbolicModel:
             np.mean(np.abs(y_val - global_val))
         )
 
-        candidate_depths = [1, 2]
+        candidate_depths = list(range(1, self.max_depth + 1))
         best = None
         candidate_errors = {}
         candidate_trees = {}
@@ -449,12 +455,13 @@ class ConditionalSymbolicModel:
             return self
 
         selected_depth = int(best[0][1])
-        if (
-            selected_depth == 2
-            and 1 in candidate_errors
-            and candidate_errors[2] > 0.80 * candidate_errors[1]
-        ):
-            selected_depth = 1
+        for depth in range(selected_depth - 1, 0, -1):
+            if (
+                depth in candidate_errors
+                and candidate_errors[selected_depth]
+                > 0.80 * candidate_errors[depth]
+            ):
+                selected_depth = depth
         self.selected_depth = selected_depth
         self.tree = candidate_trees[selected_depth]
         self.tree = _prune_tree_by_validation(

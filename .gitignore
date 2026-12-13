@@ -6,4 +6,6 @@ __pycache__/
 models/*/
 results/*
 !results/.gitkeep
+!results/phase1/
+!results/phase1/**
 datasets/.pmlb_cache/

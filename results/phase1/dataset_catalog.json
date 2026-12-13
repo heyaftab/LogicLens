@@ -1,0 +1,280 @@
+[
+  {
+    "dataset": "feynman_I_6_2a",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_6_2a/feynman_I_6_2a.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 2,
+    "features": [
+      "theta"
+    ],
+    "feature_count": 1,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "theta": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "exp(-theta**2/2)/sqrt(2*pi)",
+    "complexity_category": "low"
+  },
+  {
+    "dataset": "feynman_I_6_2",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_6_2/feynman_I_6_2.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 3,
+    "features": [
+      "sigma",
+      "theta"
+    ],
+    "feature_count": 2,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "sigma": "float64",
+      "theta": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "exp(-(theta/sigma)**2/2)/(sqrt(2*pi)*sigma)",
+    "complexity_category": "low"
+  },
+  {
+    "dataset": "feynman_I_6_2b",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_6_2b/feynman_I_6_2b.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 4,
+    "features": [
+      "sigma",
+      "theta",
+      "theta1"
+    ],
+    "feature_count": 3,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "sigma": "float64",
+      "theta": "float64",
+      "theta1": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "exp(-((theta-theta1)/sigma)**2/2)/(sqrt(2*pi)*sigma)",
+    "complexity_category": "medium"
+  },
+  {
+    "dataset": "feynman_I_12_1",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_12_1/feynman_I_12_1.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 3,
+    "features": [
+      "mu",
+      "Nn"
+    ],
+    "feature_count": 2,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "mu": "float64",
+      "Nn": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "mu*Nn",
+    "complexity_category": "low"
+  },
+  {
+    "dataset": "feynman_I_12_2",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_12_2/feynman_I_12_2.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 5,
+    "features": [
+      "q1",
+      "q2",
+      "epsilon",
+      "r"
+    ],
+    "feature_count": 4,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "q1": "float64",
+      "q2": "float64",
+      "epsilon": "float64",
+      "r": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "q1*q2*r/(4*pi*epsilon*r**3)",
+    "complexity_category": "medium"
+  },
+  {
+    "dataset": "feynman_I_12_5",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_12_5/feynman_I_12_5.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 3,
+    "features": [
+      "q2",
+      "Ef"
+    ],
+    "feature_count": 2,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "q2": "float64",
+      "Ef": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "q2*Ef",
+    "complexity_category": "low"
+  },
+  {
+    "dataset": "feynman_I_12_11",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_12_11/feynman_I_12_11.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 6,
+    "features": [
+      "q",
+      "Ef",
+      "B",
+      "v",
+      "theta"
+    ],
+    "feature_count": 5,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "q": "float64",
+      "Ef": "float64",
+      "B": "float64",
+      "v": "float64",
+      "theta": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "q*(Ef+B*v*sin(theta))",
+    "complexity_category": "medium"
+  },
+  {
+    "dataset": "feynman_I_13_4",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_13_4/feynman_I_13_4.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 5,
+    "features": [
+      "m",
+      "v",
+      "u",
+      "w"
+    ],
+    "feature_count": 4,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "m": "float64",
+      "v": "float64",
+      "u": "float64",
+      "w": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "1/2*m*(v**2+u**2+w**2)",
+    "complexity_category": "medium"
+  },
+  {
+    "dataset": "feynman_I_15_3x",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_15_3x/feynman_I_15_3x.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 5,
+    "features": [
+      "x",
+      "u",
+      "c",
+      "t"
+    ],
+    "feature_count": 4,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "x": "float64",
+      "u": "float64",
+      "c": "float64",
+      "t": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "(x-u*t)/sqrt(1-u**2/c**2)",
+    "complexity_category": "high"
+  },
+  {
+    "dataset": "feynman_I_18_4",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_18_4/feynman_I_18_4.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 5,
+    "features": [
+      "m1",
+      "m2",
+      "r1",
+      "r2"
+    ],
+    "feature_count": 4,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "m1": "float64",
+      "m2": "float64",
+      "r1": "float64",
+      "r2": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "(m1*r1+m2*r2)/(m1+m2)",
+    "complexity_category": "medium"
+  },
+  {
+    "dataset": "feynman_I_24_6",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_24_6/feynman_I_24_6.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 5,
+    "features": [
+      "m",
+      "omega",
+      "omega_0",
+      "x"
+    ],
+    "feature_count": 4,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "m": "float64",
+      "omega": "float64",
+      "omega_0": "float64",
+      "x": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "1/2*m*(omega**2+omega_0**2)*1/2*x**2",
+    "complexity_category": "high"
+  },
+  {
+    "dataset": "feynman_I_25_13",
+    "provenance": "https://media.githubusercontent.com/media/EpistasisLab/pmlb/master/datasets/feynman_I_25_13/feynman_I_25_13.tsv.gz",
+    "source": "PMLB/SRBench official Feynman dataset",
+    "rows": 100000,
+    "columns": 3,
+    "features": [
+      "q",
+      "C"
+    ],
+    "feature_count": 2,
+    "target": "target",
+    "missing_values": 0,
+    "dtypes": {
+      "q": "float64",
+      "C": "float64",
+      "target": "float64"
+    },
+    "ground_truth_equation": "q/C",
+    "complexity_category": "low"
+  }
+]

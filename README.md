@@ -11,10 +11,13 @@ controlled synthetic business-logic benchmark and conditional hybrid learners.
 - `first_experiment.py` runs synthetic and PMLB experiments.
 - `phase1_benchmark.py` runs the reproducible Phase 1 benchmark.
 - `phase2_benchmark.py` runs the controlled Phase 2 business-logic benchmark.
+- `phase2_1_benchmark.py` runs Phase 2.1 reconstruction optimization.
 - `business_engines.py` defines ten synthetic engines with separate hidden
   formulas and conditions.
 - `phase2_models.py` implements decision-tree partitioning and residual-aware
   symbolic-regression hybrids.
+- `phase2_1_models.py` implements validation-controlled conditional
+  reconstruction, postprocessing, and rule-tree export.
 - `download_dataset.py` downloads the academic benchmark through the official
   PMLB Python interface.
 - `datasets/` stores downloaded datasets and the ignored PMLB cache.
@@ -22,8 +25,12 @@ controlled synthetic business-logic benchmark and conditional hybrid learners.
 - `results/` stores metrics, test predictions, and plots.
 - `reports/phase1_report.md` is the compact Phase 1 experimental report.
 - `reports/phase2_report.md` is the compact Phase 2 research report.
+- `reports/phase2_1_report.md` is the Phase 2.1 research report.
 - `tests/test_phase1.py` and `tests/test_phase2.py` verify loading, metrics,
   fixed-seed reproducibility, synthetic engines, and hybrid architecture.
+- `tests/test_phase2_1.py` verifies export consistency, global fallback,
+  threshold metrics, exact/approximate recovery, independent validation, and
+  real PySR integration.
 - `.venv/` is the project Python environment (not committed).
 
 ## Environment and installation
@@ -154,6 +161,69 @@ Commit-safe artifacts are written to `results/phase2/`:
 The compact report is `reports/phase2_report.md`. Large model artifacts remain
 under `models/phase2/` and are ignored by Git.
 
+## Phase 2.1 reconstruction optimization
+
+Phase 2.1 preserves all Phase 2 evidence in a separate result directory.
+It diagnoses conditional reconstruction on the simple two-branch engine,
+compares four partition strategies, and improves exact equation recovery
+without hardcoding ground-truth formulas.
+
+Run the full suite:
+
+```bash
+python phase2_1_benchmark.py --mode all
+```
+
+The suite performs:
+
+- Standard PySR budget sweep: 200, 500, 1000, and 2000 observations;
+  4, 20, 50, and 100 iterations; three seeds.
+- Four partition strategies: standard output variance, absolute residual,
+  signed residual, and regression-aware local-error splitting.
+- Validation-controlled depth selection and unnecessary-branch pruning.
+- Deterministic coefficient simplification and validation-controlled
+  postprocessing.
+- Full rule-tree export with decision paths, expressions, training counts,
+  validation errors, and global fallback.
+- Exact SymPy equivalence, approximate numerical equivalence, independent
+  validation, branch recovery, threshold precision/recall/F1, false-positive
+  thresholds, normalized error, R², complexity and timing.
+
+The Phase 2.1 suite completed 78/78 experiments. The key successful
+configuration was signed-residual partitioning with 500 observations and 100
+PySR iterations:
+
+| Seed | R² | Exact branch recovery | Threshold precision | Threshold recall | Threshold F1 | False positives |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 42 | 1.000000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 |
+| 43 | 1.000000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 |
+| 44 | 1.000000 | 1.0000 | 1.0000 | 1.0000 | 1.0000 | 0 |
+
+This demonstrates reliable exact conditional formula reconstruction on the
+simple benchmark under that controlled configuration. It is not a claim that
+the same search budget reconstructs every medium or complex engine.
+
+The representative medium and complex engines remained negative:
+
+- `shipping_tiers`: mean R² 0.876113, exact branch recovery 0.
+- `service_fee`: mean R² 0.995574, exact branch recovery 0.
+
+Standard PySR without conditional partitioning remained at zero exact
+recovery across all budget configurations, despite R² approaching 0.9995.
+This confirms that predictive accuracy alone is an incorrect reconstruction
+criterion.
+
+Commit-safe artifacts are written to `results/phase2_1/`, including:
+
+- `experiment_results.csv` and `.json`
+- `summary.csv` and `.json`
+- `reproducibility.json`
+- `test_results.txt`
+- `*_by_engine.png`
+
+The report is `reports/phase2_1_report.md`. Large model artifacts remain under
+`models/phase2_1/` and are ignored by Git.
+
 ## Run experiments
 
 Run both experiments in sequence:
@@ -230,6 +300,9 @@ exact business-rule reconstruction.
 
 All automated tests completed with **14 passed**. The actual output is saved
 in `results/phase1/test_results.txt` and `results/phase2/test_results.txt`.
+
+Phase 2.1 automated tests completed with **21 passed**. The actual output is
+saved in `results/phase2_1/test_results.txt`.
 
 ### Phase 0 retained results
 

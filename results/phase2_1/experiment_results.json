@@ -1,0 +1,3581 @@
+[
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 5.384456917003263,
+    "discovered_expression": "sqrt(amount) + amount + 3.5839983",
+    "expression_complexity": 4,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.815619575975402,
+    "independent_numerical_max_abs_error": 8.855698640591896,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.8709205491689063,
+    "rmse": 2.3869274416061717,
+    "r2": 0.9982853100058509,
+    "normalized_mae": 0.009471478302164694,
+    "normalized_rmse": 0.01208374748038182
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 0.07235795899759978,
+    "discovered_expression": "sqrt(amount) + amount + 3.6169403",
+    "expression_complexity": 4,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.771483846874576,
+    "independent_numerical_max_abs_error": 8.382295774394379,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 2.076362100206044,
+    "rmse": 2.8160534940830644,
+    "r2": 0.9971853122965981,
+    "normalized_mae": 0.010473723244120686,
+    "normalized_rmse": 0.014204923570285853
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 0.11192324996227399,
+    "discovered_expression": "(amount + 9.700492)*1.0362903",
+    "expression_complexity": 2,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.8670059352497206,
+    "independent_numerical_max_abs_error": 9.63061892572432,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 2.5459756118693484,
+    "rmse": 3.1702279146357086,
+    "r2": 0.9966874081005261,
+    "normalized_mae": 0.013213888031802911,
+    "normalized_rmse": 0.01645382481434469
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 0.22766783297993243,
+    "discovered_expression": "sqrt(amount) + amount + 2.33097874953899*customer_type + sin(sqrt(amount) + 4.1115484) + 2.69928064",
+    "expression_complexity": 11,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.7348691815101054,
+    "independent_numerical_max_abs_error": 8.145686069390905,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.3409944024144338,
+    "rmse": 1.7978642681849517,
+    "r2": 0.9990272057813544,
+    "normalized_mae": 0.0067887433228710345,
+    "normalized_rmse": 0.009101633104578006
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 0.22793900000397116,
+    "discovered_expression": "2.54295615377065*sqrt(amount) + 0.8966251*amount + 2*customer_type - 0.87357724",
+    "expression_complexity": 8,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.892651590261269,
+    "independent_numerical_max_abs_error": 10.10141377789165,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.8081065920689199,
+    "rmse": 2.299138007021266,
+    "r2": 0.9981238027437028,
+    "normalized_mae": 0.009120571040725917,
+    "normalized_rmse": 0.011597464229957943
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 0.2484163329936564,
+    "discovered_expression": "amount*(1.2344022 + amount*(-0.00097414723)) + 2.8489544",
+    "expression_complexity": 4,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 4.617225145907393,
+    "independent_numerical_max_abs_error": 16.001757562738817,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.4150454600502136,
+    "rmse": 1.7098232451408966,
+    "r2": 0.9990364164036195,
+    "normalized_mae": 0.007344238562947436,
+    "normalized_rmse": 0.00887416706198407
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 0.5543071660213172,
+    "discovered_expression": "sqrt(amount*sqrt(18.147865*amount**(3/2) - 14.238685))",
+    "expression_complexity": 9,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.179224167958938,
+    "independent_numerical_max_abs_error": 13.064583603552563,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.5410790538225008,
+    "rmse": 1.9872389786442548,
+    "r2": 0.9988114775957102,
+    "normalized_mae": 0.007801665777140686,
+    "normalized_rmse": 0.01006033680896074
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 0.5541935410001315,
+    "discovered_expression": "0.68133813*amount + sqrt(63.340313*amount + 2302.72377764927) + exp(customer_type) - 47.1369409005957",
+    "expression_complexity": 9,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.0628640528530604,
+    "independent_numerical_max_abs_error": 11.834112977733241,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.4800174999736138,
+    "rmse": 1.8776993515879268,
+    "r2": 0.9987485873882285,
+    "normalized_mae": 0.007465602309751649,
+    "normalized_rmse": 0.009471615448117282
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 0.6173287080018781,
+    "discovered_expression": "(1.2527581 + amount*(-0.0010521238))*(amount + exp(customer_type))",
+    "expression_complexity": 5,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 4.589543105972751,
+    "independent_numerical_max_abs_error": 15.450821344802819,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 0.9806098167443242,
+    "rmse": 1.2064638639896095,
+    "r2": 0.9995202493178036,
+    "normalized_mae": 0.005089470716426965,
+    "normalized_rmse": 0.006261677582005485
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 1.0961258329916745,
+    "discovered_expression": "-0.0009518721*amount**2 + customer_type + 1.2283311315633*sqrt(amount*sqrt(amount**2)) + 2.722687",
+    "expression_complexity": 12,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.766071659412786,
+    "independent_numerical_max_abs_error": 14.08593942359633,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.0082008497525012,
+    "rmse": 1.2827556858966416,
+    "r2": 0.9995047835352514,
+    "normalized_mae": 0.0051039860975906825,
+    "normalized_rmse": 0.006493911594132354
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 1.1710602919920348,
+    "discovered_expression": "amount*(1.1548036 - 3.2634762e-6*amount*amount) - customer_type + customer_type*3.0569708 + 3.5649154",
+    "expression_complexity": 7,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.9810576138457727,
+    "independent_numerical_max_abs_error": 15.174086419173477,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.0743118316792633,
+    "rmse": 1.3541810226695696,
+    "r2": 0.9993491185991681,
+    "normalized_mae": 0.005419114903790815,
+    "normalized_rmse": 0.006830849615524161
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 200,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 120,
+    "validation_samples": 40,
+    "test_samples": 40,
+    "training_seconds": 1.2996006250032224,
+    "discovered_expression": "amount*(amount*amount*(-3.239924e-6) + 1.153563) + exp(customer_type) - 1*(-2.697954)",
+    "expression_complexity": 7,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 4.441447963369959,
+    "independent_numerical_max_abs_error": 16.482839917824663,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 0.9445510694307059,
+    "rmse": 1.108586036259728,
+    "r2": 0.9995949340181449,
+    "normalized_mae": 0.004902321928611444,
+    "normalized_rmse": 0.0057536810990897955
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 0.09055274998536333,
+    "discovered_expression": "customer_type + (amount*(-0.09249316) - 0.5082844)*(amount*0.0078011584 - 12.719583)",
+    "expression_complexity": 7,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.4984286507009235,
+    "independent_numerical_max_abs_error": 12.858632362449754,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.934922343807754,
+    "rmse": 2.143359755098812,
+    "r2": 0.9986834466465835,
+    "normalized_mae": 0.009572555801637935,
+    "normalized_rmse": 0.010603748995058856
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 0.11086570896441117,
+    "discovered_expression": "sqrt(amount) + amount + 4.311256",
+    "expression_complexity": 4,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.7133837076736587,
+    "independent_numerical_max_abs_error": 7.9270564725341615,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 2.2025312594322886,
+    "rmse": 2.9962280719491563,
+    "r2": 0.997549114139121,
+    "normalized_mae": 0.010899695396831761,
+    "normalized_rmse": 0.014827473246441028
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 0.09382187499431893,
+    "discovered_expression": "amount*1.0397145 + 9.401631",
+    "expression_complexity": 2,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.5418102140204377,
+    "independent_numerical_max_abs_error": 9.389587298194925,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 2.3505550779718805,
+    "rmse": 2.9872012566975266,
+    "r2": 0.997433751336072,
+    "normalized_mae": 0.011676541980844017,
+    "normalized_rmse": 0.014839125109612064
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 0.36371891701128334,
+    "discovered_expression": "1.6156753 - (amount*(-(-0.0009774638)*amount - 1.233191) + customer_type/(-0.7782523) - sin(customer_type) - 0.5986321)",
+    "expression_complexity": 8,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.207796518871579,
+    "independent_numerical_max_abs_error": 15.199916822250799,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.1450528568021745,
+    "rmse": 1.435334874912755,
+    "r2": 0.9994095885188016,
+    "normalized_mae": 0.005664869395219922,
+    "normalized_rmse": 0.00710096879500632
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 0.35086154198506847,
+    "discovered_expression": "2*sqrt(amount) + 0.92657129*amount + 2*customer_type + 1.0987636",
+    "expression_complexity": 8,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.1758197473492458,
+    "independent_numerical_max_abs_error": 10.048259879661913,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.7258020300499302,
+    "rmse": 2.3320665172071036,
+    "r2": 0.9985152435648023,
+    "normalized_mae": 0.008540499192563864,
+    "normalized_rmse": 0.011540728229782105
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 0.38199745799647644,
+    "discovered_expression": "amount*amount*(amount + 0.6495821)*(-3.0908282e-6) + customer_type + customer_type + (amount + 3.2466724)*1.1487806",
+    "expression_complexity": 9,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.102550694533377,
+    "independent_numerical_max_abs_error": 16.024667330535834,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 0.8587657268142084,
+    "rmse": 1.100935537954359,
+    "r2": 0.9996514271547422,
+    "normalized_mae": 0.004265977068492282,
+    "normalized_rmse": 0.005468972051579789
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.0991717079887167,
+    "discovered_expression": "-amount*(0.00088480656*amount - 1.2184355) + 2.2312875*customer_type - sin(sqrt(amount) + customer_type) + 2.4173423",
+    "expression_complexity": 11,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.1286664972095473,
+    "independent_numerical_max_abs_error": 15.245682648779024,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 0.8787436839751698,
+    "rmse": 1.1962884141688988,
+    "r2": 0.9995898713455427,
+    "normalized_mae": 0.004347369793474754,
+    "normalized_rmse": 0.005918344803931064
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 0.7823808749672025,
+    "discovered_expression": "2*sqrt(amount) + 0.92566201*amount + customer_type + 1.7843218",
+    "expression_complexity": 7,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.1889941032244953,
+    "independent_numerical_max_abs_error": 9.80751892746244,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.76099131460087,
+    "rmse": 2.3613904722336168,
+    "r2": 0.9984776694518799,
+    "normalized_mae": 0.008714640867600315,
+    "normalized_rmse": 0.011685844071498589
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 0.8790272920159623,
+    "discovered_expression": "amount*amount*amount*(-3.1175064e-6) + (amount + customer_type + 3.6056705)*1.1491942",
+    "expression_complexity": 7,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.1297478091899724,
+    "independent_numerical_max_abs_error": 15.659342015193118,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 0.9181494833981761,
+    "rmse": 1.16477165808063,
+    "r2": 0.9996098322592974,
+    "normalized_mae": 0.004560969912195907,
+    "normalized_rmse": 0.0057860823135489495
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 2.2457132499548607,
+    "discovered_expression": "-amount*(0.000875958*amount - 1.2172136) + 2.0501547*customer_type - sin(sqrt(amount) + 0.43488437) + 2.4772105",
+    "expression_complexity": 11,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.080211223215439,
+    "independent_numerical_max_abs_error": 14.984159920333752,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 0.8071368755257755,
+    "rmse": 1.1044399499939002,
+    "r2": 0.9996504313035293,
+    "normalized_mae": 0.0039931125945475345,
+    "normalized_rmse": 0.005463946956170578
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.7860052500036545,
+    "discovered_expression": "((amount - 17.252123)*amount*0.004744847 - 1572.49)*(-0.0007313826)*amount + customer_type + customer_type + 3.7991462",
+    "expression_complexity": 8,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.1818051391483193,
+    "independent_numerical_max_abs_error": 15.712495286928117,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.1498838675485739,
+    "rmse": 1.3560871459933324,
+    "r2": 0.9994979481775217,
+    "normalized_mae": 0.005690445411086163,
+    "normalized_rmse": 0.0067108862857619975
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.8572480829898268,
+    "discovered_expression": "amount*amount*amount*(-3.1175562e-6) + (amount + customer_type + 3.605522)*1.1491959",
+    "expression_complexity": 7,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.1297832007325006,
+    "independent_numerical_max_abs_error": 15.659561020392204,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 0.9181365160112507,
+    "rmse": 1.1647654082236951,
+    "r2": 0.9996098364463603,
+    "normalized_mae": 0.004560905495820713,
+    "normalized_rmse": 0.005786051266960185
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 0.112672749964986,
+    "discovered_expression": "sqrt(amount) + amount + 4.0226636",
+    "expression_complexity": 4,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.0691714727822874,
+    "independent_numerical_max_abs_error": 8.776597697316475,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 2.5143675265825065,
+    "rmse": 3.2778629401451154,
+    "r2": 0.9972669180633288,
+    "normalized_mae": 0.012367651903520257,
+    "normalized_rmse": 0.016123127348158576
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 0.09758133295690641,
+    "discovered_expression": "sqrt(amount) + amount + 4.13356264",
+    "expression_complexity": 4,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.650155868104852,
+    "independent_numerical_max_abs_error": 8.51840283949457,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 2.245684814583302,
+    "rmse": 3.019105449083166,
+    "r2": 0.9970921910267477,
+    "normalized_mae": 0.011094197373194269,
+    "normalized_rmse": 0.01491507246480181
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 0.19473958300659433,
+    "discovered_expression": "1.0447348*amount + 2.186103*customer_type - sin(1.0357279*sqrt(amount)) - sin(sqrt(0.250653*amount + 0.2688730167006)) + 7.766399",
+    "expression_complexity": 15,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.3236209885465717,
+    "independent_numerical_max_abs_error": 9.841479144098798,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.637362268959735,
+    "rmse": 2.093685547132345,
+    "r2": 0.9988718013154385,
+    "normalized_mae": 0.00802096654893013,
+    "normalized_rmse": 0.010256362966148203
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 0.5623401670018211,
+    "discovered_expression": "2.35617826150739*sqrt(amount) + 0.90254956*amount + customer_type",
+    "expression_complexity": 6,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 4.029669760941248,
+    "independent_numerical_max_abs_error": 12.065238016649886,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.9399223640419123,
+    "rmse": 2.5296865339049037,
+    "r2": 0.9983721870864614,
+    "normalized_mae": 0.00954207539855339,
+    "normalized_rmse": 0.012443002920453092
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 0.5464755420107394,
+    "discovered_expression": "sqrt(amount) + amount + 4.1335864",
+    "expression_complexity": 4,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.650141612104849,
+    "independent_numerical_max_abs_error": 8.518379079494565,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 2.2456800625833013,
+    "rmse": 3.0191018387755593,
+    "r2": 0.9970921979811777,
+    "normalized_mae": 0.011094173897225789,
+    "normalized_rmse": 0.014915054629055268
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 0.8108456669724546,
+    "discovered_expression": "1.0312933*amount + 3.080131*customer_type - 3.080131*sin(0.47937474*sqrt(amount)) - sin(sqrt(1.0123328*amount + 1.0123328*customer_type)) + 7.949694",
+    "expression_complexity": 17,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.2571396188994526,
+    "independent_numerical_max_abs_error": 13.150306999598513,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 0.9289608288949611,
+    "rmse": 1.2951378789766046,
+    "r2": 0.9995682874343522,
+    "normalized_mae": 0.00455071176067031,
+    "normalized_rmse": 0.006344507749115066
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 1.3151197499828413,
+    "discovered_expression": "amount*amount*(-0.00092802953) + amount*0.2233052 + amount + customer_type*2.2111745 + 2.3941946",
+    "expression_complexity": 7,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.73338079143973,
+    "independent_numerical_max_abs_error": 14.738780452984486,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.122685331313889,
+    "rmse": 1.4799616463517657,
+    "r2": 0.999442850182034,
+    "normalized_mae": 0.005522256085509807,
+    "normalized_rmse": 0.007279624111880516
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 1.593045792018529,
+    "discovered_expression": "sqrt(amount) + amount + exp(customer_type) + sin(0.783974514891906*sqrt(amount)) + sin(0.783975318489045*sqrt(amount)) + 2.2597013",
+    "expression_complexity": 16,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.409662721510569,
+    "independent_numerical_max_abs_error": 9.673975214146168,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.472436440063254,
+    "rmse": 1.984901730388061,
+    "r2": 0.9987431387723541,
+    "normalized_mae": 0.007274173285344322,
+    "normalized_rmse": 0.009805869203157111
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 1.9878632909967564,
+    "discovered_expression": "amount + customer_type - 5.252328*sin(0.43594342*sqrt(amount)) - sin(sqrt(amount)) + 11.209413",
+    "expression_complexity": 12,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.3205352927891387,
+    "independent_numerical_max_abs_error": 14.758157156313672,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 0.7266840540582679,
+    "rmse": 0.9981197832300532,
+    "r2": 0.9997435941048379,
+    "normalized_mae": 0.003559816052769711,
+    "normalized_rmse": 0.004889501575115706
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 2.734077792032622,
+    "discovered_expression": "(amount*amount*(-0.00082680874) + amount + exp(customer_type))*1.2477901",
+    "expression_complexity": 7,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.850295211960605,
+    "independent_numerical_max_abs_error": 15.112040178094702,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.1754169324225037,
+    "rmse": 1.5329584756409875,
+    "r2": 0.999402233113404,
+    "normalized_mae": 0.005781631884764201,
+    "normalized_rmse": 0.007540304513496367
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 3.5037683750269935,
+    "discovered_expression": "(1.2519292 + amount*(-0.0010443582))*(amount + exp(customer_type))",
+    "expression_complexity": 5,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.0435029030534895,
+    "independent_numerical_max_abs_error": 15.230451051398404,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.3208399096626366,
+    "rmse": 1.6270130422051037,
+    "r2": 0.9991555160946645,
+    "normalized_mae": 0.006525251700964295,
+    "normalized_rmse": 0.008037817106731437
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 4.278191416990012,
+    "discovered_expression": "amount + customer_type - 5.253256*sin(0.43598625*sqrt(amount)) - sin(sqrt(amount)) + 11.208909",
+    "expression_complexity": 12,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.321429087462717,
+    "independent_numerical_max_abs_error": 14.761646343217052,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 0.7267628710823605,
+    "rmse": 0.9979763841899871,
+    "r2": 0.9997436677747894,
+    "normalized_mae": 0.00356020215468846,
+    "normalized_rmse": 0.0048887991044863745
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 5.946817583986558,
+    "discovered_expression": "(amount - 1*(-8.324271))*1.0461979",
+    "expression_complexity": 2,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.464343695474631,
+    "independent_numerical_max_abs_error": 8.987859505021191,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 2.670079467185073,
+    "rmse": 3.3573521559280617,
+    "r2": 0.9970284720197057,
+    "normalized_mae": 0.013029998577183814,
+    "normalized_rmse": 0.016383892072308663
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 0.1489740409888327,
+    "discovered_expression": "-sqrt(amount) + amount*(1.34488452 - 0.00125650000000022*amount) + 5.271725",
+    "expression_complexity": 7,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.6209330062968728,
+    "independent_numerical_max_abs_error": 16.493862618734852,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.4305303029314842,
+    "rmse": 1.7400773818083797,
+    "r2": 0.9991514859388138,
+    "normalized_mae": 0.0070034078562252605,
+    "normalized_rmse": 0.008518848975952356
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 4,
+    "timeout_seconds": 30,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 0.10870462498860434,
+    "discovered_expression": "sqrt(amount) + amount + 3.953554",
+    "expression_complexity": 4,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.800866513127708,
+    "independent_numerical_max_abs_error": 8.824471623814958,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 2.3624385708198306,
+    "rmse": 3.126532213310062,
+    "r2": 0.997125835169046,
+    "normalized_mae": 0.011646525924765724,
+    "normalized_rmse": 0.015413411771504563
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 0.36448187503265217,
+    "discovered_expression": "sqrt(amount) + amount + 2*customer_type - sin(sqrt(amount + 10.804783)) - sin(sqrt(amount + 23.219713)) + 3.26405447",
+    "expression_complexity": 16,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.842342493498445,
+    "independent_numerical_max_abs_error": 9.209496670955645,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.5027123909029358,
+    "rmse": 2.0603568961310956,
+    "r2": 0.9988808947302519,
+    "normalized_mae": 0.007333242533048757,
+    "normalized_rmse": 0.010054549969399173
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 0.3908144169836305,
+    "discovered_expression": "-sqrt(amount) + amount*(1.34488452 - 0.00125650000000022*amount) + 5.271725",
+    "expression_complexity": 7,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.6209330062968728,
+    "independent_numerical_max_abs_error": 16.493862618734852,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.4305303029314842,
+    "rmse": 1.7400773818083797,
+    "r2": 0.9991514859388138,
+    "normalized_mae": 0.0070034078562252605,
+    "normalized_rmse": 0.008518848975952356
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 0.3549033749732189,
+    "discovered_expression": "sqrt(amount) + 0.85341877*amount + 2.028557*customer_type + sqrt(4.8749156*amount + 4.8749156*customer_type) - 2.95812902968868",
+    "expression_complexity": 13,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.4262400062636913,
+    "independent_numerical_max_abs_error": 11.636371558583022,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.9045121561238023,
+    "rmse": 2.2820376688261366,
+    "r2": 0.9984688015761303,
+    "normalized_mae": 0.009389006120328426,
+    "normalized_rmse": 0.011250159559514942
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 0.9016337089706212,
+    "discovered_expression": "amount*(1.2280587 + amount*(-0.00095569587)) + 3.3555584",
+    "expression_complexity": 4,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.671594639302414,
+    "independent_numerical_max_abs_error": 15.960767835899958,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.3231920573935967,
+    "rmse": 1.6378007859053503,
+    "r2": 0.9992928554803983,
+    "normalized_mae": 0.006457182580919955,
+    "normalized_rmse": 0.00799247444592182
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 0.8782080000382848,
+    "discovered_expression": "(amount + exp(customer_type))*(amount*(-1.0010649) + amount + 1.2553961)",
+    "expression_complexity": 5,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.6050035581961044,
+    "independent_numerical_max_abs_error": 15.373041132040726,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.2125878344071581,
+    "rmse": 1.5367712187254357,
+    "r2": 0.9993381792851588,
+    "normalized_mae": 0.0059364329077459645,
+    "normalized_rmse": 0.007523528585439595
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 0.8533593750325963,
+    "discovered_expression": "2.55182875601009*sqrt(amount) + 0.89143384*amount",
+    "expression_complexity": 5,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.429819049413625,
+    "independent_numerical_max_abs_error": 12.478811180310544,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 2.0100848816666876,
+    "rmse": 2.5995874094232927,
+    "r2": 0.9980130144656474,
+    "normalized_mae": 0.00990946641934763,
+    "normalized_rmse": 0.012815639962666327
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 1.9521907499874942,
+    "discovered_expression": "(1.2536216 + amount*(-0.0010559302))*(amount + exp(customer_type))",
+    "expression_complexity": 5,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.64809343292693,
+    "independent_numerical_max_abs_error": 15.407356024436211,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.136864879245341,
+    "rmse": 1.427826850638071,
+    "r2": 0.9994625511734437,
+    "normalized_mae": 0.005547905199478572,
+    "normalized_rmse": 0.006967800794293497
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 1.7814042500103824,
+    "discovered_expression": "(1.2495862 + amount*(-0.0010294359))*(amount + exp(customer_type))",
+    "expression_complexity": 5,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 3.5390602503471382,
+    "independent_numerical_max_abs_error": 15.118311405691259,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.1890143188233313,
+    "rmse": 1.534533238648988,
+    "r2": 0.9993401054835054,
+    "normalized_mae": 0.005821024695909904,
+    "normalized_rmse": 0.0075125721679366935
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard_pysr",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 2000,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 1200,
+    "validation_samples": 400,
+    "test_samples": 400,
+    "training_seconds": 1.6676707079750486,
+    "discovered_expression": "amount*(-3.3308995e-6)*amount*amount + (amount + customer_type + 3.4164011)*1.1569761",
+    "expression_complexity": 7,
+    "exact_equivalent": false,
+    "approximate_equivalent": false,
+    "independent_numerical_mae": 2.8700802295500933,
+    "independent_numerical_max_abs_error": 16.721706084560225,
+    "relative_tolerance": 0.001,
+    "absolute_tolerance": 1e-06,
+    "mae": 1.0599420611566512,
+    "rmse": 1.363407706204005,
+    "r2": 0.999453440629653,
+    "normalized_mae": 0.00522538145392988,
+    "normalized_rmse": 0.00672142903204458
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.4676585840061307,
+    "selected": "partitioned",
+    "global_validation_error": 1.0761945796383763,
+    "validation_error": 0.3735633537577614,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount*(0.001*amount - 1.2332) + 1.2849*customer_type + sin(customer_type) + 2.2143",
+      "validation_error": 0.3735633537577614,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 94.06520080566406,
+              "operator": "<="
+            }
+          ],
+          "expression": "amount + 2*customer_type + sqrt(3*amount + customer_type + 97.33) - 5.54",
+          "training_observations": 136,
+          "validation_error": 0.20211204400397018
+        },
+        {
+          "leaf_id": 2,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 94.06520080566406,
+              "operator": ">"
+            }
+          ],
+          "expression": "(-0.8438*amount - 59.4705)*(amount - 32.2412)/(-amount + 1.4079*customer_type + 17.5108)",
+          "training_observations": 164,
+          "validation_error": 0.5256050812752744
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "amount + 2*customer_type + sqrt(3*amount + customer_type + 97.33) - 5.54",
+      "(-0.8438*amount - 59.4705)*(amount - 32.2412)/(-amount + 1.4079*customer_type + 17.5108)"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 94.06520080566406,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 94.06520080566406,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 18,
+    "rule_complexity": 21,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.36791710623119944,
+    "rmse": 0.7411170138493038,
+    "r2": 0.9998425937810748,
+    "normalized_mae": 0.0018201800403237426,
+    "normalized_rmse": 0.0036664954504864633
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.2686202499899082,
+    "selected": "partitioned",
+    "global_validation_error": 1.9336750154388733,
+    "validation_error": 0.559940663337541,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "2*sqrt(amount) + 0.92657*amount + 2*customer_type + 1.09876",
+      "validation_error": 0.559940663337541,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 92.50809478759766,
+              "operator": "<="
+            }
+          ],
+          "expression": "amount + customer_type**2 + customer_type + (0.07*amount + 1.08)**(1/4) + sqrt(2*amount + 40.63) - 3.04",
+          "training_observations": 139,
+          "validation_error": 0.26500882793948977
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 92.50809478759766,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.92*amount + customer_type + 27.17",
+          "training_observations": 161,
+          "validation_error": 0.8214839890678884
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "amount + customer_type**2 + customer_type + (0.07*amount + 1.08)**(1/4) + sqrt(2*amount + 40.63) - 3.04",
+      "0.92*amount + customer_type + 27.17"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 92.50809478759766,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 92.50809478759766,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 17,
+    "rule_complexity": 24,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.5440091012004704,
+    "rmse": 0.8554580783608591,
+    "r2": 0.9998002113497849,
+    "normalized_mae": 0.002692144990358826,
+    "normalized_rmse": 0.00423341663777147
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "standard",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.1348617089679465,
+    "selected": "partitioned",
+    "global_validation_error": 0.852528461072888,
+    "validation_error": 0.22952320415941985,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount**2*(3.0908282e-6*amount + 2.00774667289522e-6) + 1.1487806*amount + 2*customer_type + 3.72971426767544",
+      "validation_error": 0.22952320415941985,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 96.23819732666016,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 157,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 96.23819732666016,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.91*amount + customer_type + 28.95",
+          "training_observations": 143,
+          "validation_error": 0.4989634873030866
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.91*amount + customer_type + 28.95"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 96.23819732666016,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 96.23819732666016,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 7,
+    "rule_complexity": 14,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.2757653205947287,
+    "rmse": 0.5836710625401008,
+    "r2": 0.9999020270705044,
+    "normalized_mae": 0.0013698829578431089,
+    "normalized_rmse": 0.002899425641467505
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "absolute_residual",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.6713628339930438,
+    "selected": "partitioned",
+    "global_validation_error": 1.0761945796383763,
+    "validation_error": 0.10570024208205439,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount*(0.001*amount - 1.2332) + 1.2849*customer_type + sin(customer_type) + 2.2143",
+      "validation_error": 0.10570024208205439,
+      "leaves": [
+        {
+          "leaf_id": 2,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 134.2509536743164,
+              "operator": "<="
+            },
+            {
+              "feature": "amount",
+              "threshold": 99.47320175170898,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 143,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 3,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 134.2509536743164,
+              "operator": "<="
+            },
+            {
+              "feature": "amount",
+              "threshold": 99.47320175170898,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 60,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 134.2509536743164,
+              "operator": ">"
+            }
+          ],
+          "expression": "-sqrt(amount) + amount + 2*sqrt(customer_type) + sin(sqrt(amount - 78.1)) + 26.2",
+          "training_observations": 97,
+          "validation_error": 0.33031325650641996
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.9*amount + 2*customer_type + 30.0",
+      "-sqrt(amount) + amount + 2*sqrt(customer_type) + sin(sqrt(amount - 78.1)) + 26.2"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 134.2509536743164,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 99.47320175170898,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 99.47320175170898,
+        "operator": ">"
+      },
+      {
+        "feature": "amount",
+        "threshold": 134.2509536743164,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 21,
+    "rule_complexity": 28,
+    "threshold_precision": 0.5,
+    "threshold_recall": 1.0,
+    "threshold_f1": 0.6666666666666666,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 4,
+    "exact_branch_recovery_fraction": 1.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.084968652987084,
+    "rmse": 0.2229887937675288,
+    "r2": 0.9999857500153563,
+    "normalized_mae": 0.0004203616619095098,
+    "normalized_rmse": 0.0011031826048785787
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "absolute_residual",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.10937429103069,
+    "selected": "partitioned",
+    "global_validation_error": 1.9336750154388733,
+    "validation_error": 0.0,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "2*sqrt(amount) + 0.92657*amount + 2*customer_type + 1.09876",
+      "validation_error": 0.0,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.82771301269531,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2.0*customer_type + 5.0",
+          "training_observations": 153,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 2,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.82771301269531,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount - 1.37*sqrt(customer_type) + 3.37*customer_type + 30.0",
+          "training_observations": 147,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2.0*customer_type + 5.0",
+      "0.9*amount - 1.37*sqrt(customer_type) + 3.37*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 99.82771301269531,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 99.82771301269531,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 12,
+    "rule_complexity": 15,
+    "threshold_precision": 1.0,
+    "threshold_recall": 1.0,
+    "threshold_f1": 1.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.5,
+    "approximate_branch_recovery_fraction": 0.5,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.0,
+    "rmse": 0.0,
+    "r2": 1.0,
+    "normalized_mae": 0.0,
+    "normalized_rmse": 0.0
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "absolute_residual",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.338685832975898,
+    "selected": "partitioned",
+    "global_validation_error": 0.852528461072888,
+    "validation_error": 9.918865430336155e-08,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount**2*(3.0908282e-6*amount + 2.00774667289522e-6) + 1.1487806*amount + 2*customer_type + 3.72971426767544",
+      "validation_error": 9.918865430336155e-08,
+      "leaves": [
+        {
+          "leaf_id": 2,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 129.71282196044922,
+              "operator": "<="
+            },
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 161,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 3,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 129.71282196044922,
+              "operator": "<="
+            },
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.89999971*amount + 0.2817216*customer_type + exp(customer_type) + 29.0000319665294",
+          "training_observations": 39,
+          "validation_error": 1.2398581787920193e-06
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 129.71282196044922,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 100,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.89999971*amount + 0.2817216*customer_type + exp(customer_type) + 29.0000319665294",
+      "0.9*amount + 2*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 129.71282196044922,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": ">"
+      },
+      {
+        "feature": "amount",
+        "threshold": 129.71282196044922,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 14,
+    "rule_complexity": 21,
+    "threshold_precision": 0.5,
+    "threshold_recall": 1.0,
+    "threshold_f1": 0.6666666666666666,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 4,
+    "exact_branch_recovery_fraction": 0.5,
+    "approximate_branch_recovery_fraction": 0.5,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 1.5807450566285296e-07,
+    "rmse": 6.134335949066496e-07,
+    "r2": 0.9999999999999999,
+    "normalized_mae": 7.852458420442718e-10,
+    "normalized_rmse": 3.047273042232982e-09
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "signed_residual",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.5970167079940438,
+    "selected": "partitioned",
+    "global_validation_error": 1.0761945796383763,
+    "validation_error": 0.051759763861371225,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount*(0.001*amount - 1.2332) + 1.2849*customer_type + sin(customer_type) + 2.2143",
+      "validation_error": 0.051759763861371225,
+      "leaves": [
+        {
+          "leaf_id": 2,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.47320175170898,
+              "operator": "<="
+            },
+            {
+              "feature": "amount",
+              "threshold": 25.303730964660645,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2.0*customer_type + 5.0",
+          "training_observations": 38,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 3,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.47320175170898,
+              "operator": "<="
+            },
+            {
+              "feature": "amount",
+              "threshold": 25.303730964660645,
+              "operator": ">"
+            }
+          ],
+          "expression": "amount + 2*customer_type + sqrt(3*amount + 52.8) - 4.1",
+          "training_observations": 105,
+          "validation_error": 0.1326695257193733
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.47320175170898,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.89989*amount + 2.44731*customer_type - sqrt(sqrt(customer_type) + 0.86505) + 30.93957",
+          "training_observations": 157,
+          "validation_error": 0.00545314152082266
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2.0*customer_type + 5.0",
+      "amount + 2*customer_type + sqrt(3*amount + 52.8) - 4.1",
+      "0.89989*amount + 2.44731*customer_type - sqrt(sqrt(customer_type) + 0.86505) + 30.93957"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 99.47320175170898,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 25.303730964660645,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 25.303730964660645,
+        "operator": ">"
+      },
+      {
+        "feature": "amount",
+        "threshold": 99.47320175170898,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 22,
+    "rule_complexity": 29,
+    "threshold_precision": 0.5,
+    "threshold_recall": 1.0,
+    "threshold_f1": 0.6666666666666666,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 4,
+    "exact_branch_recovery_fraction": 0.5,
+    "approximate_branch_recovery_fraction": 0.5,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.050001415158546295,
+    "rmse": 0.08444483392941995,
+    "r2": 0.9999979564065987,
+    "normalized_mae": 0.00024736979150497896,
+    "normalized_rmse": 0.0004177701950346259
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "signed_residual",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 0.8562034170026891,
+    "selected": "global",
+    "global_validation_error": 1.9336750154388733,
+    "validation_error": 1.9336750154388733,
+    "exported_logic": {
+      "selected": "global",
+      "global_expression": "2*sqrt(amount) + 0.92657*amount + 2*customer_type + 1.09876",
+      "validation_error": 1.9336750154388733,
+      "leaves": []
+    },
+    "discovered_expressions": [
+      "2*sqrt(amount) + 0.92657*amount + 2*customer_type + 1.09876"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 95.24429702758789,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 95.24429702758789,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 8,
+    "rule_complexity": 15,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 0,
+    "branch_count": 2,
+    "mae": 1.7257674825100469,
+    "rmse": 2.332052322445945,
+    "r2": 0.9985152616395001,
+    "normalized_mae": 0.008540328226699102,
+    "normalized_rmse": 0.011540657983980962
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "signed_residual",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.0605637920089066,
+    "selected": "partitioned",
+    "global_validation_error": 0.852528461072888,
+    "validation_error": 0.0,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount**2*(3.0908282e-6*amount + 2.00774667289522e-6) + 1.1487806*amount + 2*customer_type + 3.72971426767544",
+      "validation_error": 0.0,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 161,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 2,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 139,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.9*amount + 2*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 8,
+    "rule_complexity": 11,
+    "threshold_precision": 1.0,
+    "threshold_recall": 1.0,
+    "threshold_f1": 1.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 1.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.0,
+    "rmse": 0.0,
+    "r2": 1.0,
+    "normalized_mae": 0.0,
+    "normalized_rmse": 0.0
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "local_error",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.417940291983541,
+    "selected": "partitioned",
+    "global_validation_error": 1.0761945796383763,
+    "validation_error": 0.3735633537577614,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount*(0.001*amount - 1.2332) + 1.2849*customer_type + sin(customer_type) + 2.2143",
+      "validation_error": 0.3735633537577614,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 94.06520080566406,
+              "operator": "<="
+            }
+          ],
+          "expression": "amount + 2*customer_type + sqrt(3*amount + customer_type + 97.33) - 5.54",
+          "training_observations": 136,
+          "validation_error": 0.20211204400397018
+        },
+        {
+          "leaf_id": 2,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 94.06520080566406,
+              "operator": ">"
+            }
+          ],
+          "expression": "(-0.8438*amount - 59.4705)*(amount - 32.2412)/(-amount + 1.4079*customer_type + 17.5108)",
+          "training_observations": 164,
+          "validation_error": 0.5256050812752744
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "amount + 2*customer_type + sqrt(3*amount + customer_type + 97.33) - 5.54",
+      "(-0.8438*amount - 59.4705)*(amount - 32.2412)/(-amount + 1.4079*customer_type + 17.5108)"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 94.06520080566406,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 94.06520080566406,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 18,
+    "rule_complexity": 21,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.36791710623119944,
+    "rmse": 0.7411170138493038,
+    "r2": 0.9998425937810748,
+    "normalized_mae": 0.0018201800403237426,
+    "normalized_rmse": 0.0036664954504864633
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "local_error",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.2064142499584705,
+    "selected": "partitioned",
+    "global_validation_error": 1.9336750154388733,
+    "validation_error": 0.559940663337541,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "2*sqrt(amount) + 0.92657*amount + 2*customer_type + 1.09876",
+      "validation_error": 0.559940663337541,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 92.50809478759766,
+              "operator": "<="
+            }
+          ],
+          "expression": "amount + customer_type**2 + customer_type + (0.07*amount + 1.08)**(1/4) + sqrt(2*amount + 40.63) - 3.04",
+          "training_observations": 139,
+          "validation_error": 0.26500882793948977
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 92.50809478759766,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.92*amount + customer_type + 27.17",
+          "training_observations": 161,
+          "validation_error": 0.8214839890678884
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "amount + customer_type**2 + customer_type + (0.07*amount + 1.08)**(1/4) + sqrt(2*amount + 40.63) - 3.04",
+      "0.92*amount + customer_type + 27.17"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 92.50809478759766,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 92.50809478759766,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 17,
+    "rule_complexity": 24,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.5440091012004704,
+    "rmse": 0.8554580783608591,
+    "r2": 0.9998002113497849,
+    "normalized_mae": 0.002692144990358826,
+    "normalized_rmse": 0.00423341663777147
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "local_error",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 20,
+    "timeout_seconds": 30,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.174352166999597,
+    "selected": "partitioned",
+    "global_validation_error": 0.852528461072888,
+    "validation_error": 0.22952320415941985,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount**2*(3.0908282e-6*amount + 2.00774667289522e-6) + 1.1487806*amount + 2*customer_type + 3.72971426767544",
+      "validation_error": 0.22952320415941985,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 96.23819732666016,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 157,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 96.23819732666016,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.91*amount + customer_type + 28.95",
+          "training_observations": 143,
+          "validation_error": 0.4989634873030866
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.91*amount + customer_type + 28.95"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 96.23819732666016,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 96.23819732666016,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 7,
+    "rule_complexity": 14,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.2757653205947287,
+    "rmse": 0.5836710625401008,
+    "r2": 0.9999020270705044,
+    "normalized_mae": 0.0013698829578431089,
+    "normalized_rmse": 0.002899425641467505
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "absolute_residual",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 2.8182405839907005,
+    "selected": "partitioned",
+    "global_validation_error": 0.7541786723864067,
+    "validation_error": 0.46818408521936206,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount*(0.000885*amount - 1.218436) + 2.231288*customer_type - sin(sqrt(amount) + customer_type) + 2.417342",
+      "validation_error": 0.46818408521936206,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 126.68927383422852,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1158*amount + 1.1158*customer_type + 4.94829",
+          "training_observations": 186,
+          "validation_error": 0.7675148938022329
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 126.68927383422852,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 114,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1158*amount + 1.1158*customer_type + 4.94829",
+      "0.9*amount + 2*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 126.68927383422852,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 126.68927383422852,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 8,
+    "rule_complexity": 15,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.5475143582356564,
+    "rmse": 0.9445641122489743,
+    "r2": 0.9997443114962373,
+    "normalized_mae": 0.00270869358823712,
+    "normalized_rmse": 0.004673000289476356
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "absolute_residual",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 2.2534217500360683,
+    "selected": "partitioned",
+    "global_validation_error": 1.9973432024255846,
+    "validation_error": 0.0,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "2*sqrt(amount) + 0.92566*amount + customer_type + 1.78432",
+      "validation_error": 0.0,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.82771301269531,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2.0*customer_type + 5.0",
+          "training_observations": 153,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 2,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.82771301269531,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 147,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2.0*customer_type + 5.0",
+      "0.9*amount + 2*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 99.82771301269531,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 99.82771301269531,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 8,
+    "rule_complexity": 11,
+    "threshold_precision": 1.0,
+    "threshold_recall": 1.0,
+    "threshold_f1": 1.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 1.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.0,
+    "rmse": 0.0,
+    "r2": 1.0,
+    "normalized_mae": 0.0,
+    "normalized_rmse": 0.0
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "absolute_residual",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 2.676397082977928,
+    "selected": "partitioned",
+    "global_validation_error": 0.9238517926694081,
+    "validation_error": 0.0,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-3.1175064e-6*amount**3 + 1.1491942*amount + 1.1491942*customer_type + 4.1436156257111",
+      "validation_error": 0.0,
+      "leaves": [
+        {
+          "leaf_id": 2,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 132.35552215576172,
+              "operator": "<="
+            },
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 161,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 3,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 132.35552215576172,
+              "operator": "<="
+            },
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2.0*customer_type + 30.0",
+          "training_observations": 42,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 132.35552215576172,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 97,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.9*amount + 2.0*customer_type + 30.0",
+      "0.9*amount + 2*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 132.35552215576172,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": ">"
+      },
+      {
+        "feature": "amount",
+        "threshold": 132.35552215576172,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 12,
+    "rule_complexity": 19,
+    "threshold_precision": 0.5,
+    "threshold_recall": 1.0,
+    "threshold_f1": 0.6666666666666666,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 4,
+    "exact_branch_recovery_fraction": 1.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.0,
+    "rmse": 0.0,
+    "r2": 1.0,
+    "normalized_mae": 0.0,
+    "normalized_rmse": 0.0
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "absolute_residual",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 6.469587667030282,
+    "selected": "partitioned",
+    "global_validation_error": 0.70299916501973,
+    "validation_error": 0.2778870196490215,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount*(0.00088*amount - 1.21721) + 2.05015*customer_type - sin(sqrt(amount) + 0.43488) + 2.47721",
+      "validation_error": 0.2778870196490215,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 127.11266708374023,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1149*amount + 2*customer_type + sin(0.0939*amount + 10.9868) - sin(0.1265*amount - 2.9355) + 4.3464",
+          "training_observations": 189,
+          "validation_error": 0.4555524912279041
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 127.11266708374023,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 111,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1149*amount + 2*customer_type + sin(0.0939*amount + 10.9868) - sin(0.1265*amount - 2.9355) + 4.3464",
+      "0.9*amount + 2*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 127.11266708374023,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 127.11266708374023,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 16,
+    "rule_complexity": 23,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.2800536381347827,
+    "rmse": 0.5378234328114943,
+    "r2": 0.9999171051098097,
+    "normalized_mae": 0.0013854969875541842,
+    "normalized_rmse": 0.0026607501011565236
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "absolute_residual",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 3.8438890410470776,
+    "selected": "global",
+    "global_validation_error": 0.9756577164311799,
+    "validation_error": 0.9756577164311799,
+    "exported_logic": {
+      "selected": "global",
+      "global_expression": "-amount*(3.4702985354622e-6*amount*(amount - 17.252123) - 1.150091824674) + 2*customer_type + 3.7991462",
+      "validation_error": 0.9756577164311799,
+      "leaves": []
+    },
+    "discovered_expressions": [
+      "-amount*(3.4702985354622e-6*amount*(amount - 17.252123) - 1.150091824674) + 2*customer_type + 3.7991462"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 121.08756256103516,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 121.08756256103516,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 8,
+    "rule_complexity": 15,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 0,
+    "branch_count": 2,
+    "mae": 1.1498838675485705,
+    "rmse": 1.3560871459933304,
+    "r2": 0.9994979481775217,
+    "normalized_mae": 0.005690445411086147,
+    "normalized_rmse": 0.006710886285761988
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "absolute_residual",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 5.42196825001156,
+    "selected": "partitioned",
+    "global_validation_error": 0.9238227177156353,
+    "validation_error": 0.0,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-3.1175562e-6*amount**3 + 1.1491959*amount + 1.1491959*customer_type + 4.1434510997598",
+      "validation_error": 0.0,
+      "leaves": [
+        {
+          "leaf_id": 2,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 132.35552215576172,
+              "operator": "<="
+            },
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 161,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 3,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 132.35552215576172,
+              "operator": "<="
+            },
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2.0*customer_type + 30.0",
+          "training_observations": 42,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 132.35552215576172,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 97,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.9*amount + 2.0*customer_type + 30.0",
+      "0.9*amount + 2*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 132.35552215576172,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": ">"
+      },
+      {
+        "feature": "amount",
+        "threshold": 132.35552215576172,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 12,
+    "rule_complexity": 19,
+    "threshold_precision": 0.5,
+    "threshold_recall": 1.0,
+    "threshold_f1": 0.6666666666666666,
+    "false_positive_threshold_count": 1,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 4,
+    "exact_branch_recovery_fraction": 1.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.0,
+    "rmse": 0.0,
+    "r2": 1.0,
+    "normalized_mae": 0.0,
+    "normalized_rmse": 0.0
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "signed_residual",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 3.2222720419522375,
+    "selected": "partitioned",
+    "global_validation_error": 0.7541786723864067,
+    "validation_error": 0.00017011232846371625,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount*(0.000885*amount - 1.218436) + 2.231288*customer_type - sin(sqrt(amount) + customer_type) + 2.417342",
+      "validation_error": 0.00017011232846371625,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.47320175170898,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 143,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.47320175170898,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + customer_type**(1/32) + customer_type**(1/8) + 30.0 - 0.05/amount",
+          "training_observations": 157,
+          "validation_error": 0.00034716801727289033
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.9*amount + customer_type**(1/32) + customer_type**(1/8) + 30.0 - 0.05/amount"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 99.47320175170898,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 99.47320175170898,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 14,
+    "rule_complexity": 21,
+    "threshold_precision": 1.0,
+    "threshold_recall": 1.0,
+    "threshold_f1": 1.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 0.5,
+    "approximate_branch_recovery_fraction": 0.5,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.00015584187794061676,
+    "rmse": 0.0002370780774451186,
+    "r2": 0.9999999999838924,
+    "normalized_mae": 7.709896356268556e-07,
+    "normalized_rmse": 1.1728858953700314e-06
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "signed_residual",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 1.884616040973924,
+    "selected": "global",
+    "global_validation_error": 1.9973432024255846,
+    "validation_error": 1.9973432024255846,
+    "exported_logic": {
+      "selected": "global",
+      "global_expression": "2*sqrt(amount) + 0.92566*amount + customer_type + 1.78432",
+      "validation_error": 1.9973432024255846,
+      "leaves": []
+    },
+    "discovered_expressions": [
+      "2*sqrt(amount) + 0.92566*amount + customer_type + 1.78432"
+    ],
+    "discovered_rules": [],
+    "expression_complexity": 7,
+    "rule_complexity": 14,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 0,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 0,
+    "branch_count": 2,
+    "mae": 1.7609296205548501,
+    "rmse": 2.361365448384288,
+    "r2": 0.9984777017162334,
+    "normalized_mae": 0.00871433556146378,
+    "normalized_rmse": 0.011685720235646468
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "signed_residual",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 2.538731457956601,
+    "selected": "partitioned",
+    "global_validation_error": 0.9238517926694081,
+    "validation_error": 0.0,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-3.1175064e-6*amount**3 + 1.1491942*amount + 1.1491942*customer_type + 4.1436156257111",
+      "validation_error": 0.0,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 161,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 139,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.9*amount + 2*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 8,
+    "rule_complexity": 15,
+    "threshold_precision": 1.0,
+    "threshold_recall": 1.0,
+    "threshold_f1": 1.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 1.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.0,
+    "rmse": 0.0,
+    "r2": 1.0,
+    "normalized_mae": 0.0,
+    "normalized_rmse": 0.0
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "signed_residual",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 5.79056929203216,
+    "selected": "partitioned",
+    "global_validation_error": 0.70299916501973,
+    "validation_error": 0.0,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount*(0.00088*amount - 1.21721) + 2.05015*customer_type - sin(sqrt(amount) + 0.43488) + 2.47721",
+      "validation_error": 0.0,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.47320175170898,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 143,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.47320175170898,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 157,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.9*amount + 2*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 99.47320175170898,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 99.47320175170898,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 8,
+    "rule_complexity": 15,
+    "threshold_precision": 1.0,
+    "threshold_recall": 1.0,
+    "threshold_f1": 1.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 1.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.0,
+    "rmse": 0.0,
+    "r2": 1.0,
+    "normalized_mae": 0.0,
+    "normalized_rmse": 0.0
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "signed_residual",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 4.539591916021891,
+    "selected": "partitioned",
+    "global_validation_error": 0.9756577164311799,
+    "validation_error": 0.0,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-amount*(3.4702985354622e-6*amount*(amount - 17.252123) - 1.150091824674) + 2*customer_type + 3.7991462",
+      "validation_error": 0.0,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.82771301269531,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 153,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 2,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 99.82771301269531,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 147,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.9*amount + 2*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 99.82771301269531,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 99.82771301269531,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 8,
+    "rule_complexity": 11,
+    "threshold_precision": 1.0,
+    "threshold_recall": 1.0,
+    "threshold_f1": 1.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 1.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.0,
+    "rmse": 0.0,
+    "r2": 1.0,
+    "normalized_mae": 0.0,
+    "normalized_rmse": 0.0
+  },
+  {
+    "engine": "simple_two_branch",
+    "model": "signed_residual",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 500,
+    "pysr_iterations": 100,
+    "timeout_seconds": 60,
+    "train_samples": 300,
+    "validation_samples": 100,
+    "test_samples": 100,
+    "training_seconds": 4.394210292026401,
+    "selected": "partitioned",
+    "global_validation_error": 0.9238227177156353,
+    "validation_error": 0.0,
+    "exported_logic": {
+      "selected": "partitioned",
+      "global_expression": "-3.1175562e-6*amount**3 + 1.1491959*amount + 1.1491959*customer_type + 4.1434510997598",
+      "validation_error": 0.0,
+      "leaves": [
+        {
+          "leaf_id": 1,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": "<="
+            }
+          ],
+          "expression": "1.1*amount + 2*customer_type + 5.0",
+          "training_observations": 161,
+          "validation_error": 0.0
+        },
+        {
+          "leaf_id": 4,
+          "decision_path": [
+            {
+              "feature": "amount",
+              "threshold": 100.12590408325195,
+              "operator": ">"
+            }
+          ],
+          "expression": "0.9*amount + 2*customer_type + 30.0",
+          "training_observations": 139,
+          "validation_error": 0.0
+        }
+      ]
+    },
+    "discovered_expressions": [
+      "1.1*amount + 2*customer_type + 5.0",
+      "0.9*amount + 2*customer_type + 30.0"
+    ],
+    "discovered_rules": [
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": "<="
+      },
+      {
+        "feature": "amount",
+        "threshold": 100.12590408325195,
+        "operator": ">"
+      }
+    ],
+    "expression_complexity": 8,
+    "rule_complexity": 15,
+    "threshold_precision": 1.0,
+    "threshold_recall": 1.0,
+    "threshold_f1": 1.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 1,
+    "truth_threshold_count": 1,
+    "discovered_threshold_count": 2,
+    "exact_branch_recovery_fraction": 1.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 100,
+    "branch_count": 2,
+    "mae": 0.0,
+    "rmse": 0.0,
+    "r2": 1.0,
+    "normalized_mae": 0.0,
+    "normalized_rmse": 0.0
+  },
+  {
+    "engine": "shipping_tiers",
+    "model": "absolute_residual",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 3.0949107499909587,
+    "selected": "global",
+    "global_validation_error": 13.194362761250645,
+    "validation_error": 13.194362761250645,
+    "exported_logic": {
+      "selected": "global",
+      "global_expression": "0.555558*distance + 1.870391*weight",
+      "validation_error": 13.194362761250645,
+      "leaves": []
+    },
+    "discovered_expressions": [
+      "0.555558*distance + 1.870391*weight"
+    ],
+    "discovered_rules": [],
+    "expression_complexity": 3,
+    "rule_complexity": 6,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 2,
+    "discovered_threshold_count": 0,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 0,
+    "branch_count": 3,
+    "mae": 14.440768328355734,
+    "rmse": 17.702710297994624,
+    "r2": 0.8603357285617239,
+    "normalized_mae": 0.07603157290025345,
+    "normalized_rmse": 0.09320590691224676
+  },
+  {
+    "engine": "shipping_tiers",
+    "model": "absolute_residual",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 2.684282125032041,
+    "selected": "global",
+    "global_validation_error": 14.567192403815989,
+    "validation_error": 14.567192403815989,
+    "exported_logic": {
+      "selected": "global",
+      "global_expression": "0.547*distance + 2*weight",
+      "validation_error": 14.567192403815989,
+      "leaves": []
+    },
+    "discovered_expressions": [
+      "0.547*distance + 2*weight"
+    ],
+    "discovered_rules": [],
+    "expression_complexity": 3,
+    "rule_complexity": 6,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 2,
+    "discovered_threshold_count": 0,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 0,
+    "branch_count": 3,
+    "mae": 14.785653408591207,
+    "rmse": 18.25682951620046,
+    "r2": 0.8585667864026402,
+    "normalized_mae": 0.07850293407678631,
+    "normalized_rmse": 0.09693279318509128
+  },
+  {
+    "engine": "shipping_tiers",
+    "model": "absolute_residual",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 3.257280500023626,
+    "selected": "global",
+    "global_validation_error": 11.994195768613103,
+    "validation_error": 11.994195768613103,
+    "exported_logic": {
+      "selected": "global",
+      "global_expression": "distance - 1.3*distance/sqrt(weight + 2.9) + weight",
+      "validation_error": 11.994195768613103,
+      "leaves": []
+    },
+    "discovered_expressions": [
+      "distance - 1.3*distance/sqrt(weight + 2.9) + weight"
+    ],
+    "discovered_rules": [],
+    "expression_complexity": 7,
+    "rule_complexity": 14,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 2,
+    "discovered_threshold_count": 0,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 0,
+    "branch_count": 3,
+    "mae": 11.26471510978917,
+    "rmse": 14.018631938418432,
+    "r2": 0.909436259527312,
+    "normalized_mae": 0.058321225572064005,
+    "normalized_rmse": 0.07257918087797464
+  },
+  {
+    "engine": "service_fee",
+    "model": "absolute_residual",
+    "seed": 42,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 2.842063957999926,
+    "selected": "global",
+    "global_validation_error": 12.878582626900547,
+    "validation_error": 12.878582626900547,
+    "exported_logic": {
+      "selected": "global",
+      "global_expression": "complexity**2 - (contract - 13.14)*(hours + 2*rush + 26.22) - 226.43",
+      "validation_error": 12.878582626900547,
+      "leaves": []
+    },
+    "discovered_expressions": [
+      "complexity**2 - (contract - 13.14)*(hours + 2*rush + 26.22) - 226.43"
+    ],
+    "discovered_rules": [],
+    "expression_complexity": 8,
+    "rule_complexity": 15,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 2,
+    "discovered_threshold_count": 0,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 0,
+    "branch_count": 3,
+    "mae": 13.676424517805728,
+    "rmse": 16.1899830274622,
+    "r2": 0.9972091866555737,
+    "normalized_mae": 0.012593295512033635,
+    "normalized_rmse": 0.014907788240573875
+  },
+  {
+    "engine": "service_fee",
+    "model": "absolute_residual",
+    "seed": 43,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 3.8177771670161746,
+    "selected": "global",
+    "global_validation_error": 14.341864180234863,
+    "validation_error": 14.341864180234863,
+    "exported_logic": {
+      "selected": "global",
+      "global_expression": "9.2*complexity - 1.55*contract*hours + 13.45*hours + 13.45*rush + 92.52",
+      "validation_error": 14.341864180234863,
+      "leaves": []
+    },
+    "discovered_expressions": [
+      "9.2*complexity - 1.55*contract*hours + 13.45*hours + 13.45*rush + 92.52"
+    ],
+    "discovered_rules": [],
+    "expression_complexity": 9,
+    "rule_complexity": 16,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 2,
+    "discovered_threshold_count": 0,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 0,
+    "branch_count": 3,
+    "mae": 14.46998936890987,
+    "rmse": 17.287614360399246,
+    "r2": 0.9958624182769571,
+    "normalized_mae": 0.013469102689497659,
+    "normalized_rmse": 0.01609183304425565
+  },
+  {
+    "engine": "service_fee",
+    "model": "absolute_residual",
+    "seed": 44,
+    "status": "completed",
+    "observation_budget": 1000,
+    "pysr_iterations": 50,
+    "timeout_seconds": 60,
+    "train_samples": 600,
+    "validation_samples": 200,
+    "test_samples": 200,
+    "training_seconds": 3.732019707967993,
+    "selected": "global",
+    "global_validation_error": 17.44517635725824,
+    "validation_error": 17.44517635725824,
+    "exported_logic": {
+      "selected": "global",
+      "global_expression": "4.447*complexity - 46.762*sqrt(contract) - 12.7933*contract + 12.7933*hours - 0.1194*rush + 12.7933*exp(rush) + 119.3675",
+      "validation_error": 17.44517635725824,
+      "leaves": []
+    },
+    "discovered_expressions": [
+      "4.447*complexity - 46.762*sqrt(contract) - 12.7933*contract + 12.7933*hours - 0.1194*rush + 12.7933*exp(rush) + 119.3675"
+    ],
+    "discovered_rules": [],
+    "expression_complexity": 15,
+    "rule_complexity": 22,
+    "threshold_precision": 0.0,
+    "threshold_recall": 0.0,
+    "threshold_f1": 0.0,
+    "false_positive_threshold_count": 0,
+    "thresholds_matched": 0,
+    "truth_threshold_count": 2,
+    "discovered_threshold_count": 0,
+    "exact_branch_recovery_fraction": 0.0,
+    "approximate_branch_recovery_fraction": 0.0,
+    "independent_validation_observations": 0,
+    "branch_count": 3,
+    "mae": 18.485406518727636,
+    "rmse": 24.047943976324543,
+    "r2": 0.9936505703468425,
+    "normalized_mae": 0.01783168908122251,
+    "normalized_rmse": 0.02319751310819388
+  }
+]

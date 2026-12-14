@@ -1,0 +1,118 @@
+{
+  "selected": "partitioned",
+  "validation_error": 0.4307062013657223,
+  "leaves": [
+    {
+      "leaf_id": 2,
+      "decision_path": [
+        {
+          "feature": "amount",
+          "threshold": 98.96288299560547,
+          "operator": "<="
+        },
+        {
+          "feature": "amount",
+          "threshold": 51.925331115722656,
+          "operator": "<="
+        }
+      ],
+      "expression": "1.1000007*amount + customer_type + 1.1000007*exp(sin(customer_type - 0.5982471)) + 4.37365640370986",
+      "nonfinite_fallback": 37.11196631978137,
+      "training_observations": 25,
+      "validation_error": 1.2404556812839473e-06,
+      "boundary_uncertainty": 0.012486607620332393,
+      "feature_names": [
+        "amount",
+        "customer_type"
+      ]
+    },
+    {
+      "leaf_id": 3,
+      "decision_path": [
+        {
+          "feature": "amount",
+          "threshold": 98.96288299560547,
+          "operator": "<="
+        },
+        {
+          "feature": "amount",
+          "threshold": 51.925331115722656,
+          "operator": ">"
+        }
+      ],
+      "expression": "sqrt((amount + customer_type + 1.9)*(1.2*amount + 1.2*customer_type + 4.0)) + 2.7",
+      "nonfinite_fallback": 88.66311697377553,
+      "training_observations": 21,
+      "validation_error": 0.37115872132229555,
+      "boundary_uncertainty": 0.012486607620332393,
+      "feature_names": [
+        "amount",
+        "customer_type"
+      ]
+    },
+    {
+      "leaf_id": 5,
+      "decision_path": [
+        {
+          "feature": "amount",
+          "threshold": 98.96288299560547,
+          "operator": ">"
+        },
+        {
+          "feature": "amount",
+          "threshold": 148.97726440429688,
+          "operator": "<="
+        }
+      ],
+      "expression": "0.9*amount + 2*sqrt(customer_type) + 30.0",
+      "nonfinite_fallback": 138.54965176776247,
+      "training_observations": 20,
+      "validation_error": 0.0,
+      "boundary_uncertainty": 0.05425219610734459,
+      "feature_names": [
+        "amount",
+        "customer_type"
+      ]
+    },
+    {
+      "leaf_id": 6,
+      "decision_path": [
+        {
+          "feature": "amount",
+          "threshold": 98.96288299560547,
+          "operator": ">"
+        },
+        {
+          "feature": "amount",
+          "threshold": 148.97726440429688,
+          "operator": ">"
+        }
+      ],
+      "expression": "0.94*amount + 24.53",
+      "nonfinite_fallback": 188.71746000369623,
+      "training_observations": 24,
+      "validation_error": 0.8911858326392377,
+      "boundary_uncertainty": 0.05425219610734459,
+      "feature_names": [
+        "amount",
+        "customer_type"
+      ]
+    }
+  ],
+  "feature_names": [
+    "amount",
+    "customer_type"
+  ],
+  "domains": {
+    "amount": [
+      0.0,
+      200.0,
+      "continuous"
+    ],
+    "customer_type": [
+      0.0,
+      1.0,
+      "integer"
+    ]
+  }
+}

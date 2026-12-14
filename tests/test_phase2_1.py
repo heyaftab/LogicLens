@@ -1,3 +1,4 @@
+import pytest
 import numpy as np
 from sklearn.linear_model import LinearRegression
 
@@ -225,6 +226,7 @@ def test_reproducible_fixed_seed_split() -> None:
     np.testing.assert_array_equal(first_y, second_y)
 
 
+@pytest.mark.integration
 def test_real_pysr_integration() -> None:
     record = evaluate_standard_pysr(
         get_engine("simple_two_branch"),

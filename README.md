@@ -1,5 +1,25 @@
 # LogicLens
 
+**Don't read the code. Learn the logic.**
+
+LogicLens: A Hybrid Active Learning and Symbolic Regression Framework for Data-Efficient Business Logic Reconstruction from Black-Box Software.
+
+## Phase 4 quick start
+
+Follow the [platform setup guide](docs/CROSS_PLATFORM.md), activate the environment and run from the repository root.
+
+```bash
+python verify_environment.py --strict
+python -m pytest -q
+python -m logiclens --engines simple_two_branch --strategies random --budget 100 --seeds 42 --output experiments/demo.json
+```
+
+The terminal prints the selected model type, scores, query counts, limitations and export directory.
+Open `math.txt` there or use the standalone `predict.py` with NumPy and SymPy.
+See the [API and four-person workflow](docs/PHASE4_API.md), [Phase 4 report](reports/phase4_report.md)
+and [12-run Quick comparison](results/phase4/quick_summary.csv). The integrated command uses the
+`logiclens/` package. The earlier `workflow.py` runner remains available with its original smaller Quick preset.
+
 LogicLens is a CPU-friendly proof of concept for recovering mathematical
 relationships from numerical input-output observations with symbolic
 regression. Phase 0 established PySR equation discovery. Phase 1 adds
@@ -70,7 +90,7 @@ adaptive sampling, and seed-level validation.
 
 ## Environment and installation
 
-The project is configured for Apple Silicon and a CPU-only workflow. The
+The project uses a CPU-only workflow. The
 current verified environment is Python 3.13.12 (arm64) with Julia 1.11.9. Use
 the project environment from the project root:
 
@@ -86,14 +106,13 @@ requires an internet connection and can take several minutes.
 
 ## Cross-platform workflow
 
-LogicLens supports Python 3.11, 3.12 and 3.13 on macOS (Apple Silicon),
+LogicLens targets Python 3.12 and 3.13 on macOS (Apple Silicon),
 Windows 10/11 (Intel or AMD), and Linux. The project does not require CUDA or
-a vendor-specific CPU dependency. Windows compatibility has not been verified
-locally; the repository includes a GitHub Actions smoke-test matrix for
+a vendor-specific CPU dependency. Windows and Linux have not been verified locally; the repository includes a GitHub Actions smoke-test matrix for
 Windows, macOS and Linux.
 
 Use the platform-specific setup commands and troubleshooting guidance in
-[docs/CROSS_PLATFORM.md](/Users/aftabuddinahmad/LogicLens/docs/CROSS_PLATFORM.md).
+[docs/CROSS_PLATFORM.md](docs/CROSS_PLATFORM.md).
 
 Verify the local environment:
 
@@ -422,7 +441,7 @@ The 180-record Phase 3.1 suite contains 177 completed runs and three explicit
 failed experiments. The failures were exported-logic consistency failures,
 not hidden success-shaped fallbacks.
 
-Commit-safe artifacts are written to `results/phase3_1/`, including:
+Original evidence is frozen in `results/phase3_1/`. New script runs use `results/phase3_1_reruns/` and `reports/reruns/`. Run `python audit_phase31.py` to regenerate corrected comparisons in `results/phase4/`. Archived files include
 
 - `experiment_results.csv` and `.json`
 - `learning_curves.csv`
@@ -439,7 +458,7 @@ The report is `reports/phase3_1_report.md`. Large model artifacts remain under
 ## Phase 4 unified reconstruction API
 
 Phase 4 integrates the existing conditional reconstruction implementation into
-a stable, platform-independent API. It does not introduce a new symbolic
+a callable-based API with portable configuration and exports. It does not introduce a new symbolic
 algorithm or claim research novelty.
 
 The API supports:
@@ -457,7 +476,7 @@ Run the lightweight Phase 4 tests:
 python -m pytest tests/test_phase4.py -q
 ```
 
-See [docs/PHASE4_API.md](/Users/aftabuddinahmad/LogicLens/docs/PHASE4_API.md)
+See [docs/PHASE4_API.md](docs/PHASE4_API.md)
 for usage and checkpoint details.
 
 ## Run experiments

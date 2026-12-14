@@ -31,7 +31,7 @@ def build_configured_pysr(
         populations=6,
         ncycles_per_iteration=100,
         binary_operators=["+", "-", "*", "/"],
-unary_operators=["sin", "exp", "sqrt"],
+        unary_operators=["sin", "exp", "sqrt"],
         maxsize=25,
         maxdepth=8,
         timeout_in_seconds=timeout_seconds,
@@ -133,13 +133,17 @@ def _local_error_tree(
     for node_id in range(structure.node_count):
         if structure.children_left[node_id] == -1:
             continue
-        indices = np.where(tree.apply(X) == node_id)[0]
+        # apply() returns leaves only. Recompute membership after parent edits.
+        indices = tree.decision_path(X)[:, node_id].nonzero()[0]
         feature_index, threshold = _local_error_split(
             X[indices],
             y[indices],
             min_samples_leaf,
         )
-        if feature_index >= 0:
+        if feature_index < 0:
+            structure.children_left[node_id] = structure.children_right[node_id] = -1
+            structure.feature[node_id] = structure.threshold[node_id] = -2
+        else:
             structure.feature[node_id] = feature_index
             structure.threshold[node_id] = threshold
     return tree
@@ -287,6 +291,7 @@ class ExpressionModel:
     ) -> None:
         self.expression = expression
         self.feature_names = feature_names
+        self.fallback = None
         self.parsed = sp.sympify(expression)
         self.function = sp.lambdify(
             feature_names,
@@ -295,10 +300,12 @@ class ExpressionModel:
         )
 
     def predict(self, X: np.ndarray) -> np.ndarray:
-        return np.asarray(
-            self.function(*X.T),
-            dtype=float,
-        ).reshape(-1)
+        with np.errstate(all="ignore"):
+            values = np.asarray(self.function(*X.T), dtype=float)
+        values = np.broadcast_to(values, (len(X),))
+        if self.fallback is None:
+            return values
+        return np.where(np.isfinite(values), values, self.fallback)
 
     def sympy(self) -> sp.Expr:
         return self.parsed
@@ -319,6 +326,8 @@ def safe_expression_model(
             np.isfinite(train_predictions).all()
             and np.isfinite(eval_predictions).all()
         ):
+            # Freeze a guard before prediction, without inspecting test inputs.
+            model.fallback = float(np.mean(y_train))
             return model
     except (
         sp.SympifyError,
@@ -349,7 +358,9 @@ class ConditionalSymbolicModel:
         partition_method: str,
         max_depth: int = 2,
         min_samples_leaf: int = 20,
+        tree_baseline: bool = False,
     ) -> None:
+        self.tree_baseline = tree_baseline
         self.model_factory = model_factory
         self.seed = seed
         self.partition_method = partition_method
@@ -432,7 +443,7 @@ class ConditionalSymbolicModel:
             y_train,
             feature_names,
         )
-        global_expression = postprocess_expression(
+        global_expression = symbolic_expression(self.global_model) if self.max_depth == 0 else postprocess_expression(
             symbolic_expression(self.global_model),
             feature_names,
             X_val,
@@ -510,7 +521,7 @@ class ConditionalSymbolicModel:
                 selected_depth = depth
         self.selected_depth = selected_depth
         self.tree = candidate_trees[selected_depth]
-        self.tree = _prune_tree_by_validation(
+        self.tree = self.tree if self.tree_baseline else _prune_tree_by_validation(
             self.tree,
             X_train,
             y_train,
@@ -564,7 +575,7 @@ class ConditionalSymbolicModel:
                 np.mean(np.abs(y_val[indices] - predicted))
             )
         self.use_global = (
-            self.global_validation_error <= self.validation_error
+            not self.tree_baseline and self.global_validation_error <= self.validation_error
         )
         unique_rules = {}
         for path in paths.values():
@@ -610,22 +621,29 @@ class ConditionalSymbolicModel:
 
     def _build_export(self) -> None:
         if self.use_global:
+            self.validation_error = self.global_validation_error
+            self.discovered_rules = []
+            self.discovered_expressions = [symbolic_expression(self.global_model)]
+            self.rule_complexity = expression_complexity(self.discovered_expressions[0])
             self.exported_logic = {
                 "selected": "global",
                 "global_expression": symbolic_expression(self.global_model),
+                "nonfinite_fallback": getattr(self.global_model, "fallback", None),
                 "validation_error": self.global_validation_error,
                 "leaves": [],
             }
             return
         paths = extract_paths(self.tree, self.feature_names)
         leaves = []
-        for leaf_id, model in self.leaf_models.items():
+        for leaf_id in np.unique(self.tree.apply(self.X_train)):
+            model = self.leaf_models.get(int(leaf_id), self.global_model)
             indices = np.where(self.tree.apply(self.X_train) == leaf_id)[0]
             leaves.append(
                 {
                     "leaf_id": int(leaf_id),
                     "decision_path": paths[int(leaf_id)],
                     "expression": symbolic_expression(model),
+                    "nonfinite_fallback": getattr(model, "fallback", None),
                     "training_observations": int(indices.size),
                     "validation_error": self.leaf_validation_errors.get(
                         int(leaf_id)
@@ -634,7 +652,6 @@ class ConditionalSymbolicModel:
             )
         self.exported_logic = {
             "selected": "partitioned",
-            "global_expression": symbolic_expression(self.global_model),
             "validation_error": self.validation_error,
             "leaves": leaves,
         }
@@ -645,18 +662,5 @@ class ConditionalSymbolicModel:
         return self.exported_logic
 
     def predict_from_export(self, X: np.ndarray) -> np.ndarray:
-        logic = self.export_logic()
-        if logic["selected"] == "global":
-            return predict_symbolic(self.global_model, X)
-        predictions = np.empty(X.shape[0], dtype=float)
-        for leaf in logic["leaves"]:
-            mask = np.ones(X.shape[0], dtype=bool)
-            for rule in leaf["decision_path"]:
-                values = X[:, self.feature_names.index(rule["feature"])]
-                if rule["operator"] == "<=":
-                    mask &= values <= rule["threshold"]
-                else:
-                    mask &= values > rule["threshold"]
-            model = self.leaf_models[int(leaf["leaf_id"])]
-            predictions[mask] = predict_symbolic(model, X[mask])
-        return predictions
+        from exported_logic import ExportedLogicModel
+        return ExportedLogicModel(self.feature_names, self.export_logic()).predict(X)

@@ -5,8 +5,8 @@ from pathlib import Path
 from typing import Callable
 
 import numpy as np
-import sympy as sp
 
+from exported_logic import ExportedLogicModel
 from phase2_1_models import ConditionalSymbolicModel
 
 
@@ -20,80 +20,10 @@ class ReconstructionConfig:
     timeout_seconds: int = 15
     parallelism: str = "serial"
     procs: int = 1
+    tree_baseline: bool = False
 
     def to_dict(self) -> dict:
         return asdict(self)
-
-
-class ExportedLogicModel:
-    def __init__(
-        self,
-        feature_names: list[str],
-        logic: dict,
-    ) -> None:
-        self.feature_names = feature_names
-        self.logic = logic
-        self._expressions = {}
-        if logic["selected"] == "global":
-            self._expressions["global"] = self._compile_expression(
-                logic["global_expression"]
-            )
-        else:
-            for leaf in logic["leaves"]:
-                self._expressions[int(leaf["leaf_id"])] = (
-                    self._compile_expression(leaf["expression"])
-                )
-
-    def _compile_expression(self, expression: str):
-        parsed = sp.sympify(expression)
-        return sp.lambdify(
-            self.feature_names,
-            parsed,
-            "numpy",
-        )
-
-    def _mask_for_path(
-        self,
-        X: np.ndarray,
-        decision_path: list[dict],
-    ) -> np.ndarray:
-        mask = np.ones(X.shape[0], dtype=bool)
-        for rule in decision_path:
-            feature_index = self.feature_names.index(rule["feature"])
-            values = X[:, feature_index]
-            if rule["operator"] == "<=":
-                mask &= values <= rule["threshold"]
-            else:
-                mask &= values > rule["threshold"]
-        return mask
-
-    def predict(self, X: np.ndarray) -> np.ndarray:
-        X = np.asarray(X, dtype=float)
-        if self.logic["selected"] == "global":
-            predictions = np.asarray(
-                self._expressions["global"](*X.T),
-                dtype=float,
-            ).reshape(-1)
-            return predictions
-
-        predictions = np.full(X.shape[0], np.nan, dtype=float)
-        for leaf in self.logic["leaves"]:
-            mask = self._mask_for_path(
-                X,
-                leaf["decision_path"],
-            )
-            if not mask.any():
-                continue
-            values = np.asarray(
-                self._expressions[int(leaf["leaf_id"])](*X[mask].T),
-                dtype=float,
-            ).reshape(-1)
-            predictions[mask] = values
-        if not np.isfinite(predictions).all():
-            raise ValueError(
-                "Exported logic did not cover every input row."
-            )
-        return predictions
 
 
 class UnifiedReconstructor:
@@ -124,6 +54,7 @@ class UnifiedReconstructor:
             partition_method=self.config.partition_method,
             max_depth=self.config.max_depth,
             min_samples_leaf=self.config.min_samples_leaf,
+            tree_baseline=self.config.tree_baseline,
         )
         self.model.fit(
             np.asarray(X_train, dtype=float),
@@ -166,6 +97,8 @@ class UnifiedReconstructor:
         X: np.ndarray,
         tolerance: float = 1e-8,
     ) -> dict:
+        if self.model is self.exported_model:
+            raise RuntimeError("Verification requires the original fitted model.")
         original = self.predict(X)
         exported = self.predict_from_export(X)
         absolute_error = np.abs(original - exported)

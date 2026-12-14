@@ -6,13 +6,14 @@ import sys
 from pathlib import Path
 
 from runtime_config import (
+    configure_process_environment,
     detect_hardware,
     hardware_reproducibility,
     resolve_resource_settings,
 )
 
 
-SUPPORTED_PYTHON = [(3, 11), (3, 12), (3, 13)]
+SUPPORTED_PYTHON = [(3, 12), (3, 13)]
 REQUIRED_MODULES = [
     "numpy",
     "pandas",
@@ -43,6 +44,7 @@ def julia_version() -> str:
 def verify(strict: bool = False) -> dict:
     hardware = detect_hardware()
     settings = resolve_resource_settings(hardware=hardware)
+    configure_process_environment(settings)
     python_version = sys.version_info[:2]
     modules = {}
     errors = []
@@ -59,7 +61,7 @@ def verify(strict: bool = False) -> dict:
         errors.append("Julia runtime unavailable through juliacall.")
     if python_version not in SUPPORTED_PYTHON:
         errors.append(
-            "Unsupported Python version; use Python 3.11, 3.12, or 3.13."
+            "Unsupported Python version; use Python 3.12 or 3.13."
         )
     result = {
         "ok": not errors,

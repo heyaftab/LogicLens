@@ -1,13 +1,22 @@
 # LogicLens cross-platform setup
 
-LogicLens supports CPU-only Python environments on macOS (Apple Silicon),
-Windows 10/11 (Intel or AMD), and Linux. Python 3.11, 3.12, and 3.13 are
-supported. The project does not require CUDA or a specific CPU vendor.
+LogicLens targets CPU-only Python environments on macOS (Apple Silicon),
+Windows 10/11 (Intel or AMD), and Linux. Use Python 3.12 or 3.13. The pinned NumPy and scikit-learn wheels require Python 3.12 or later.
+Only macOS arm64 with Python 3.13.12 and Julia 1.11.9 was exercised here.
+Windows and Linux are CI targets pending successful runs. The project does not require CUDA or a specific CPU vendor.
 
 ## Shared setup
 
 Clone the repository and create a virtual environment from the repository root.
 Do not modify source files for a particular operating system.
+
+```bash
+git clone https://github.com/heyaftab/LogicLens.git
+cd LogicLens
+```
+
+Use a checkout containing the integrated Phase 4 changes. Prefer a 64-bit interpreter
+matching your processor. On Linux install the matching Python venv package if needed.
 
 ### macOS
 
@@ -44,7 +53,9 @@ python -m pip install -r requirements.txt
 
 ## PySR and Julia
 
-PySR uses `juliacall` and can install a compatible Julia runtime automatically.
+Prefer the managed Julia installation. The pinned PySR 2.7.3 package declares Julia
+1.10.0 or 1.10.3 through the remaining 1.x releases, subject to its other dependencies.
+Julia 1.11.9 is the verified local choice. PySR uses `juliacall` and can install a compatible Julia runtime automatically.
 The first import may take several minutes and requires internet access.
 
 If automatic Julia installation fails:
@@ -67,7 +78,22 @@ python verify_environment.py --strict
 The first command reports package versions and hardware resource settings. The
 strict command fails if a required dependency or Julia runtime is unavailable.
 
-## Execution modes
+## Integrated Quick run
+
+```bash
+python -m pytest -q
+python -m pytest -q -m integration
+python -m logiclens --strategies random --seeds 42
+```
+
+Only the integration tests and real reconstruction require Julia initialization.
+A PySR message about a fixed thread count is expected. The integrated runner uses one
+Julia compute thread, serial PySR, single-thread BLAS and configurable committee workers.
+Close other memory-heavy programs on 8 GB hosts. The memory limit sizes numerical chunks,
+and cannot cap the entire Julia process. See [team instructions](PHASE4_API.md) for modes,
+resume and merging. GitHub Actions requests lightweight tests only.
+
+## Earlier workflow.py execution modes
 
 Quick mode is the default and is intended for implementation and debugging:
 
@@ -141,7 +167,7 @@ defined in `configs/execution_modes.json`.
 
 - Recreate `.venv`.
 - Install only `requirements.txt`.
-- Use Python 3.11, 3.12, or 3.13.
+- Use Python 3.12 or 3.13.
 
 ## Reproducibility
 

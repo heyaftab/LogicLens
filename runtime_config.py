@@ -143,6 +143,7 @@ def load_hardware_overrides(path: Path | None) -> dict[str, Any]:
 
 
 def configure_process_environment(settings: ResourceSettings) -> None:
+    os.environ["PYTHON_JULIACALL_THREADS"] = str(settings.julia_threads)
     os.environ["JULIA_NUM_THREADS"] = str(settings.julia_threads)
     os.environ["OMP_NUM_THREADS"] = str(settings.cpu_workers)
     os.environ["MKL_NUM_THREADS"] = str(settings.cpu_workers)

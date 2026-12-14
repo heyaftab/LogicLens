@@ -1,6 +1,7 @@
 from dataclasses import replace
 from pathlib import Path
 
+import pytest
 import numpy as np
 from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
@@ -303,6 +304,7 @@ def test_chunked_distance_matches_full_distance() -> None:
     np.testing.assert_allclose(chunked, full)
 
 
+@pytest.mark.integration
 def test_real_pysr_integration(tmp_path: Path) -> None:
     engine = get_engine("simple_two_branch")
     X, y = generate_inputs(engine, 200, seed=42), None

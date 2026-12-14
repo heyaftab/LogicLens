@@ -1,0 +1,6 @@
+{
+  "quick": {"candidate_pool_size": 500, "observation_budget": 100},
+  "development": {"candidate_pool_size": 2000},
+  "research": {},
+  "model": {"max_depth": 2, "min_samples_leaf": 20, "adaptive_weights": [0.45, 0.20, 0.35]}
+}

@@ -39,6 +39,7 @@ class ActiveLearningConfig:
     tree_count: int = 20
     seed: int = 42
     chunk_size: int = 512
+    workers: int = 1
     adaptive_uncertainty: float = 0.55
     adaptive_diversity: float = 0.25
     adaptive_boundary: float = 0.20
@@ -305,7 +306,7 @@ class ActiveLearningEngine:
                 max_depth=10,
                 min_samples_leaf=2,
                 max_features=1.0,
-                n_jobs=1,
+                n_jobs=self.config.workers,
                 random_state=self.config.seed + member_index,
             )
             model.fit(

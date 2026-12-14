@@ -36,9 +36,9 @@ from phase3_1_active_learning import (
 
 
 ROOT = Path(__file__).resolve().parent
-RESULTS_DIR = ROOT / "results" / "phase3_1"
+RESULTS_DIR = ROOT / "results" / "phase3_1_reruns"
 MODELS_DIR = ROOT / "models" / "phase3_1"
-REPORTS_DIR = ROOT / "reports"
+REPORTS_DIR = ROOT / "reports" / "reruns"
 
 CHECKPOINTS = [50, 100, 200, 500]
 SEEDS = [42, 43, 44, 45, 46]
@@ -228,65 +228,31 @@ def fit_reconstruction(
 def area_under_learning_curve(
     learning_curve: list[dict],
     metric: str,
-) -> float:
-    if not learning_curve:
-        return 0.0
-    x = np.asarray(
-        [item["checkpoint"] for item in learning_curve],
-        dtype=float,
-    )
-    y = np.asarray(
-        [item.get(metric, 0.0) for item in learning_curve],
-        dtype=float,
-    )
-    if x.size < 2:
-        return float(y[0])
-    return float(np.trapezoid(y, x))
+) -> float | None:
+    if len(learning_curve) < 2 or any(row.get(metric) is None for row in learning_curve):
+        return None
+    return float(np.trapezoid(
+        [row[metric] for row in learning_curve],
+        [row["checkpoint"] for row in learning_curve],
+    ))
 
 
-def recovery_stability(
-    learning_curve: list[dict],
-) -> dict:
-    exact = [
-        float(item.get("exact_branch_recovery_fraction", 0.0))
-        for item in learning_curve
-    ]
-    first_full = next(
-        (
-            item["checkpoint"]
-            for item in learning_curve
-            if item.get("exact_branch_recovery_fraction", 0.0) >= 1.0
-        ),
-        None,
-    )
-    first_full_and_error = next(
-        (
-            item["checkpoint"]
-            for item in learning_curve
-            if item.get("exact_branch_recovery_fraction", 0.0) >= 1.0
-            and item.get("symbolic_r2", 0.0) >= 0.95
-        ),
-        None,
-    )
-    later_full = True
-    if first_full is not None:
-        later = [
-            item
-            for item in learning_curve
-            if item["checkpoint"] >= first_full
-        ]
-        later_full = all(
-            item.get("exact_branch_recovery_fraction", 0.0) >= 1.0
-            for item in later
-        )
+def recovery_stability(learning_curve: list[dict]) -> dict:
+    exact = [row.get("exact_branch_recovery_fraction") for row in learning_curve]
+    hits = [i for i, value in enumerate(exact) if value is not None and value >= 1]
+    first = hits[0] if hits else None
+    later = exact[first:] if hits else []
+    observed = [value for value in exact if value is not None]
     return {
-        "first_full_recovery_observations": first_full,
-        "first_full_and_error_observations": first_full_and_error,
-        "recovery_persists": later_full,
+        "target_reached": bool(hits) if observed else None,
+        "first_full_recovery_observations": learning_curve[first]["checkpoint"] if hits else None,
+        "first_full_and_error_observations": next((
+            learning_curve[i]["checkpoint"] for i in hits
+            if (learning_curve[i].get("symbolic_r2") or 0) >= .95
+        ), None),
+        "recovery_persists": all(v >= 1 for v in later) if hits and None not in later else None,
         "exact_recovery_values": exact,
-        "exact_recovery_stability": (
-            float(np.std(exact)) if exact else 0.0
-        ),
+        "exact_recovery_stability": float(np.std(observed)) if hits and len(observed) > 1 else None,
     }
 
 
@@ -611,6 +577,9 @@ def run_experiment(
         engine = get_engine(engine_name)
         iterations = 100 if engine_name == "simple_two_branch" else 50
         timeout = 60
+        weights = adaptive_weights
+        if strategy == SELECTED_PROPOSED and partition_method == "signed_residual" and weights is None:
+            weights = (.45, .2, .35)
         try:
             record = run_strategy(
                 engine,
@@ -622,7 +591,7 @@ def run_experiment(
                     strategy in checkpoint_strategies
                 ),
                 partition_method=partition_method,
-                adaptive_weights=adaptive_weights,
+                adaptive_weights=weights,
             )
         except (
             RuntimeError,
@@ -641,8 +610,8 @@ def run_experiment(
                 "strategy": strategy,
                 "partition_method": partition_method,
                 "adaptive_weights": (
-                    adaptive_weights
-                    if adaptive_weights is not None
+                    weights
+                    if weights is not None
                     else (
                         0.55,
                         0.25,
@@ -689,14 +658,41 @@ def flatten_acquisition_history(records: list[dict]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def cohort(row):
+    if row.get("partition_method") == "absolute_residual":
+        return "diagnostic"
+    if row["strategy"] == "adaptive_hybrid" and list(row.get("adaptive_weights") or []) != [.45, .2, .35]:
+        return "development"
+    return "benchmark"
+
+
+def benchmark_rows(records):
+    unique = {}
+    for row in records:
+        if cohort(row) != "benchmark":
+            continue
+        key = (row["engine"], row["strategy"], row["seed"], row.get("partition_method"),
+               row.get("observation_budget"), row.get("candidate_pool_size"))
+        if key in unique and row != unique[key]:
+            raise ValueError(f"Conflicting benchmark records for {key}")
+        unique[key] = row
+    return list(unique.values())
+
+
 def paired_comparisons(records: list[dict]) -> pd.DataFrame:
     completed = [
         record
-        for record in records
+        for record in benchmark_rows(records)
         if record.get("status") == "completed"
     ]
+    def match(record):
+        return tuple(record.get(k) for k in (
+            "engine", "seed", "partition_method", "candidate_pool_size", "observation_budget",
+            "validation_queries", "initial_samples", "batch_size", "test_queries"
+        ))
+
     random = {
-        (record["engine"], record["seed"]): record
+        match(record): record
         for record in completed
         if record["strategy"] == "random"
     }
@@ -704,7 +700,7 @@ def paired_comparisons(records: list[dict]) -> pd.DataFrame:
     for record in completed:
         if record["strategy"] == "random":
             continue
-        baseline = random.get((record["engine"], record["seed"]))
+        baseline = random.get(match(record))
         if baseline is None:
             continue
         for metric in [
@@ -713,10 +709,9 @@ def paired_comparisons(records: list[dict]) -> pd.DataFrame:
             "threshold_f1",
             "normalized_mae",
         ]:
-            difference = (
-                float(record.get(metric, 0.0))
-                - float(baseline.get(metric, 0.0))
-            )
+            if record.get(metric) is None or baseline.get(metric) is None:
+                continue
+            difference = float(record[metric]) - float(baseline[metric])
             rows.append(
                 {
                     "engine": record["engine"],
@@ -757,7 +752,11 @@ def write_outputs(records: list[dict], config: dict) -> None:
     for record in records:
         merged[record_key(record)] = record
     records = list(merged.values())
-    results = pd.DataFrame(records)
+    results = pd.DataFrame([
+        {**r, **recovery_stability(r.get("learning_curve", []))}
+        for r in records
+    ])
+    results["cohort"] = [cohort(r) for r in records]
     results.to_csv(RESULTS_DIR / "experiment_results.csv", index=False)
     (RESULTS_DIR / "experiment_results.json").write_text(
         json.dumps(records, indent=2) + "\n",
@@ -787,7 +786,7 @@ def write_outputs(records: list[dict], config: dict) -> None:
         encoding="utf-8",
     )
 
-    completed = results[results["status"] == "completed"].copy()
+    completed = results[(results["status"] == "completed") & (results["cohort"] == "benchmark")].copy()
     if not completed.empty:
         summary = (
             completed.groupby(
@@ -822,10 +821,7 @@ def write_outputs(records: list[dict], config: dict) -> None:
                 threshold_recall=("threshold_recall", "mean"),
                 threshold_f1=("threshold_f1", "mean"),
                 target_seed_percentage=(
-                    "first_full_recovery_observations",
-                    lambda values: float(
-                        values.notna().sum() / values.size
-                    ),
+                    "target_reached", "mean",
                 ),
                 mean_total_seconds=("total_seconds", "mean"),
                 std_total_seconds=("total_seconds", "std"),
@@ -865,9 +861,13 @@ def generate_graphs(completed: pd.DataFrame) -> None:
 
 
 def generate_report(records: list[dict], config: dict) -> None:
-    results = pd.DataFrame(records)
-    completed = results[results["status"] == "completed"].copy()
-    completed["adaptive_weights"] = completed["adaptive_weights"].apply(
+    results = pd.DataFrame([
+        {**r, **recovery_stability(r.get("learning_curve", []))}
+        for r in records
+    ])
+    results["cohort"] = [cohort(r) for r in records]
+    completed = results[(results["status"] == "completed") & (results["cohort"] == "benchmark")].copy()
+    completed["adaptive_weights"] = completed.get("adaptive_weights", pd.Series(index=completed.index, dtype=object)).apply(
         lambda value: (
             "original"
             if value is None
@@ -875,7 +875,7 @@ def generate_report(records: list[dict], config: dict) -> None:
                 isinstance(value, float)
                 and pd.isna(value)
             )
-            else str(value)
+            else str(list(value))
         )
     )
     failed = results[results["status"] == "failed"].copy()
@@ -909,8 +909,7 @@ def generate_report(records: list[dict], config: dict) -> None:
             threshold_f1=("threshold_f1", "mean"),
             mean_time=("total_seconds", "mean"),
             target_percentage=(
-                "first_full_recovery_observations",
-                lambda values: float(values.notna().sum() / values.size),
+                "target_reached", "mean",
             ),
         )
         lines.append(
@@ -950,7 +949,7 @@ def generate_report(records: list[dict], config: dict) -> None:
                 lines.append(
                     f"| {row.strategy} | {row.first:.1f} | "
                     f"{row.combined:.1f} | "
-                    f"{'yes' if row.persists >= 0.5 else 'no'} |"
+                    f"{'unavailable' if pd.isna(row.persists) else ('yes' if row.persists >= 0.5 else 'no')} |"
                 )
 
             lines.extend(
@@ -974,9 +973,11 @@ def generate_report(records: list[dict], config: dict) -> None:
                     f"{row.symbolic_auc:.1f} | {row.exact_auc:.1f} |"
                 )
 
-            hyperparameter = simple[
-                simple["adaptive_weights"] != "original"
-            ]
+            hyperparameter = results[
+                (results["engine"] == "simple_two_branch") & (results["status"] == "completed")
+                & (results["strategy"] == "adaptive_hybrid")
+            ].copy()
+            hyperparameter["adaptive_weights"] = hyperparameter["adaptive_weights"].astype(str)
             if not hyperparameter.empty:
                 lines.extend(
                     [
@@ -1001,16 +1002,13 @@ def generate_report(records: list[dict], config: dict) -> None:
                 for row in hyperparameter_summary.itertuples(index=False):
                     lines.append(
                         f"| {row.adaptive_weights} | {row.exact:.4f} | "
-                        f"{row.targets}/5 | {row.r2:.6g} | "
+                        f"{row.targets} | {row.r2:.6g} | "
                         f"{row.time:.3f} |"
                     )
                 lines.extend(
                     [
                         "",
-                        "The 0.45/0.20/0.35 configuration was selected on "
-                        "the simple development engine because it achieved "
-                        "the highest mean exact recovery and reached the "
-                        "target in all five seeds.",
+                        "The frozen Phase 3.1 development choice was 0.45/0.20/0.35.",
                         "",
                     ]
                 )
@@ -1045,9 +1043,10 @@ def generate_report(records: list[dict], config: dict) -> None:
                     f"{row.exact:.4f} | {row.threshold_f1:.4f} |"
                 )
 
-            residual_diagnostic = completed[
-                (completed["engine"].isin(["service_fee", "shipping_tiers"]))
-                & (completed["strategy"] == "adaptive_hybrid")
+            residual_diagnostic = results[
+                results["engine"].isin(["service_fee", "shipping_tiers"])
+                & (results["strategy"] == "adaptive_hybrid") & (results["status"] == "completed")
+                & results["adaptive_weights"].apply(lambda w: isinstance(w, (tuple, list)) and list(w) == [.55, .25, .20])
             ]
             if not residual_diagnostic.empty:
                 lines.extend(
@@ -1091,7 +1090,7 @@ def generate_report(records: list[dict], config: dict) -> None:
                 ]
             )
             curve_rows = []
-            for record in records:
+            for record in benchmark_rows(records):
                 if record.get("status") != "completed":
                     continue
                 for curve in record.get("learning_curve", []):
@@ -1173,7 +1172,7 @@ def generate_report(records: list[dict], config: dict) -> None:
                     isinstance(value, float)
                     and pd.isna(value)
                 )
-                else str(value)
+                else str(list(value))
             )
             lines.append(
                 f"- {row.engine} / {row.strategy} / seed {row.seed}: "

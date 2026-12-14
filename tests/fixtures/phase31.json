@@ -1,0 +1,13 @@
+{
+  "shipping_tiers": [
+    "(-24.918594 - weight) / (-4.396499 / sqrt(distance))",
+    "sqrt((distance * 12.856271) / sin(0.1718581 - ((-2.920652 / weight) / weight)))",
+    "(express + (((express - -2.9999168) + (distance * 0.10002753)) + fragile)) / 0.20004316",
+    "((fragile * 5.000079) - -30.42944) + (express - (((distance * -0.79999787) - -0.94583696) - (exp(express - -1.6557769) + -4.719898)))"
+  ],
+  "simple_two_branch": [
+    "(customer_type * 2.7419887) + (((sqrt(amount) + amount) + 8.257329) - exp(sin(sqrt(amount + 19.691416)) + 1.2645986))",
+    "((-42.08004 / (sqrt(amount - customer_type) + -12.659621)) + ((customer_type + 2.0592225) + customer_type)) + amount",
+    "customer_type + (((amount + (amount * -0.09999988)) + customer_type) - -29.999985)"
+  ]
+}

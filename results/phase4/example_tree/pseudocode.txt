@@ -1,0 +1,5 @@
+Reject inputs outside {'amount': [0.0, 200.0, 'continuous'], 'customer_type': [0.0, 1.0, 'integer']}. Compare float32 inputs to float64 thresholds.
+if amount <= 98.96288299560547 and amount <= 51.925331115722656 then return 1.1000007*amount + customer_type + 1.1000007*exp(sin(customer_type - 0.5982471)) + 4.37365640370986 (if nonfinite use 37.11196631978137)    # n=25, validation MAE=1.2404556812839473e-06, boundary gap=0.012486607620332393
+else if amount <= 98.96288299560547 and amount > 51.925331115722656 then return sqrt((amount + customer_type + 1.9)*(1.2*amount + 1.2*customer_type + 4.0)) + 2.7 (if nonfinite use 88.66311697377553)    # n=21, validation MAE=0.37115872132229555, boundary gap=0.012486607620332393
+else if amount > 98.96288299560547 and amount <= 148.97726440429688 then return 0.9*amount + 2*sqrt(customer_type) + 30.0 (if nonfinite use 138.54965176776247)    # n=20, validation MAE=0.0, boundary gap=0.05425219610734459
+else if amount > 98.96288299560547 and amount > 148.97726440429688 then return 0.94*amount + 24.53 (if nonfinite use 188.71746000369623)    # n=24, validation MAE=0.8911858326392377, boundary gap=0.05425219610734459

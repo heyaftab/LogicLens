@@ -1,0 +1,28 @@
+# Literature registry · 14 December 2026
+
+The team assigned five papers per person. **Individual reading, critical appraisal and sign-off are pending for every row.** This is a source check for Project Update 1. A means an original abstract, author record or publisher extract supports the summary. P means selected paper passages were also inspected. Neither means a complete independent replication. Links identify the evidence for the matching rows in the [review](literature_review.md) and [benchmark comparison](benchmark_analysis.md).
+
+ID | Owner | Work | Authors (abbreviated) | Verified source and publication status | Depth
+---|---|---|---|---|---
+A1 | Aftab | Learning Regime-Dependent Governing Equations: A Symbolic Decision Tree Approach | Mitrai, Liu & Sanoja | [arXiv 2026](https://arxiv.org/abs/2605.24275) | A
+A2 | Aftab | Identification of Hybrid Systems with Dynamics-Based Modeling Through Symbolic Regression | Plambeck et al. | [Journal of Systems and Software 231, 112639 (2026)](https://doi.org/10.1016/j.jss.2025.112639) | A · publisher excerpts
+A3 | Aftab | BlackBoxToBlueprint: Extracting Interpretable Logic from Legacy Systems Using Reinforcement Learning and Counterfactual Analysis | Rathore | [arXiv 2025](https://arxiv.org/abs/2507.00180) | A
+A4 | Aftab | Active Learning in Symbolic Regression with Physical Constraints | Medina & White | [arXiv 2023, v3 2024](https://arxiv.org/abs/2305.10379) | P
+A5 | Aftab | Interpretable Machine Learning for Science with PySR and SymbolicRegression.jl | Cranmer | [arXiv 2023](https://arxiv.org/abs/2305.01582) | A
+B1 | Sadika | Towards Symbolic Regression for Interpretable Clinical Decision Scores | Imai Aldeia et al. | [Phil. Trans. R. Soc. A, 2026](https://doi.org/10.1098/rsta.2024.0588) · [accepted manuscript, 2025](https://arxiv.org/abs/2512.07961) | A
+B2 | Sadika | Discovering Physical Laws with Parallel Symbolic Enumeration | Ruan et al. | [Nature Computational Science 6, 53–66 (2026), online 2025](https://www.nature.com/articles/s43588-025-00904-8) | A
+B3 | Sadika | SRBench++: Principled Benchmarking of Symbolic Regression with Domain-Expert Interpretation | de França et al. | [IEEE TEC 29, 1127–1134, 2025 issue, online 2024](https://pmc.ncbi.nlm.nih.gov/articles/PMC12321164/) | P
+B4 | Sadika | Contemporary Symbolic Regression Methods and Their Relative Performance | La Cava et al. | [NeurIPS 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC11074949/) | P
+B5 | Sadika | AI Feynman: A Physics-Inspired Method for Symbolic Regression | Udrescu & Tegmark | [Science Advances 2020](https://doi.org/10.1126/sciadv.aay2631) · [manuscript](https://arxiv.org/abs/1905.11481) | A
+C1 | Amit | Augmenting Search-based Program Synthesis with Local Inference Rules to Improve Black-box Deobfuscation | Attias et al. | [ACM CCS 2025](https://doi.org/10.1145/3719027.3765134) · [paper](https://binsec.github.io/assets/publications/papers/2025-ccs.pdf) | P
+C2 | Amit | Learning Minimal Automata with Recurrent Neural Networks | Aichernig et al. | [Software and Systems Modeling 23, 625–655 (2024)](https://link.springer.com/article/10.1007/s10270-024-01160-6) | A
+C3 | Amit | Learning Program Behavioral Models from Synthesized Input-Output Pairs | Mammadov et al. | [arXiv 2024](https://arxiv.org/abs/2407.08597) · [ACM TOSEM](https://doi.org/10.1145/3748720) · [CISPA record, 2025](https://cispa.de/de/research/publications/84864-learning-program-behavioral-models-from-synthesized-input-output-pairs) | A · final issue details pending
+C4 | Amit | Are Large Language Models Reliable AI Scientists? Assessing Reverse-Engineering of Black-Box Systems | Geng et al. | [arXiv 2025](https://arxiv.org/abs/2505.17968) · [author lists COLM LM4Sci workshop 2025](https://jiayigeng.github.io/publications/) | A
+C5 | Amit | Active Model Learning of Stochastic Reactive Systems (Extended Version) | Muškardin et al. | [Software and Systems Modeling 23, 503–524 (2024)](https://link.springer.com/article/10.1007/s10270-024-01158-0) | A
+D1 | Anik | In-Context Symbolic Regression: Leveraging Large Language Models for Function Discovery | Merler et al. | [ACL Student Research Workshop 2024](https://aclanthology.org/2024.acl-srw.49/) | A
+D2 | Anik | Deliberate Evolution: Agentic Reasoning for Sample-Efficient Symbolic Regression with LLMs | Pang et al. | [ICML 2026, PMLR 306](https://proceedings.mlr.press/v306/pang26f.html) | A
+D3 | Anik | LLM-SR: Scientific Equation Discovery via Programming with Large Language Models | Shojaee et al. | [ICLR 2025](https://proceedings.iclr.cc/paper_files/paper/2025/file/28df8e730c054c5331855fd4d5403ba9-Paper-Conference.pdf) · [arXiv 2024](https://arxiv.org/abs/2404.18400) | A
+D4 | Anik | Call for Action: Towards the Next Generation of Symbolic Regression Benchmark | Imai Aldeia et al. | [GECCO 2025 SR Workshop, accepted manuscript](https://arxiv.org/abs/2505.03977) | A
+D5 | Anik | Active Learning in Genetic Programming: Guiding Efficient Data Collection for Symbolic Regression | Haut, Banzhaf & Punch | [IEEE TEC 29, 2025 issue](https://ieeexplore.ieee.org/abstract/document/10700803) · [preprint](https://arxiv.org/abs/2308.00672) | P
+
+Only preprint status is asserted for A1, A3, A4 and A5. Later formal publication is unverified. C3 findings come from the authors' manuscript. The publisher page was inaccessible during the check, so leave its final issue assignment pending. C4 is a workshop listing, not a main-track acceptance. D4 is a workshop paper. B2 and B3 have distinct online and issue dates. Where a supplied archive challenged access, an original manuscript or publisher record was used instead. No unavailable full-text detail is treated as a finding.

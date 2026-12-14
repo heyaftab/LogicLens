@@ -4,6 +4,8 @@
 
 LogicLens: A Hybrid Active Learning and Symbolic Regression Framework for Data-Efficient Business Logic Reconstruction from Black-Box Software.
 
+[Project Update 1 — research protocol and literature](docs/research/README.md) · [Phase 5.0 readiness](reports/phase5_readiness.md)
+
 ## Phase 4 quick start
 
 Follow the [platform setup guide](docs/CROSS_PLATFORM.md), activate the environment and run from the repository root.

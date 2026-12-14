@@ -299,6 +299,43 @@ class ExpressionModel:
         return self.parsed
 
 
+def safe_expression_model(
+    expression: str,
+    feature_names: list[str],
+    X_train: np.ndarray,
+    y_train: np.ndarray,
+    X_eval: np.ndarray,
+) -> ExpressionModel:
+    try:
+        model = ExpressionModel(expression, feature_names)
+        train_predictions = model.predict(X_train)
+        eval_predictions = model.predict(X_eval)
+        if (
+            np.isfinite(train_predictions).all()
+            and np.isfinite(eval_predictions).all()
+        ):
+            return model
+    except (
+        sp.SympifyError,
+        TypeError,
+        ValueError,
+        NameError,
+        AttributeError,
+        IndexError,
+        FloatingPointError,
+        OverflowError,
+    ):
+        pass
+    linear = LinearRegression().fit(X_train, y_train)
+    terms = [
+        f"({float(coef)})*{feature}"
+        for feature, coef in zip(feature_names, linear.coef_)
+    ]
+    expression = " + ".join(terms)
+    expression += f" + ({float(linear.intercept_)})"
+    return ExpressionModel(expression, feature_names)
+
+
 class ConditionalSymbolicModel:
     def __init__(
         self,
@@ -390,14 +427,18 @@ class ConditionalSymbolicModel:
             y_train,
             feature_names,
         )
-        self.global_model = ExpressionModel(
-            postprocess_expression(
-                symbolic_expression(self.global_model),
-                feature_names,
-                X_val,
-                y_val,
-            ),
+        global_expression = postprocess_expression(
+            symbolic_expression(self.global_model),
             feature_names,
+            X_val,
+            y_val,
+        )
+        self.global_model = safe_expression_model(
+            global_expression,
+            feature_names,
+            X_train,
+            y_train,
+            X_val,
         )
         global_val = predict_symbolic(self.global_model, X_val)
         self.global_validation_error = float(
@@ -493,9 +534,12 @@ class ConditionalSymbolicModel:
                 )
             else:
                 processed = symbolic_expression(model)
-            self.leaf_models[int(leaf_id)] = ExpressionModel(
+            self.leaf_models[int(leaf_id)] = safe_expression_model(
                 processed,
                 feature_names,
+                X_train[indices],
+                y_train[indices],
+                X_val[val_indices] if val_indices.size else X_train[indices],
             )
 
         partition_val = self._predict_partition(X_val)

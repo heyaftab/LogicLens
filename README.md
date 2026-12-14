@@ -7,6 +7,8 @@ reproducible benchmarking and baseline ML comparisons. Phase 2 adds a
 controlled synthetic business-logic benchmark and conditional hybrid learners.
 Phase 3 adds CPU-friendly Query-by-Committee active learning for data-efficient
 business-logic reconstruction.
+Phase 3.1 adds a scientifically corrected 5,000-input candidate-pool evaluation,
+adaptive sampling, and seed-level validation.
 
 ## Project layout
 
@@ -17,6 +19,9 @@ business-logic reconstruction.
 - `phase3_active_learning.py` implements the active-learning framework and
   five sampling strategies.
 - `phase3_benchmark.py` runs the Phase 3 active-learning benchmark.
+- `phase3_1_active_learning.py` implements the Phase 3.1 sampling strategies,
+  chunked distance calculations, and query accounting.
+- `phase3_1_benchmark.py` runs the Phase 3.1 development and benchmark sweep.
 - `business_engines.py` defines ten synthetic engines with separate hidden
   formulas and conditions.
 - `phase2_models.py` implements decision-tree partitioning and residual-aware
@@ -34,6 +39,7 @@ business-logic reconstruction.
 - `reports/phase2_1_correction_report.md` records the matched signed-residual
   correction for medium and complex engines.
 - `reports/phase3_report.md` is the Phase 3 research report.
+- `reports/phase3_1_report.md` is the Phase 3.1 research report.
 - `tests/test_phase1.py` and `tests/test_phase2.py` verify loading, metrics,
   fixed-seed reproducibility, synthetic engines, and hybrid architecture.
 - `tests/test_phase2_1.py` verifies export consistency, global fallback,
@@ -42,6 +48,9 @@ business-logic reconstruction.
 - `tests/test_phase3.py` verifies acquisition budget and duplicate controls,
   initial-sample identity, reproducible selection, uncertainty, metrics,
   test-set separation, and ground-truth isolation.
+- `tests/test_phase3_1.py` verifies 5,000-input pool generation, oracle
+  accounting, batch diversity, normalized boundaries, reproducible
+  acquisitions, learning curves, recovery stability, and real PySR integration.
 - `.venv/` is the project Python environment (not committed).
 
 ## Environment and installation
@@ -303,6 +312,70 @@ The reports are `reports/phase3_report.md` and
 `reports/phase2_1_correction_report.md`. Large model artifacts remain under
 `models/phase3/` and are ignored by Git.
 
+## Phase 3.1 active-learning optimization
+
+Phase 3.1 preserves all Phase 3 evidence and uses a corrected 5,000-input
+unlabelled candidate pool. Candidate inputs are generated without target
+evaluation. The maximum learning budget is 500 actual oracle queries,
+including 30 initial observations and 10 validation observations.
+
+Run the development and benchmark sweep:
+
+```bash
+python phase3_1_benchmark.py --mode all --seeds 42 43 44 45 46
+```
+
+The benchmark compares the existing random, diversity, Query-by-Committee,
+boundary-aware and fixed-weight hybrid baselines with:
+
+- Feature-normalized boundary sampling
+- Path-aware learned-boundary proximity
+- Batch diversity
+- Combined uncertainty and diversity
+- Adaptive uncertainty/diversity/boundary weighting
+
+All strategies receive identical initial observations, candidate pools and test
+sets for each engine and seed. Test oracle queries are separate and never used
+for acquisition or model selection.
+
+Development hyperparameters were selected on `simple_two_branch` only. The
+0.45 uncertainty / 0.20 diversity / 0.35 boundary adaptive configuration
+achieved:
+
+- Mean exact branch recovery: 0.70
+- Target reached in all five seeds
+- Mean R²: 0.999868
+
+The selected configuration was evaluated on `service_fee`,
+`shipping_tiers`, and `inventory_reorder`. Exact branch recovery remained zero
+for all selected-configuration runs. This is an honest negative generalization
+result.
+
+The simple-engine development comparison also showed that the proposed
+adaptive hybrid did not uniformly outperform simpler baselines:
+
+- Query-by-Committee mean exact recovery: 0.60
+- Diversity mean exact recovery: 0.625
+- Adaptive hybrid mean exact recovery: 0.50
+
+The 180-record Phase 3.1 suite contains 177 completed runs and three explicit
+failed experiments. The failures were exported-logic consistency failures,
+not hidden success-shaped fallbacks.
+
+Commit-safe artifacts are written to `results/phase3_1/`, including:
+
+- `experiment_results.csv` and `.json`
+- `learning_curves.csv`
+- `acquisition_history.csv`
+- `paired_comparisons.csv` and `.json`
+- `summary.csv` and `.json`
+- `reproducibility.json`
+- `test_results.txt`
+- `*_by_engine.png`
+
+The report is `reports/phase3_1_report.md`. Large model artifacts remain under
+`models/phase3_1/` and are ignored by Git.
+
 ## Run experiments
 
 Run both experiments in sequence:
@@ -385,6 +458,9 @@ saved in `results/phase2_1/test_results.txt`.
 
 Phase 3 automated tests completed with **33 passed**. The actual output is
 saved in `results/phase3/test_results.txt`.
+
+Phase 3.1 automated tests completed with **44 passed**. The actual output is
+saved in `results/phase3_1/test_results.txt`.
 
 ### Phase 0 retained results
 

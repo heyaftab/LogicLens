@@ -309,6 +309,9 @@ def evaluate_branch_recovery(
         ),
         "independent_validation_observations": independent,
         "branch_count": branch_count,
+        "branch_coverage_fraction": (
+            sum(mask.any() for mask in truth_masks) / branch_count
+        ),
     }
 
 

@@ -417,11 +417,11 @@ def get_engine(name: str) -> BusinessEngine:
     raise ValueError(f"Unknown business engine: {name}")
 
 
-def generate_observations(
+def generate_inputs(
     engine: BusinessEngine,
     sample_count: int,
     seed: int,
-) -> tuple[np.ndarray, np.ndarray]:
+) -> np.ndarray:
     rng = np.random.default_rng(seed)
     columns = []
     for feature_name in engine.feature_names:
@@ -432,5 +432,14 @@ def generate_observations(
             column = rng.uniform(low, high, size=sample_count)
         columns.append(column.astype(float))
     X = np.column_stack(columns)
+    return X
+
+
+def generate_observations(
+    engine: BusinessEngine,
+    sample_count: int,
+    seed: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    X = generate_inputs(engine, sample_count, seed)
     y = np.asarray(engine.truth_function(X), dtype=float).reshape(-1)
     return X, y

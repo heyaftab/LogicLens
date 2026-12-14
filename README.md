@@ -22,6 +22,13 @@ adaptive sampling, and seed-level validation.
 - `phase3_1_active_learning.py` implements the Phase 3.1 sampling strategies,
   chunked distance calculations, and query accounting.
 - `phase3_1_benchmark.py` runs the Phase 3.1 development and benchmark sweep.
+- `runtime_config.py` detects hardware and resolves safe resource settings.
+- `experiment_workflow.py` provides cache, checkpoints, profiling, progress and
+  incremental saving.
+- `workflow.py` runs Quick, Development and Research execution modes.
+- `verify_environment.py` verifies the local cross-platform environment.
+- `phase4_reconstruction.py` provides the unified reconstruction API.
+- `merge_results.py` merges distributed JSON or CSV experiment results.
 - `business_engines.py` defines ten synthetic engines with separate hidden
   formulas and conditions.
 - `phase2_models.py` implements decision-tree partitioning and residual-aware
@@ -40,6 +47,10 @@ adaptive sampling, and seed-level validation.
   correction for medium and complex engines.
 - `reports/phase3_report.md` is the Phase 3 research report.
 - `reports/phase3_1_report.md` is the Phase 3.1 research report.
+- `docs/CROSS_PLATFORM.md` contains Windows, macOS, Linux and troubleshooting
+  instructions.
+- `docs/PHASE4_API.md` documents the unified reconstruction API.
+- `reports/phase4_report.md` records actual Phase 4 implementation evidence.
 - `tests/test_phase1.py` and `tests/test_phase2.py` verify loading, metrics,
   fixed-seed reproducibility, synthetic engines, and hybrid architecture.
 - `tests/test_phase2_1.py` verifies export consistency, global fallback,
@@ -51,6 +62,10 @@ adaptive sampling, and seed-level validation.
 - `tests/test_phase3_1.py` verifies 5,000-input pool generation, oracle
   accounting, batch diversity, normalized boundaries, reproducible
   acquisitions, learning curves, recovery stability, and real PySR integration.
+- `tests/test_workflow.py` verifies hardware overrides, execution modes,
+  cache/checkpoint behavior, spawn multiprocessing and subprocess execution.
+- `tests/test_phase4.py` verifies unified API export consistency,
+  checkpoint round-trips, global fallback and result merging.
 - `.venv/` is the project Python environment (not committed).
 
 ## Environment and installation
@@ -68,6 +83,51 @@ python -m pip install -r requirements.txt
 PySR also needs Julia. On first import, `juliacall` attempts to download a
 compatible Julia runtime and install PySR's Julia dependencies. This setup
 requires an internet connection and can take several minutes.
+
+## Cross-platform workflow
+
+LogicLens supports Python 3.11, 3.12 and 3.13 on macOS (Apple Silicon),
+Windows 10/11 (Intel or AMD), and Linux. The project does not require CUDA or
+a vendor-specific CPU dependency. Windows compatibility has not been verified
+locally; the repository includes a GitHub Actions smoke-test matrix for
+Windows, macOS and Linux.
+
+Use the platform-specific setup commands and troubleshooting guidance in
+[docs/CROSS_PLATFORM.md](/Users/aftabuddinahmad/LogicLens/docs/CROSS_PLATFORM.md).
+
+Verify the local environment:
+
+```bash
+python verify_environment.py --strict
+```
+
+Quick Mode is the default workflow for implementation and debugging:
+
+```bash
+python workflow.py --mode quick
+```
+
+Quick Mode uses one seed, a 200-input candidate pool, a 50-query budget,
+four PySR iterations and lightweight committee settings. It writes cache,
+checkpoint, profiling and incremental result files under
+`results/workflow/quick/`.
+
+Development and Research configurations are defined in
+`configs/execution_modes.json`. They are dry runs unless explicitly requested:
+
+```bash
+python workflow.py --mode development --dry-run
+python workflow.py --mode research --dry-run
+```
+
+Development execution requires `--execute-development`. Research execution
+requires `--approve-research`; this gate prevents automatic full-benchmark
+execution after code changes.
+
+Hardware detection adjusts CPU workers, Julia threads, memory limits and
+chunk size. Scientific experiment parameters remain fixed by the selected
+execution mode. Manual overrides can be supplied with
+`--hardware-overrides configs/hardware_overrides.example.json`.
 
 ## Dataset
 
@@ -376,6 +436,30 @@ Commit-safe artifacts are written to `results/phase3_1/`, including:
 The report is `reports/phase3_1_report.md`. Large model artifacts remain under
 `models/phase3_1/` and are ignored by Git.
 
+## Phase 4 unified reconstruction API
+
+Phase 4 integrates the existing conditional reconstruction implementation into
+a stable, platform-independent API. It does not introduce a new symbolic
+algorithm or claim research novelty.
+
+The API supports:
+
+- Unified `fit`, `predict`, `export_logic`, and `predict_from_export`.
+- Export-consistency verification with a documented numerical tolerance.
+- Global-expression fallback.
+- Checkpoint save/load without large model artifacts.
+- Cross-platform JSON/CSV result merging.
+- Result merging by engine, strategy, seed and optional key fields.
+
+Run the lightweight Phase 4 tests:
+
+```bash
+python -m pytest tests/test_phase4.py -q
+```
+
+See [docs/PHASE4_API.md](/Users/aftabuddinahmad/LogicLens/docs/PHASE4_API.md)
+for usage and checkpoint details.
+
 ## Run experiments
 
 Run both experiments in sequence:
@@ -461,6 +545,10 @@ saved in `results/phase3/test_results.txt`.
 
 Phase 3.1 automated tests completed with **44 passed**. The actual output is
 saved in `results/phase3_1/test_results.txt`.
+
+Cross-platform workflow and Phase 4 automated tests completed with **53 passed**
+in the full suite. The actual output is saved in
+`results/workflow/test_results.txt`.
 
 ### Phase 0 retained results
 

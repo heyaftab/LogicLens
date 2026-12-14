@@ -20,11 +20,13 @@ def build_configured_pysr(
     seed: int,
     iterations: int,
     timeout_seconds: int,
+    parallelism: str = "serial",
+    procs: int = 1,
 ):
     from pysr import PySRRegressor
 
     output_directory.mkdir(parents=True, exist_ok=True)
-    return PySRRegressor(
+    parameters = dict(
         niterations=iterations,
         populations=6,
         ncycles_per_iteration=100,
@@ -33,12 +35,15 @@ unary_operators=["sin", "exp", "sqrt"],
         maxsize=25,
         maxdepth=8,
         timeout_in_seconds=timeout_seconds,
-        parallelism="serial",
+        parallelism=parallelism,
         random_state=seed,
         deterministic=True,
         verbosity=0,
         output_directory=str(output_directory),
     )
+    if parallelism != "serial":
+        parameters["procs"] = procs
+    return PySRRegressor(**parameters)
 
 
 def _tree_path(tree: DecisionTreeRegressor, node_id: int) -> list[int]:

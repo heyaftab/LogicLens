@@ -153,6 +153,8 @@ def fit_reconstruction(
     timeout_seconds: int,
     output_directory: Path,
     partition_method: str = "signed_residual",
+    pysr_parallelism: str = "serial",
+    pysr_procs: int = 1,
 ):
     counter = itertools.count()
 
@@ -162,6 +164,8 @@ def fit_reconstruction(
             seed,
             iterations,
             timeout_seconds,
+            parallelism=pysr_parallelism,
+            procs=pysr_procs,
         )
 
     model = ConditionalSymbolicModel(
@@ -295,8 +299,27 @@ def run_strategy(
     checkpoint_reconstruction: bool,
     partition_method: str = "signed_residual",
     adaptive_weights: tuple[float, float, float] | None = None,
+    candidate_count: int = 5000,
+    max_budget: int = 500,
+    validation_count: int = 10,
+    test_count: int = 100,
+    initial_samples: int = 30,
+    batch_size: int = 10,
+    committee_size: int = 5,
+    tree_count: int = 20,
+    checkpoints: list[int] | None = None,
+    pysr_parallelism: str = "serial",
+    pysr_procs: int = 1,
+    julia_threads: int = 2,
 ) -> dict:
-    candidate_X, validation_X, test_X = prepare_data(engine, seed)
+    checkpoints = checkpoints or CHECKPOINTS
+    candidate_X, validation_X, test_X = prepare_data(
+        engine,
+        seed,
+        candidate_count=candidate_count,
+        validation_count=validation_count,
+        test_count=test_count,
+    )
     learning_black_box = BlackBoxEngine(
         engine.truth_function,
         engine.feature_names,
@@ -308,15 +331,16 @@ def run_strategy(
     test_y = test_black_box.query(test_X)
     initial_indices = deterministic_initial_indices(
         candidate_X.shape[0],
-        30,
+        initial_samples,
         seed,
     )
     config = ActiveLearningConfig(
-        initial_samples=30,
-        batch_size=10,
-        max_budget=500,
-        validation_samples=10,
-        committee_size=5,
+        initial_samples=initial_samples,
+        batch_size=batch_size,
+        max_budget=max_budget,
+        validation_samples=validation_count,
+        committee_size=committee_size,
+        tree_count=tree_count,
         seed=seed,
         chunk_size=512,
     )
@@ -346,7 +370,7 @@ def run_strategy(
     def callback(round_record: dict) -> None:
         nonlocal reconstruction_seconds
         total_queries = round_record["total_queries"]
-        if total_queries not in CHECKPOINTS:
+        if total_queries not in checkpoints:
             return
         committee_metric = metrics(
             test_y,
@@ -368,7 +392,6 @@ def run_strategy(
             "committee_normalized_rmse": (
                 committee_metric["normalized_rmse"]
             ),
-            "committee_r2": committee_metric["r2"],
             "committee_r2": committee_metric["r2"],
             "mean_uncertainty": float(
                 np.mean(
@@ -416,6 +439,8 @@ def run_strategy(
                 / "learning_curve"
                 / f"checkpoint_{total_queries}",
                 partition_method=partition_method,
+                pysr_parallelism=pysr_parallelism,
+                pysr_procs=pysr_procs,
             )
             reconstruction_seconds += time.perf_counter() - fit_started
             curve_record.update(
@@ -484,6 +509,8 @@ def run_strategy(
         timeout_seconds,
         output_directory,
         partition_method=partition_method,
+        pysr_parallelism=pysr_parallelism,
+        pysr_procs=pysr_procs,
     )
     final_seconds = result["fit_seconds"]
     stability = recovery_stability(learning_curve)
@@ -502,16 +529,29 @@ def run_strategy(
         ),
         "seed": seed,
         "status": "completed",
-        "initial_samples": 30,
-        "batch_size": 10,
-        "observation_budget": 500,
-        "validation_queries": 10,
+        "initial_samples": initial_samples,
+        "batch_size": batch_size,
+        "observation_budget": max_budget,
+        "validation_queries": validation_count,
         "candidate_pool_size": int(candidate_X.shape[0]),
-        "acquired_observations": int(X_train.shape[0] - 30),
+        "acquired_observations": int(
+            X_train.shape[0] - initial_samples
+        ),
         "total_queries": int(learner.query_count()),
         "test_queries": int(test_black_box.query_count),
         "active_learning_seconds": active_learning_seconds,
         "reconstruction_seconds": final_seconds,
+        "component_profile": {
+            "active_learning_seconds": active_learning_seconds,
+            "committee_fit_seconds": learner.profile[
+                "committee_fit_seconds"
+            ],
+            "sampling_seconds": learner.profile["sampling_seconds"],
+            "oracle_query_seconds": learner.profile[
+                "oracle_query_seconds"
+            ],
+            "reconstruction_seconds": final_seconds,
+        },
         "total_seconds": (
             active_learning_seconds
             + reconstruction_seconds

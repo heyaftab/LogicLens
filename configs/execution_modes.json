@@ -1,0 +1,50 @@
+{
+  "quick": {
+    "candidate_pool_size": 200,
+    "initial_samples": 30,
+    "batch_size": 10,
+    "validation_samples": 10,
+    "test_samples": 50,
+    "observation_budget": 50,
+    "seeds": [42],
+    "checkpoints": [50],
+    "iterations": 4,
+    "timeout_seconds": 15,
+    "committee_size": 3,
+    "tree_count": 10,
+    "strategies": ["random", "adaptive_hybrid"],
+    "engines": ["simple_two_branch"]
+  },
+  "development": {
+    "candidate_pool_size": 1000,
+    "initial_samples": 30,
+    "batch_size": 10,
+    "validation_samples": 10,
+    "test_samples": 100,
+    "observation_budget": 200,
+    "seeds": [42, 43, 44],
+    "checkpoints": [50, 100, 200],
+    "iterations": 20,
+    "timeout_seconds": 30,
+    "committee_size": 5,
+    "tree_count": 20,
+    "strategies": ["random", "diversity", "query_by_committee", "boundary_aware", "hybrid", "adaptive_hybrid"],
+    "engines": ["simple_two_branch", "service_fee", "shipping_tiers"]
+  },
+  "research": {
+    "candidate_pool_size": 5000,
+    "initial_samples": 30,
+    "batch_size": 10,
+    "validation_samples": 10,
+    "test_samples": 100,
+    "observation_budget": 500,
+    "seeds": [42, 43, 44, 45, 46],
+    "checkpoints": [50, 100, 200, 500],
+    "iterations": 100,
+    "timeout_seconds": 60,
+    "committee_size": 5,
+    "tree_count": 20,
+    "strategies": ["random", "diversity", "query_by_committee", "boundary_aware", "hybrid", "feature_normalized_boundary", "path_aware_boundary", "batch_diversity", "uncertainty_diversity", "adaptive_hybrid"],
+    "engines": ["simple_two_branch", "service_fee", "shipping_tiers", "inventory_reorder"]
+  }
+}

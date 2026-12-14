@@ -1,0 +1,8 @@
+{
+  "cpu_workers": 2,
+  "pysr_parallelism": "serial",
+  "pysr_procs": 1,
+  "julia_threads": 2,
+  "memory_limit_mb": 4096,
+  "chunk_size": 256
+}

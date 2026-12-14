@@ -1,3 +1,4 @@
+# Supported Python versions: 3.11, 3.12, 3.13
 numpy==2.5.5
 pandas==3.1.2
 scikit-learn==1.10.0
@@ -6,3 +7,5 @@ pmlb==1.0.1.post3
 sympy==1.14.0
 matplotlib==3.10.8
 pytest==9.0.2
+psutil==7.1.3
+tqdm==4.67.1

@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+import time
 from typing import Callable
 
 import numpy as np
@@ -35,6 +36,7 @@ class ActiveLearningConfig:
     max_budget: int = 500
     validation_samples: int = 10
     committee_size: int = 5
+    tree_count: int = 20
     seed: int = 42
     chunk_size: int = 512
     adaptive_uncertainty: float = 0.55
@@ -262,6 +264,11 @@ class ActiveLearningEngine:
         self.acquisition_history = []
         self.committee = []
         self.boundary_tree = None
+        self.profile = {
+            "committee_fit_seconds": 0.0,
+            "sampling_seconds": 0.0,
+            "oracle_query_seconds": 0.0,
+        }
         self.validation_y = black_box.query(self.validation_X)
         self.validation_query_count = int(self.validation_X.shape[0])
 
@@ -271,7 +278,11 @@ class ActiveLearningEngine:
             raise ValueError("Duplicate acquisition indices.")
         if any(index in self.labeled_indices for index in indices):
             raise ValueError("Attempted to acquire a labelled observation.")
+        started = time.perf_counter()
         labels = self.black_box.query(self.candidate_X[indices])
+        self.profile["oracle_query_seconds"] += (
+            time.perf_counter() - started
+        )
         self.labeled_indices.extend(indices.tolist())
         self.labeled_X = np.vstack(
             [self.labeled_X, self.candidate_X[indices]]
@@ -280,6 +291,7 @@ class ActiveLearningEngine:
         return labels
 
     def _fit_committee(self) -> None:
+        started = time.perf_counter()
         committee = []
         rng = np.random.default_rng(self.config.seed)
         for member_index in range(self.config.committee_size):
@@ -289,7 +301,7 @@ class ActiveLearningEngine:
                 size=self.labeled_X.shape[0],
             )
             model = ExtraTreesRegressor(
-                n_estimators=20,
+                n_estimators=self.config.tree_count,
                 max_depth=10,
                 min_samples_leaf=2,
                 max_features=1.0,
@@ -314,6 +326,9 @@ class ActiveLearningEngine:
             random_state=self.config.seed,
         )
         self.boundary_tree.fit(self.labeled_X, mean_predictions)
+        self.profile["committee_fit_seconds"] += (
+            time.perf_counter() - started
+        )
 
     def _base_scores(
         self,
@@ -452,7 +467,11 @@ class ActiveLearningEngine:
         )
         if available.size == 0:
             raise RuntimeError("No candidate observations remain.")
+        started = time.perf_counter()
         base_scores, diagnostics = self._base_scores(available)
+        self.profile["sampling_seconds"] += (
+            time.perf_counter() - started
+        )
         if batch_size is None:
             batch_size = self.config.batch_size
         batch_size = min(batch_size, available.size)

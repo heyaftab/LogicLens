@@ -61,6 +61,7 @@ def reconstruct(oracle, feature_names, feature_types, domains, *, observation_bu
         profile.profile("fit", lambda: model.fit(X, y, val, learner.validation_y, names))
         logic = describe(model.export_logic(), names, spec, X)
         actual = evaluate(test)
+        predictions = model.predict(test)
         scores = profile.profile("verification", lambda: verify(model, logic, test, actual, budget))
     from sys import modules
     julia = str(modules["juliacall"].Main.VERSION) if "juliacall" in modules else None
@@ -72,9 +73,10 @@ def reconstruct(oracle, feature_names, feature_types, domains, *, observation_bu
     cfg.update(domains=spec, feature_names=names)
     return dict(status="completed", reliability="unreliable" if unreliable else "preliminary",
                 config=cfg, config_hash=ExperimentCache.key(cfg), logic=logic, metrics=scores,
+                evaluation=dict(X=test.tolist(), y=actual.tolist(), predictions=predictions.tolist()),
                 observations=dict(X=X.tolist(), y=y.tolist(), validation_X=val.tolist(),
                                   validation_y=learner.validation_y.tolist()),
                 acquisition=learner.acquisition_history, learning_queries=learn.count,
                 validation_queries=len(val), evaluation_queries=evaluate.count, limitations=limitations,
-                metadata=dict(**metadata_record, **runtime, julia=julia),
+                metadata={**metadata_record, **runtime, "julia": julia},
                 seconds=time.perf_counter()-started, profile={**profile.to_dict(), **learner.profile})

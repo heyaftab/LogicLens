@@ -50,8 +50,12 @@ def main():
     try:
         for engine, seed, (sampling, method) in jobs:
             row = run(args.root, engine, sampling, method, seed, args.mode, args.budget,
-                      args.approve_research, limits)
+                      args.approve_research, limits, keep_failure=True)
             rows.append(row)
+            if row["status"] == "failed":
+                print(engine, seed, sampling, method, row["error"], flush=True)
+                progress.update()
+                continue
             print(engine, seed, sampling, method, row["logic"]["selected"], row["metrics"],
                   row["learning_queries"], "learning queries,", row["evaluation_queries"], "test queries,",
                   round(row["seconds"], 3), "seconds", row["limitations"], args.root/row["experiment_id"], flush=True)
@@ -60,6 +64,8 @@ def main():
         progress.close()
     if args.output:
         write(args.output, merge(rows))
+    if any(row["status"] == "failed" for row in rows):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

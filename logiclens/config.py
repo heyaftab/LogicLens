@@ -31,7 +31,7 @@ def settings(mode, budget, seed, strategy, method, approved):
     n = cfg["observation_budget"] - cfg["validation_samples"]
     if not 2 <= cfg["initial_samples"] <= n <= cfg["candidate_pool_size"] or cfg["test_samples"] < 2:
         raise ValueError("Invalid sample counts or learning budget")
-    return dict(cfg, mode=mode, seed=seed, sampling=strategy, reconstruction=method)
+    return dict(cfg, bundle_version=2, mode=mode, seed=seed, sampling=strategy, reconstruction=method)
 
 
 def resources(overrides, cfg, width):
@@ -53,9 +53,13 @@ def resources(overrides, cfg, width):
 def source_hash():
     files = ("phase2_models.py", "phase2_1_models.py", "phase3_1_active_learning.py",
              "phase4_reconstruction.py", "business_engines.py", "runtime_config.py",
-             "experiment_workflow.py", "exported_logic.py", "workflow.py", "requirements.txt")
+             "experiment_workflow.py", "exported_logic.py", "workflow.py", "requirements.txt",
+             "configs/integrated.json", "configs/execution_modes.json", "phase2_1_benchmark.py",
+             "configs/phase5.json", "phase5.py")
     paths = [ROOT / f for f in files] + list((ROOT / "logiclens").glob("*.py"))
-    return sha256(b"".join(p.read_bytes().replace(b"\r\n", b"\n") for p in sorted(paths))).hexdigest()
+    hashes = {p.relative_to(ROOT).as_posix(): sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+              for p in paths}
+    return sha256(json.dumps(hashes, sort_keys=True).encode()).hexdigest()
 
 
 def metadata():
@@ -76,5 +80,6 @@ def metadata():
             pass
     deps = {line.split("==")[0]: version(line.split("==")[0])
             for line in (ROOT / "requirements.txt").read_text().splitlines() if "==" in line}
-    return dict(commit=commit, source_hash=source_hash(), python=platform.python_version(),
+    julia = str(sys.modules["juliacall"].Main.VERSION) if "juliacall" in sys.modules else None
+    return dict(julia=julia, commit=commit, source_hash=source_hash(), python=platform.python_version(),
                 dependencies=deps, cpu_model=cpu or "unknown")

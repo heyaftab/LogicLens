@@ -24,6 +24,7 @@ class Constant:
 
 @pytest.fixture
 def cheap(monkeypatch):
+    monkeypatch.setattr("logiclens.experiments.prepare_backend", lambda: None)
     monkeypatch.setattr(api, "build_configured_pysr", lambda *args: Constant())
     return (["x"], {"x": "continuous"}, {"x": (0, 1)})
 
@@ -152,3 +153,55 @@ def test_resume_failure_and_strict_merge(cheap, tmp_path, monkeypatch):
     tampered["config"]["seed"] = 10
     with pytest.raises(ValueError, match="inconsistent"):
         merge([tampered])
+
+
+def test_copy_resume_and_portable_failures(tmp_path, cheap, monkeypatch):
+    import shutil
+    import logiclens.experiments as exp
+    a, b = tmp_path/"a", tmp_path/"b"
+    args = ("simple_two_branch", "random", "pysr", 42, "quick", 50)
+    with monkeypatch.context() as m:
+        m.setattr(api, "build_configured_pysr", lambda *args: 1/0)
+        failure = run(a, *args, keep_failure=True)
+    assert failure["status"] == "failed"
+    shutil.copytree(a, b)
+    assert run(b, *args, resume_failed=False) == failure
+    result = run(b, *args)
+    assert result["previous_failures"][0]["error"] == failure["error"]
+    assert read(b/result["experiment_id"]/"evidence.json") == result
+    shutil.copytree(b, tmp_path/"third")
+    with monkeypatch.context() as m:
+        m.setattr(exp, "reconstruct", lambda *a, **kw: pytest.fail("cache miss"))
+        assert run(tmp_path/"third", *args) == result
+    other = run(b, *args[:3], 43, "quick", 50)
+    summary = merge([failure, other])
+    assert summary["failure_rate"] == .5 and summary["records"][0] == failure
+    assert summary["summaries"][0]["successful_means"]["mae"] == other["metrics"]["mae"]
+    assert merge([failure])["summaries"][0]["successful_means"]["mae"] is None
+    checkpoint = a/failure["experiment_id"]/"observations.json"
+    data = read(checkpoint)
+    data["journal"]["learning"][0]["y"][0] += 1
+    exp.write(checkpoint, data)
+    with pytest.raises(ValueError, match="checkpoint"):
+        run(a, *args)
+    other["evaluation"]["y"][0] += 1
+    with pytest.raises(ValueError, match="inconsistent"):
+        merge([other])
+
+
+def test_batch_continues(tmp_path, cheap, monkeypatch):
+    import sys
+    from logiclens.__main__ import main
+    original = api.build_configured_pysr
+    def factory(path, seed, *args):
+        if seed == 42:
+            raise RuntimeError("fit failed")
+        return original()
+    monkeypatch.setattr(api, "build_configured_pysr", factory)
+    output = tmp_path/"merged.json"
+    monkeypatch.setattr(sys, "argv", ["logiclens", "--root", str(tmp_path), "--output", str(output),
+                                     "--strategies", "random", "--seeds", "42", "43"])
+    with pytest.raises(SystemExit) as exc:
+        main()
+    assert exc.value.code == 1
+    assert [r["status"] for r in read(output)["records"]] == ["failed", "completed"]

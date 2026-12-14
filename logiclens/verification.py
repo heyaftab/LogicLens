@@ -67,6 +67,9 @@ def verify(model, logic, test, actual, budget):
 def export(result, directory):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
+    if "evaluation" in result:
+        (directory / "evidence.json").write_text(
+            json.dumps(result, allow_nan=False), encoding="utf8")
     logic = result["logic"]
     encoded = json.dumps(logic, indent=2, allow_nan=False)
     (directory / "logic.json").write_text(encoded, encoding="utf8")

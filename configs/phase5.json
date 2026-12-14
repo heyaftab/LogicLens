@@ -1,0 +1,25 @@
+{
+  "protocol": "phase5-v1",
+  "python": "3.13.12",
+  "julia": "1.11.9",
+  "development": ["simple_two_branch", "service_fee", "shipping_tiers"],
+  "evaluation": ["electricity_billing", "inventory_reorder", "manufacturing_cost", "tax_calculator"],
+  "members": ["A", "B", "C", "D"],
+  "seeds": [101, 102, 103, 104, 105],
+  "budgets": [200, 500],
+  "arms": [
+    ["random", "signed_residual"],
+    ["adaptive_hybrid", "signed_residual"],
+    ["diversity", "signed_residual"],
+    ["query_by_committee", "signed_residual"],
+    ["uncertainty_diversity", "signed_residual"],
+    ["random", "pysr"],
+    ["random", "tree_sr"],
+    ["adaptive_hybrid", "pysr"],
+    ["adaptive_hybrid", "standard"],
+    ["adaptive_hybrid", "absolute_residual"]
+  ],
+  "primary": "normalized_mae",
+  "primary_budget": 500,
+  "primary_arms": [1, 0]
+}

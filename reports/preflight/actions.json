@@ -1,0 +1,53 @@
+{
+  "commit": "0e74d0d21019269b8401466ac93a276452bb410d",
+  "workflow_runs": [
+    {
+      "id": 49243447792,
+      "name": "Cross-platform smoke tests",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 2,
+      "jobs_url": "https://api.github.com/repos/heyaftab/LogicLens/actions/runs/49243447792/jobs",
+      "logs_url": "https://api.github.com/repos/heyaftab/LogicLens/actions/runs/49243447792/logs",
+      "workflow_id": 453156184
+    }
+  ],
+  "jobs": [
+    {
+      "id": 151495339238,
+      "name": "smoke (windows-latest, 3.13)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151495339606,
+      "name": "smoke (macos-latest, 3.13)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151495339714,
+      "name": "smoke (macos-latest, 3.12)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151495339775,
+      "name": "smoke (ubuntu-latest, 3.12)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151495339927,
+      "name": "smoke (windows-latest, 3.12)",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 151495339993,
+      "name": "smoke (ubuntu-latest, 3.13)",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "engine": "service_fee",
+  "pool": 5000,
+  "strategy": "adaptive_hybrid",
+  "timings": [
+    {
+      "config": {
+        "initial_samples": 30,
+        "batch_size": 10,
+        "max_budget": 200,
+        "validation_samples": 10,
+        "committee_size": 5,
+        "tree_count": 20,
+        "seed": 42,
+        "chunk_size": 512,
+        "workers": 1,
+        "adaptive_uncertainty": 0.45,
+        "adaptive_diversity": 0.2,
+        "adaptive_boundary": 0.35
+      },
+      "seconds": 1.6563724169973284,
+      "queries": 200
+    },
+    {
+      "config": {
+        "initial_samples": 30,
+        "batch_size": 10,
+        "max_budget": 500,
+        "validation_samples": 10,
+        "committee_size": 5,
+        "tree_count": 20,
+        "seed": 42,
+        "chunk_size": 512,
+        "workers": 1,
+        "adaptive_uncertainty": 0.45,
+        "adaptive_diversity": 0.2,
+        "adaptive_boundary": 0.35
+      },
+      "seconds": 6.212293834018055,
+      "queries": 500
+    }
+  ],
+  "metadata": {
+    "julia": null,
+    "commit": "0e74d0d21019269b8401466ac93a276452bb410d",
+    "source_hash": "7da02c3f850711f7e78fb2889189ad09d1085126603dad088f73f80c25668ade",
+    "python": "3.13.12",
+    "dependencies": {
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scikit-learn": "1.10.0",
+      "pysr": "2.7.3",
+      "pmlb": "1.0.1.post3",
+      "sympy": "1.14.0",
+      "matplotlib": "3.10.8",
+      "pytest": "9.0.2",
+      "psutil": "7.1.3",
+      "tqdm": "4.67.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "cpu_model": "arm"
+  }
+}

@@ -59,7 +59,18 @@ def test_manifest_and_merge_only_failed_shards(tmp_path, monkeypatch):
     for bundle in pooled.values():
         assert len(bundle["records"]) == bundle["failed"] == 200
         assert phase5.paired(bundle["records"])["macro_delta"] is None
+    result = phase5.evaluate(pooled)
+    assert len(result["recovery"]) == 40
+    for summary in result["recovery"]:
+        assert summary["success_rates"]["500"]["joint"]["rate"] == 0
+        assert summary["success_rates"]["500"]["failed"] == 5
+        assert summary["persistence"]["rate"] is None
+        assert summary["mean_normalized_error_area"] is None
     data = read(tmp_path/"A.json")
+    data["records"][-1]["status"] = "completed"
+    write(tmp_path/"A.json", data)
+    with pytest.raises(ValueError, match="held-out evaluation"):
+        phase5.collect(tmp_path)
     data["records"].pop()
     write(tmp_path/"A.json", data)
     with pytest.raises(ValueError, match="Incomplete"):

@@ -45,10 +45,10 @@ python phase5.py
 
 The last command only prints the plan. Check matching Git revisions and clean scientific files. Confirm the actual Julia version in the environment output. First use may download and compile packages. Record CPU, RAM, OS and power settings. Run on mains power with other CPU-intensive tasks stopped.
 
-* Scientific source SHA-256 is `e1757b3719820268f4802a8f3ab1baec95f451e84a8098b0e18637795a829125`.
+* Scientific source SHA-256 is `8ce3bb47530781d24ab842c205958362e8bd45a9f24e7b8fd211806afd07b92b`.
 * Manifest digest is `db96251c813716f92aded934b4c60d86cd5bfb0670ba06966c446daf40d70bdf`.
 
-These replace the historical preflight values because owner metadata changed. Regenerate the roster after any approved source or settings change. Keep one host for all ten arms and both budgets within a given engine and seed. Blocks rotate among hosts. Report within-host differences and disclose machine changes. Fixed execution order and cold starts may bias runtime.
+The source hash and assignment IDs now include the post-fit evaluation implementation. The owner-inclusive manifest digest remains unchanged from bfdd82b. Regenerate the roster after any approved source or settings change. Keep one host for all ten arms and both budgets within a given engine and seed. Blocks rotate among hosts. Report within-host differences and disclose machine changes. Fixed execution order and cold starts may bias runtime.
 
 ## Only after explicit approval
 
@@ -69,7 +69,7 @@ Copy the four trusted JSON shards to the same `results/phase5/` directory on one
 python phase5.py --merge
 ~~~
 
-The output is `results/phase5/merged.json`. Check 200 records per budget, 100 per member and unique IDs against the CSV. Verify missing pairs, failure reasons and structural diagnostic errors. The merger validates shard membership, completeness, source and runtime, config hashes, disjoint observations, aligned holdouts and replay metrics. Preserve each shard and the merged file outside disposable caches. The [protocol](phase5_protocol.md) identifies measures requiring additional analysis.
+The output is `results/phase5/merged.json`. Check 200 records per budget, 100 per member and unique IDs against the CSV. Verify missing pairs, failure reasons and structural diagnostic errors. The merger validates shard membership, completeness, source and runtime, config hashes, disjoint observations, aligned holdouts and replay metrics. Preserve each shard and the merged file outside disposable caches. The [protocol](phase5_protocol.md) explains the primary comparison, recovery summaries and boundary evidence. Peak memory remains optional.
 
 ## Estimate per member
 

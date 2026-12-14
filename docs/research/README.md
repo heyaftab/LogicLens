@@ -22,7 +22,7 @@ Verification | [Readiness decision](../../reports/phase5_readiness.md) · [Compa
 ## Decision sequence
 
 1. Present the existing replication and its limitations on 15 December. Separate those observations from hypotheses.
-2. Complete individual reviews, cross-check citations and decide whether to approve the proposed secondary scoring rules. Freeze all choices before evaluation.
+2. Complete individual reviews, cross-check citations and review the implemented secondary scoring rules. Freeze all choices before evaluation.
 3. Verify each laptop with the runbook. Wait for explicit authorization before executing any assigned block.
 4. After approval, execute matched blocks, retain failures and merge once all assigned records are present. Audit the paired results, exceptions and boundary evidence before drawing conclusions.
 

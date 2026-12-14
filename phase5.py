@@ -5,6 +5,7 @@ from statistics import mean
 
 from business_engines import get_engine
 from logiclens.config import ROOT, settings, source_hash, metadata, resources
+from logiclens.evaluation import boundary_checks, finite, recovery_summary
 from logiclens.experiments import digest, merge, prepare_backend, read, run, write
 
 PLAN = read(ROOT/"configs/phase5.json")
@@ -65,6 +66,9 @@ def collect(root):
                 raise ValueError("Unexpected or duplicate job")
             expected.remove(key)
             if row["status"] == "completed":
+                ev = row.get("evaluation")
+                if not isinstance(ev, dict) or any(ev.get(k) is None for k in ("X", "y", "predictions")):
+                    raise ValueError("Completed job lacks held-out evaluation evidence")
                 split = digest([row["evaluation"][k] for k in ("X","y")] +
                                [row["observations"][k] for k in ("validation_X","validation_y")])
                 if held.setdefault((row["engine"], cfg["seed"]), split) != split:
@@ -80,14 +84,15 @@ def paired(rows):
     for r in rows:
         c = r["config"]
         if r["status"] == "completed":
-            values[r["engine"], c["seed"], c["sampling"], c["reconstruction"]] = r["metrics"][PLAN["primary"]]
+            key = (r["engine"], c["seed"], c["sampling"], c["reconstruction"])
+            values[key] = r["metrics"].get(PLAN["primary"])
     a,b = [PLAN["arms"][i] for i in PLAN["primary_arms"]]
     result = {}
     for engine in PLAN["evaluation"]:
         differences = {}
         for seed in PLAN["seeds"]:
             x,y = [values.get((engine,seed,*arm)) for arm in (a,b)]
-            if x is not None and y is not None:
+            if finite(x) and finite(y):
                 differences[str(seed)] = x-y
         result[engine] = dict(deltas=differences, missing=len(PLAN["seeds"])-len(differences),
                               mean_delta=mean(differences.values()) if differences else None)
@@ -116,6 +121,25 @@ def diagnostics(rows):
     return results
 
 
+def evaluate(pooled):
+    """Enrich validated bundles without mutating checksummed records."""
+    for bundle in pooled.values():
+        rows = bundle["records"]
+        bundle["paired"] = paired(rows)
+        bundle["structure"] = diagnostics(rows)
+        boundaries = bundle["boundaries"] = {}
+        for row in rows:
+            if row["status"] != "completed":
+                continue
+            try:
+                checks = boundary_checks(get_engine(row["engine"]), row["logic"], row["evaluation"])
+            except (ValueError, KeyError, IndexError, TypeError) as exc:
+                checks = {"diagnostic_error": f"{type(exc).__name__}: {exc}"}
+            boundaries[row["experiment_id"]] = checks
+    return dict(plan=PLAN, by_budget=pooled, recovery=recovery_summary(PLAN, pooled),
+                primary=pooled[str(PLAN["primary_budget"])]["paired"])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=Path("results/phase5"))
@@ -132,11 +156,7 @@ def main():
         if failures:
             raise SystemExit(1)
     elif args.merge:
-        pooled = collect(args.root)
-        for bundle in pooled.values():
-            bundle["paired"] = paired(bundle["records"])
-            bundle["structure"] = diagnostics(bundle["records"])
-        write(args.root/"merged.json", dict(plan=PLAN, by_budget=pooled))
+        write(args.root/"merged.json", evaluate(collect(args.root)))
     else:
         print("Source", source_hash(), "manifest", digest(PLAN))
         for member in PLAN["members"]:

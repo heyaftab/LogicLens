@@ -1,6 +1,6 @@
 # Phase 5 protocol for approval · 15 December 2026
 
-**Retain the 400 jobs. Revise the scope of claims and approve the following scoring rules before execution.** The [manifest](../../configs/phase5.json) keeps every original arm, seed, budget and engine. Adding owner names changed the hashes. No new algorithm or additional run is authorized here.
+**Retain the 400 jobs. The scoring rules below are implemented for review. Execution still requires explicit approval.** The [manifest](../../configs/phase5.json) keeps every original arm, seed, budget and engine. Adding owner names changed the hashes. No new algorithm or additional run is authorized here.
 
 ## Comparisons
 
@@ -17,7 +17,7 @@ Use [the integrated settings](../../configs/integrated.json) with the [research 
 
 **Optional future comparison, not in this manifest.** To test a specific advantage from boundary information, reuse the adaptive schedule but zero the boundary component and renormalize the other two weights. A planning estimate is half to one engineering day including tests, plus 40 jobs, about 5.6 additional aggregate warm machine-minutes or 17.4 minutes in the slower scenario. A path-only arm already exists in the sampler but answers a different question. A faithful D5 Pareto baseline or Brush replication would require additional validation of the implementation, operators and search budget. Without those comparisons, restrict superiority claims to the ten local arms. None is redundant enough to drop without changing a contrast.
 
-## Frozen candidate scoring rules
+## Scoring rules implemented before evaluation
 
 **Existing outputs.** Compute held-out MAE and RMSE on the original scale, divide each by the test target range for normalized scores, and report R². Constant targets give undefined normalized scores and R². The primary comparison is arm 2 minus arm 1 normalized MAE at 500, paired by engine and seed. Report each delta, mean per engine, then unweighted mean across engines. Negative favors adaptive. Use complete pairs, disclose missing pairs and withhold the overall estimate if any engine lacks a pair. Show all five seeds, median and range as descriptive context. Five seeds and repeated budgets do not justify treating 400 records as independent replicates.
 
@@ -27,7 +27,7 @@ Use [the integrated settings](../../configs/integrated.json) with the [research 
 * Require every fitted versus replayed prediction to satisfy NumPy allclose with rtol and atol 1e-8. Report maximum absolute discrepancy and error against held-out oracle labels independently. Record serialized expression operation counts, leaf count, branch hits, fallback rows and literal formula stability. String identity is stricter than mathematical equivalence. No claim outside the declared domain.
 * Record elapsed and component seconds, hardware, timeout settings and failures by engine, arm and budget. Keep successful-only means separate from failed jobs divided by assigned jobs. No selective deletion or retry. Diagnostic errors are missing structural evidence. Distinguish timeouts from numerical and configuration failures when the record permits. The sampler computes shared diagnostics even for random selection. Interpret timings as implementation cost. Available RAM is not peak usage.
 
-**Proposed derived analyses requiring approval and implementation or a documented offline worksheet.** These do not modify trained models or require extra fits.
+**Derived metrics computed during the merge.** The evaluator uses saved evidence only. It neither modifies trained models nor requests new observations.
 
 1. Fidelity success means completed, export-consistent, zero fallback rows, normalized MAE ≤ 0.01 and R² ≥ 0.95. Structural success requires full reference branch coverage, exact branch fraction 1 and threshold F1 of 1. Joint recovery requires both. These are operational criteria, not mathematical certification. Report success per five assigned seeds. Failed or unverified attempts are not successes. Report diagnostics missing separately.
 2. First observed joint success is 200 or 500. Record neither as “not observed by 500” when both are evaluable, otherwise mark incomplete. Recovery persistence is the fraction still successful at 500 among 200 successes with an evaluable second fit. Show losses and missing follow-ups. These are separate fits, not intermediate optimizer checkpoints.
@@ -36,3 +36,15 @@ Use [the integrated settings](../../configs/integrated.json) with the [research 
 5. If measured consistently, record peak process-tree resident memory in MiB using the same sampling interval and include Julia. The current profiler records elapsed time only. Leave memory unavailable otherwise. Compare paired runtimes on one host, disclose startup and background load, and avoid pooling raw laptop times as if hardware were identical.
 
 Freeze the scoring document and any analysis code before opening evaluation results. Deviations must be versioned and reported as exploratory. If additional diagnostics cannot be prepared, restrict claims to implemented endpoints.
+
+## Reading merged.json
+
+The four evaluation engines have **prior project exposure**. They are prospective Phase 5 evaluation cases, not blind external benchmarks. Each uses three ordered tiers of one input. Results cannot establish recovery of arbitrary business software.
+
+* `primary` repeats `by_budget["500"].paired`, preserving adaptive hybrid minus random normalized MAE under signed residuals. The 200-query contrast is secondary.
+* `recovery` contains one entry per engine and arm. Within each entry, `success_rates` gives successes divided by all five assigned seeds, unavailable outcomes, undefined completed scores and separate failure counts. An individual null is unavailable evidence. False means an evaluated miss. A structural diagnostic error leaves fidelity evaluable when its inputs are available. Joint evaluation requires both components.
+* `by_seed` gives both outcomes, `first_success_budget`, `observation_status`, `both_joint_evaluable` and `normalized_error_area`. Success at 500 with missing evidence at 200 is first **observed** at 500, with incomplete coverage. It does not establish a transition. Missing normalized error at either budget excludes that pair from the area mean. Report `area_pairs` alongside the mean.
+* `persistence` reports retained, lost and missing follow-ups among observed successes at 200. Eligible equals retained plus lost. A zero eligible count gives a null rate. Failed follow-ups are unavailable, not observed losses.
+* `by_budget[budget].structure` retains the distinction between symbolic agreement on overlapping branches, approximate-only matches and tolerance-based threshold F1. Perfect finite-sample fidelity does not imply any of these. Even joint success does not certify exact mathematical behavior at an unobserved boundary.
+* `by_budget[budget].boundaries` maps completed IDs to adjacent-tier diagnostics. Left includes equality. Right is strictly greater. Ties use the first stored test row. A missing adjacent tier gives a null side even when another tier has observations. Global models have a single global assignment. Inspect the recorded zero-based row indices, distances and errors, plus `float32_routing_disagreements` for assignments that differ from double-precision masks. Observing both sides is not proof of the correct cutoff.
+* Original checksummed records remain intact. A missing assigned job or a completed bundle missing required test evidence blocks the final merge. Recorded failed attempts remain in the merge. Peak memory remains optional and is not inferred from available RAM.

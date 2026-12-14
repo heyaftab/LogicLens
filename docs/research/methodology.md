@@ -21,4 +21,4 @@ RQ6. How often does a portable rule agree with its fitted model, and separately 
 
 ## Demonstrated evidence versus hypotheses
 
-The preflight demonstrated executable consistency on sampled inputs and recovery on one simple matched configuration. Its structural and predictive results do not establish any of the six population-level claims. No Phase 5 outcomes have been collected. The [protocol](phase5_protocol.md) distinguishes current outputs from additional proposed diagnostics.
+The preflight demonstrated executable consistency on sampled inputs and recovery on one simple matched configuration. Its structural and predictive results do not establish any of the six population-level claims. No Phase 5 outcomes have been collected. The [protocol](phase5_protocol.md) defines the implemented secondary diagnostics and optional memory measurement.

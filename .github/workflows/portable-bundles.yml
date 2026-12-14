@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   produce:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,3 +35,26 @@ jobs:
           name: transfer
           path: transfer
       - run: python check_transfer.py consume transfer
+  symbolic:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.12"
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.11.9"
+      - run: python -m pip install -r requirements.txt
+      - name: Select and check Julia for PySR
+        shell: bash
+        run: |
+          python -c "import shutil; print('PYTHON_JULIAPKG_EXE=' + shutil.which('julia'))" >> "$GITHUB_ENV"
+          julia --version
+      - name: Fit and replay real CPU models
+        run: python -m pytest -q -m integration tests/test_integration.py --tb=short
